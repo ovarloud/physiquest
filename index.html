@@ -292,7 +292,7 @@
        Feuille utilitaire intégrée (remplace 100 % Tailwind CDN)
        ===================================================================== */
     .block { display: block; }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
     .flex { display: flex; }
     .inline-flex { display: inline-flex; }
     .grid { display: grid; }
@@ -633,15 +633,6 @@
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
-
-  <!-- Toast de déblocage de badge -->
-  <div id="badge-toast" class="hidden fixed bottom-20 sm:bottom-6 left-1/2 z-50 px-5 py-3 rounded-2xl bg-[var(--card)] border-2 border-amber-400 shadow-xl flex items-center gap-3 max-w-[92vw]">
-    <span id="badge-toast-icon" class="text-2xl"></span>
-    <div class="min-w-0">
-      <div class="text-xs font-extrabold uppercase tracking-wider text-amber-500">Badge débloqué !</div>
-      <div id="badge-toast-title" class="text-sm font-bold text-[var(--foreground)] truncate"></div>
-    </div>
-  </div>
 
   <!-- En-tête fixe compact -->
   <header class="pq-header sticky top-0 z-40 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)]">
@@ -1870,21 +1861,8 @@
       });
       if (newlyUnlocked.length > 0) {
         saveState();
-        showBadgeToast(newlyUnlocked[0]);
         launchConfetti(45);
       }
-    }
-
-    let toastTimeout = null;
-    function showBadgeToast(badge) {
-      const el = document.getElementById("badge-toast");
-      document.getElementById("badge-toast-icon").textContent = badge.icon;
-      document.getElementById("badge-toast-title").textContent = badge.title;
-      el.classList.remove("hidden", "toast-anim");
-      void el.offsetWidth;
-      el.classList.add("toast-anim");
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => el.classList.add("hidden"), 3450);
     }
 
     // =========================================================================
