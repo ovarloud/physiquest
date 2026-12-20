@@ -1,0 +1,3280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="PhysiQuest" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334d399'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='system-ui,sans-serif' font-size='28' font-weight='900' fill='%23fff'%3EPQ%3C/text%3E%3C/svg%3E" />
+  <title>PhysiQuest — Bac Blanc Physique-Chimie avec Quarky</title>
+  <style>
+    /* =====================================================================
+       Reset & Variables de repli (100 % hors-ligne, clair & sombre)
+       Aucune règle :root pour rester compatible avec l'hôte Antigravity.
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      --pq-bg: #f4f7fb;
+      --pq-card: #ffffff;
+      --pq-border: #e2e8f0;
+      --pq-fg: #0f172a;
+      --pq-muted: #64748b;
+      background-color: var(--background, var(--pq-bg));
+      color: var(--foreground, var(--pq-fg));
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    @media (prefers-color-scheme: dark) {
+      body {
+        --pq-bg: #0b1120;
+        --pq-card: #111a2e;
+        --pq-border: #23314d;
+        --pq-fg: #f1f5f9;
+        --pq-muted: #94a3b8;
+      }
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    button, input { font-family: inherit; color: inherit; }
+    button {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:disabled { cursor: not-allowed; }
+    sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+    sup { top: -0.45em; }
+    sub { bottom: -0.25em; }
+    #calc-input { font-size: 16px !important; } /* Évite le zoom auto Safari iOS */
+
+    /* Safe-area header & mobile bottom nav */
+    .pq-header {
+      padding-top: env(safe-area-inset-top);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+    .pq-main {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 640px) {
+      .pq-main { padding-bottom: 56px; }
+    }
+
+    /* Barre de navigation basse fixe sur smartphone (< 640px) */
+    .mobile-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-around;
+      gap: 4px;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      background-color: var(--card, var(--pq-card));
+      border-top: 1px solid var(--border, var(--pq-border));
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    }
+    .mobile-nav.is-hidden { display: none !important; }
+    @media (min-width: 640px) {
+      .mobile-nav { display: none !important; }
+    }
+    .mob-nav-btn {
+      position: relative;
+      flex: 1 1 0%;
+      min-height: 52px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted-foreground, var(--pq-muted));
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .mob-nav-btn .mob-icon { font-size: 18px; line-height: 1; }
+    .mob-nav-btn.is-active {
+      background-color: rgba(14, 165, 233, 0.15);
+      color: #0284c7;
+    }
+    .mob-dot {
+      position: absolute;
+      top: 4px;
+      right: calc(50% - 22px);
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 9999px;
+      background-color: #f43f5e;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mob-dot.hidden { display: none; }
+
+    /* Boutons utilitaires en-tête (Voiture / Son) */
+    .hdr-icon-btn {
+      min-width: 36px;
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 15px;
+      font-weight: 800;
+      border: 1.5px solid var(--border, var(--pq-border));
+      background-color: var(--background, var(--pq-bg));
+      color: var(--foreground, var(--pq-fg));
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+    .hdr-icon-btn:active { transform: scale(0.95); }
+    .hdr-icon-btn.is-on {
+      background-color: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.65);
+      color: #059669;
+    }
+    .hdr-icon-btn .hdr-lbl { display: none; font-size: 12px; }
+    @media (min-width: 640px) {
+      .hdr-icon-btn .hdr-lbl { display: inline; }
+    }
+
+    /* Mode Confort Voiture (texte +15 %, zéro animation anti mal des transports) */
+    body.car-mode { font-size: 16.5px; }
+    body.car-mode .text-xs { font-size: 13.5px; }
+    body.car-mode .text-sm { font-size: 16px; }
+    body.car-mode .text-base { font-size: 18px; }
+    body.car-mode .text-lg { font-size: 20.5px; }
+    body.car-mode .text-xl { font-size: 23px; }
+    body.car-mode *,
+    body.car-mode *::before,
+    body.car-mode *::after {
+      animation: none !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    /* Zones tactiles confortables */
+    .btn-duo {
+      min-height: 44px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, border-bottom-width 0.08s ease, background-color 0.15s ease;
+    }
+    .btn-duo:active:not(:disabled) {
+      transform: translateY(3px);
+      border-bottom-width: 1px;
+    }
+    .tap-card { min-height: 48px; }
+
+    /* Animations & micro-interactions Labo Pop */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes bouncePop {
+      0% { transform: scale(1) translateY(0); }
+      35% { transform: scale(1.08) translateY(-10px); }
+      65% { transform: scale(0.97) translateY(2px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+    @keyframes wiggleSoft {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-6deg); }
+      75% { transform: rotate(6deg); }
+    }
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitSpinRev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.08); }
+    }
+    @keyframes toastIn {
+      0% { opacity: 0; transform: translate(-50%, 18px) scale(0.95); }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      85% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -10px) scale(0.96); }
+    }
+
+    .quarky-idle { animation: floatSlow 3.2s ease-in-out infinite; }
+    .quarky-happy { animation: bouncePop 0.65s ease-out both; }
+    .quarky-encourage { animation: wiggleSoft 0.7s ease-in-out both; }
+    .quarky-fire { animation: floatSlow 1.6s ease-in-out infinite; }
+    .quarky-celebrate { animation: bouncePop 0.9s ease-in-out infinite; }
+
+    .orbit-a { transform-origin: 60px 60px; animation: orbitSpin 6s linear infinite; }
+    .orbit-b { transform-origin: 60px 60px; animation: orbitSpinRev 7.5s linear infinite; }
+    .orbit-fast .orbit-a { animation-duration: 2.2s; }
+    .orbit-fast .orbit-b { animation-duration: 2.6s; }
+    .aura-pulse { transform-origin: 60px 60px; animation: pulseGlow 1.5s ease-in-out infinite; }
+
+    .anim-in { animation: slideUpFade 0.28s ease-out both; }
+    .toast-anim { animation: toastIn 3.4s ease forwards; }
+
+    /* Notation mathématique propre en HTML/CSS pur */
+    .vec {
+      display: inline-block;
+      position: relative;
+      padding-top: 0.18em;
+      font-style: italic;
+    }
+    .vec::before {
+      content: "→";
+      position: absolute;
+      top: -0.62em;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0.95);
+      font-size: 0.68em;
+      font-style: normal;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.88em;
+      line-height: 1.08;
+      margin: 0 0.15em;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.25em 0.08em;
+    }
+    .frac > span:last-child {
+      padding: 0.08em 0.25em 0;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* =====================================================================
+       Feuille utilitaire intégrée (remplace 100 % Tailwind CDN)
+       ===================================================================== */
+    .block { display: block; }
+    .hidden { display: none; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .shrink-0 { flex-shrink: 0; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .top-0 { top: 0; }
+    .bottom-20 { bottom: calc(80px + env(safe-area-inset-bottom)); }
+    .left-1\/2 { left: 50%; transform: translateX(-50%); }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+
+    .w-5 { width: 1.25rem; }
+    .w-7 { width: 1.75rem; }
+    .w-9 { width: 2.25rem; }
+    .w-11 { width: 2.75rem; }
+    .w-12 { width: 3rem; }
+    .w-full { width: 100%; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-3 { height: 0.75rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-5 { height: 1.25rem; }
+    .h-7 { height: 1.75rem; }
+    .h-9 { height: 2.25rem; }
+    .h-11 { height: 2.75rem; }
+    .h-12 { height: 3rem; }
+    .h-full { height: 100%; }
+    .min-w-0 { min-width: 0; }
+    .min-h-screen { min-height: 100vh; }
+    .min-h-\[72px\] { min-height: 72px; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-w-\[92vw\] { max-width: 92vw; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .pt-2\.5 { padding-top: 0.625rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-14 { padding-bottom: 3.5rem; }
+
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-5 { margin-top: 1.25rem; }
+    .mb-0\.5 { margin-bottom: 0.125rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-2\.5 { margin-bottom: 0.625rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .ml-0\.5 { margin-left: 0.125rem; }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .border { border: 1px solid var(--border, var(--pq-border)); }
+    .border-2 { border: 2px solid var(--border, var(--pq-border)); }
+    .border-b { border-bottom: 1px solid var(--border, var(--pq-border)); }
+    .border-b-4 { border-bottom-width: 4px; border-bottom-style: solid; }
+    .border-t { border-top: 1px solid var(--border, var(--pq-border)); }
+    .border-dashed { border-style: dashed; }
+
+    .text-xs { font-size: 12px; line-height: 1.35; }
+    .text-sm { font-size: 14px; line-height: 1.4; }
+    .text-base { font-size: 16px; line-height: 1.45; }
+    .text-lg { font-size: 18px; line-height: 1.35; }
+    .text-xl { font-size: 20px; line-height: 1.3; }
+    .text-2xl { font-size: 24px; line-height: 1.2; }
+    .text-4xl { font-size: 36px; line-height: 1.1; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-black { font-weight: 900; }
+    .italic { font-style: italic; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-tight { letter-spacing: -0.02em; }
+    .tracking-wide { letter-spacing: 0.02em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .leading-tight { line-height: 1.2; }
+    .leading-snug { line-height: 1.35; }
+    .leading-relaxed { line-height: 1.5; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .outline-none { outline: none; }
+    .grayscale { filter: grayscale(1); }
+    .shadow-sm { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04); }
+    .shadow-xl { box-shadow: 0 18px 32px -8px rgba(15, 23, 42, 0.28); }
+    .backdrop-blur { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .opacity-50 { opacity: 0.5; }
+    .opacity-60 { opacity: 0.6; }
+    .opacity-70 { opacity: 0.7; }
+    .opacity-75 { opacity: 0.75; }
+    .transition { transition: all 0.15s ease; }
+    .transition-all { transition: all 0.2s ease; }
+    .duration-300 { transition-duration: 300ms; }
+    .duration-500 { transition-duration: 500ms; }
+    .cursor-not-allowed { cursor: not-allowed; }
+    .antialiased { -webkit-font-smoothing: antialiased; }
+
+    /* Surfaces & textes sémantiques */
+    .bg-\[var\(--background\)\] { background-color: var(--background, var(--pq-bg)); }
+    .bg-\[var\(--card\)\] { background-color: var(--card, var(--pq-card)); }
+    .bg-\[var\(--card\)\]\/95 { background-color: var(--card, var(--pq-card)); }
+    .border-\[var\(--border\)\] { border-color: var(--border, var(--pq-border)); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground, var(--pq-fg)); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground, var(--pq-muted)); }
+
+    /* Palette Labo Pop */
+    .text-white { color: #ffffff; }
+    .text-slate-900 { color: #0f172a; }
+    .text-emerald-600 { color: #059669; }
+    .text-cyan-600 { color: #0891b2; }
+    .text-sky-600 { color: #0284c7; }
+    .text-violet-600 { color: #7c3aed; }
+    .text-orange-600 { color: #ea580c; }
+    .text-amber-500 { color: #f59e0b; }
+    .text-amber-600 { color: #d97706; }
+    .text-rose-500 { color: #f43f5e; }
+    .text-rose-600 { color: #e11d48; }
+
+    .bg-emerald-500 { background-color: #10b981; }
+    .bg-emerald-500\/10 { background-color: rgba(16, 185, 129, 0.1); }
+    .bg-emerald-500\/15 { background-color: rgba(16, 185, 129, 0.15); }
+    .bg-violet-500 { background-color: #8b5cf6; }
+    .bg-violet-500\/15 { background-color: rgba(139, 92, 246, 0.15); }
+    .bg-sky-500 { background-color: #0ea5e9; }
+    .bg-sky-500\/15 { background-color: rgba(14, 165, 233, 0.15); }
+    .bg-sky-500\/20 { background-color: rgba(14, 165, 233, 0.2); }
+    .bg-orange-500 { background-color: #f97316; }
+    .bg-orange-500\/15 { background-color: rgba(249, 115, 22, 0.15); }
+    .bg-amber-400 { background-color: #fbbf24; }
+    .bg-amber-500 { background-color: #f59e0b; }
+    .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.1); }
+    .bg-amber-500\/15 { background-color: rgba(245, 158, 11, 0.15); }
+    .bg-amber-500\/20 { background-color: rgba(245, 158, 11, 0.2); }
+    .bg-rose-500 { background-color: #f43f5e; }
+    .bg-rose-500\/10 { background-color: rgba(244, 63, 94, 0.1); }
+    .bg-rose-500\/15 { background-color: rgba(244, 63, 94, 0.15); }
+    .bg-rose-500\/20 { background-color: rgba(244, 63, 94, 0.2); }
+    .bg-gradient-to-br.from-emerald-400.to-cyan-500 {
+      background-image: linear-gradient(135deg, #34d399, #06b6d4);
+    }
+    .bg-gradient-to-r.from-emerald-400.to-cyan-500 {
+      background-image: linear-gradient(90deg, #34d399, #06b6d4);
+    }
+    .bg-gradient-to-r.from-emerald-400.via-cyan-500.to-sky-500 {
+      background-image: linear-gradient(90deg, #34d399, #06b6d4, #0ea5e9);
+    }
+
+    .border-emerald-500 { border-color: #10b981; }
+    .border-emerald-500\/30 { border-color: rgba(16, 185, 129, 0.3); }
+    .border-emerald-500\/40 { border-color: rgba(16, 185, 129, 0.4); }
+    .border-emerald-500\/50 { border-color: rgba(16, 185, 129, 0.5); }
+    .border-emerald-700 { border-bottom-color: #047857; }
+    .border-violet-500\/40 { border-color: rgba(139, 92, 246, 0.4); }
+    .border-violet-700 { border-bottom-color: #6d28d9; }
+    .border-sky-500 { border-color: #0ea5e9; }
+    .border-sky-500\/30 { border-color: rgba(14, 165, 233, 0.3); }
+    .border-sky-500\/40 { border-color: rgba(14, 165, 233, 0.4); }
+    .border-sky-700 { border-bottom-color: #0369a1; }
+    .border-orange-500\/40 { border-color: rgba(249, 115, 22, 0.4); }
+    .border-orange-700 { border-bottom-color: #c2410c; }
+    .border-amber-400 { border-color: #fbbf24; }
+    .border-amber-400\/50 { border-color: rgba(251, 191, 36, 0.5); }
+    .border-amber-500 { border-color: #f59e0b; }
+    .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.3); }
+    .border-amber-500\/40 { border-color: rgba(245, 158, 11, 0.4); }
+    .border-amber-600 { border-bottom-color: #d97706; }
+    .border-amber-700 { border-bottom-color: #b45309; }
+    .border-rose-400 { border-color: #fb7185; }
+    .border-rose-500 { border-color: #f43f5e; }
+    .border-rose-500\/30 { border-color: rgba(244, 63, 94, 0.3); }
+    .border-rose-500\/40 { border-color: rgba(244, 63, 94, 0.4); }
+    .border-rose-500\/50 { border-color: rgba(244, 63, 94, 0.5); }
+    .border-rose-700 { border-bottom-color: #be123c; }
+
+    /* États interactifs */
+    .hover\:bg-\[var\(--background\)\]:hover { background-color: var(--background, var(--pq-bg)); }
+    .hover\:bg-emerald-500\/25:hover { background-color: rgba(16, 185, 129, 0.25); }
+    .hover\:bg-rose-500\/25:hover { background-color: rgba(244, 63, 94, 0.25); }
+    .hover\:border-amber-400:hover { border-color: #fbbf24; }
+    .hover\:border-sky-400:hover { border-color: #38bdf8; }
+    .hover\:brightness-95:hover { filter: brightness(0.95); }
+    .hover\:underline:hover { text-decoration: underline; }
+    .focus\:border-sky-500:focus { border-color: #0ea5e9; }
+    .disabled\:opacity-40:disabled { opacity: 0.4; }
+    .disabled\:opacity-50:disabled { opacity: 0.5; }
+    .disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+
+    /* Navigation desktop cachée sur mobile (< 640px) */
+    #main-nav { display: none; }
+
+    /* Breakpoints sm (640px) & md (768px) */
+    @media (min-width: 640px) {
+      #main-nav { display: flex; }
+      .sm\:block { display: block; }
+      .sm\:inline { display: inline; }
+      .sm\:flex-1 { flex: 1 1 0%; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:flex-nowrap { flex-wrap: nowrap; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:w-auto { width: auto; }
+      .sm\:bottom-6 { bottom: 1.5rem; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:gap-2\.5 { gap: 0.625rem; }
+      .sm\:gap-4 { gap: 1rem; }
+      .sm\:text-sm { font-size: 14px; }
+      .sm\:text-base { font-size: 16px; }
+      .sm\:text-lg { font-size: 18px; }
+      .sm\:text-xl { font-size: 20px; }
+      .sm\:text-2xl { font-size: 24px; }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 420px) {
+      #stat-ready-pill { display: none; }
+      .hdr-icon-btn { min-width: 34px; padding: 0 6px; font-size: 14px; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .text-emerald-600 { color: #34d399; }
+      .text-cyan-600 { color: #22d3ee; }
+      .text-sky-600 { color: #38bdf8; }
+      .text-violet-600 { color: #a78bfa; }
+      .text-orange-600 { color: #fb923c; }
+      .text-amber-600 { color: #fbbf24; }
+      .text-rose-600 { color: #fb7185; }
+      .mob-nav-btn.is-active { color: #38bdf8; }
+      .hdr-icon-btn.is-on { color: #34d399; }
+    }
+
+    /* Bannière discrète d'installation plein écran (PWA) */
+    .install-banner {
+      margin-bottom: 1rem;
+      padding: 0.875rem 1rem;
+      border-radius: 1rem;
+      border: 2px solid rgba(14, 165, 233, 0.4);
+      background-color: rgba(14, 165, 233, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .install-banner.hidden { display: none !important; }
+    .install-banner-text {
+      flex: 1 1 200px;
+      min-width: 0;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--foreground, var(--pq-fg));
+    }
+    .install-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .install-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--muted-foreground, var(--pq-muted));
+      border: 1px solid var(--border, var(--pq-border));
+      background-color: var(--card, var(--pq-card));
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast de déblocage de badge -->
+  <div id="badge-toast" class="hidden fixed bottom-20 sm:bottom-6 left-1/2 z-50 px-5 py-3 rounded-2xl bg-[var(--card)] border-2 border-amber-400 shadow-xl flex items-center gap-3 max-w-[92vw]">
+    <span id="badge-toast-icon" class="text-2xl"></span>
+    <div class="min-w-0">
+      <div class="text-xs font-extrabold uppercase tracking-wider text-amber-500">Badge débloqué !</div>
+      <div id="badge-toast-title" class="text-sm font-bold text-[var(--foreground)] truncate"></div>
+    </div>
+  </div>
+
+  <!-- En-tête fixe compact -->
+  <header class="pq-header sticky top-0 z-40 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)]">
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 py-2 flex items-center justify-between gap-2">
+      <button onclick="navigate('path')" class="flex items-center gap-2 text-left group min-w-0">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-white font-black text-base shadow-sm shrink-0">PQ</span>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-base font-black tracking-tight leading-tight truncate">PhysiQuest</div>
+          <div class="text-xs text-[var(--muted-foreground)] leading-tight hidden sm:block">Spé Physique-Chimie · Hors-ligne</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <button id="btn-fullscreen" onclick="toggleFullscreen()" class="hdr-icon-btn hidden" title="Mode plein écran" aria-label="Basculer en plein écran" aria-pressed="false">
+          <span aria-hidden="true">⛶</span>
+        </button>
+        <button id="btn-car-mode" onclick="toggleCarMode()" class="hdr-icon-btn" title="Mode Confort Voiture (texte agrandi, sans animations)" aria-pressed="false">
+          <span aria-hidden="true">🚗</span><span class="hdr-lbl">Voiture</span>
+        </button>
+        <button id="btn-sound" onclick="toggleSound()" class="hdr-icon-btn" title="Activer ou couper les sons" aria-pressed="false">
+          <span id="sound-icon" aria-hidden="true">🔇</span>
+        </button>
+        <div class="flex items-center gap-1 px-2 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-600 font-bold text-xs tabular-nums" title="Série quotidienne">
+          <span aria-hidden="true">🔥</span><span id="stat-streak">0</span>
+        </div>
+        <div class="flex items-center gap-1 px-2 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-600 font-bold text-xs tabular-nums" title="Points d'expérience">
+          <span aria-hidden="true">⚡</span><span id="stat-xp">0</span><span class="hidden sm:inline">XP</span>
+        </div>
+        <div id="stat-ready-pill" class="flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 font-bold text-xs tabular-nums" title="Préparation au Bac Blanc">
+          <span aria-hidden="true">🎯</span><span id="stat-ready">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation desktop (>= 640px) -->
+    <nav id="main-nav" class="max-w-4xl mx-auto px-3 sm:px-5 gap-1.5 overflow-x-auto no-scrollbar pb-2" aria-label="Navigation principale">
+      <button data-tab="path" onclick="navigate('path')" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5">
+        <span>🗺️</span><span>Parcours</span>
+      </button>
+      <button data-tab="sheets" onclick="navigate('sheets')" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5">
+        <span>📘</span><span>Fiches</span>
+      </button>
+      <button data-tab="challenges" onclick="navigate('challenges')" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5">
+        <span>⏱️</span><span>Défis</span>
+        <span id="mistakes-dot" class="hidden ml-0.5 px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-xs font-black tabular-nums">0</span>
+      </button>
+      <button data-tab="badges" onclick="navigate('badges')" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5">
+        <span>🏆</span><span>Badges</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Zone principale -->
+  <main class="pq-main max-w-4xl mx-auto px-3 sm:px-5 py-4 sm:py-6">
+    <!-- Bannière discrète d'installation PWA plein écran -->
+    <aside id="install-banner" class="install-banner hidden" aria-label="Installer PhysiQuest en plein écran">
+      <div id="install-banner-text" class="install-banner-text"></div>
+      <div class="install-banner-actions">
+        <button id="btn-install-pwa" onclick="installPWA()" class="btn-duo hidden px-3.5 py-2 rounded-xl bg-sky-500 text-white text-xs font-black border-b-4 border-sky-700 whitespace-nowrap">📲 Installer en plein écran</button>
+        <button onclick="dismissInstallBanner()" class="install-close-btn" title="Fermer" aria-label="Masquer cette astuce">✕</button>
+      </div>
+    </aside>
+
+    <!-- Bandeau compagnon Quarky (masqué pendant un quiz car intégré au quiz) -->
+    <section id="quarky-banner" class="mb-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 sm:p-4 flex items-center gap-3 sm:gap-4 shadow-sm">
+      <div id="banner-quarky" class="shrink-0"></div>
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-xs font-black uppercase tracking-wider text-cyan-600">Quarky</span>
+          <span id="banner-combo-pill" class="hidden text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600"></span>
+        </div>
+        <p id="banner-speech" class="text-sm leading-snug text-[var(--foreground)] font-medium"></p>
+      </div>
+    </section>
+
+    <!-- Contenu dynamique des vues -->
+    <div id="app-view"></div>
+  </main>
+
+  <!-- Barre de navigation basse fixe sur smartphone (< 640px) -->
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Navigation mobile">
+    <button data-tab="path" onclick="navigate('path')" class="mob-nav-btn">
+      <span class="mob-icon" aria-hidden="true">🗺️</span><span>Parcours</span>
+    </button>
+    <button data-tab="sheets" onclick="navigate('sheets')" class="mob-nav-btn">
+      <span class="mob-icon" aria-hidden="true">📘</span><span>Fiches</span>
+    </button>
+    <button data-tab="challenges" onclick="navigate('challenges')" class="mob-nav-btn">
+      <span class="mob-icon" aria-hidden="true">⏱️</span><span>Défis</span>
+      <span id="mistakes-dot-mobile" class="mob-dot hidden">0</span>
+    </button>
+    <button data-tab="badges" onclick="navigate('badges')" class="mob-nav-btn">
+      <span class="mob-icon" aria-hidden="true">🏆</span><span>Badges</span>
+    </button>
+  </nav>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // =========================================================================
+    // 1. DONNÉES PÉDAGOGIQUES — TERMINALE SPÉCIALITÉ PHYSIQUE-CHIMIE (T1)
+    // =========================================================================
+    const MODULES = [
+      {
+        id: "acides-bases",
+        title: "Acides, Bases & Titrages",
+        shortTitle: "Acides & Titrages",
+        theme: "Constitution et transformations de la matière",
+        icon: "🧪",
+        accent: "emerald",
+        accentBg: "bg-emerald-500",
+        accentSoft: "bg-emerald-500/15",
+        accentBorder: "border-emerald-500/40",
+        accentText: "text-emerald-600",
+        accentDark: "border-emerald-700",
+        summary: "Couples de Brönsted, pH, diagrammes de prédominance, dosages par étalonnage et titrages directs.",
+        sheet: {
+          formulas: [
+            { label: "Définition du pH", expr: "pH = −log([H<sub>3</sub>O<sup>+</sup>] / c°) &nbsp;⇔&nbsp; [H<sub>3</sub>O<sup>+</sup>] = c° · 10<sup>−pH</sup>", units: "c° = 1,0 mol·L<sup>−1</sup> ; pH sans unité" },
+            { label: "Couple acide / base (pK<sub>a</sub>)", expr: "K<sub>a</sub> = <span class='frac'><span>[A<sup>−</sup>]<sub>éq</sub> · [H<sub>3</sub>O<sup>+</sup>]<sub>éq</sub></span><span>[AH]<sub>éq</sub> · c°</span></span> &nbsp; ; &nbsp; pK<sub>a</sub> = −log(K<sub>a</sub>)", units: "Si pH &lt; pK<sub>a</sub>, AH prédomine" },
+            { label: "Loi de Beer-Lambert", expr: "A = ε · ℓ · c = k · c", units: "A sans unité ; c en mol·L<sup>−1</sup>" },
+            { label: "Loi de Kohlrausch", expr: "σ = ∑ λ<sub>i</sub> · [X<sub>i</sub>]", units: "σ en S·m<sup>−1</sup> ; [X<sub>i</sub>] en <b>mol·m<sup>−3</sup></b>" },
+            { label: "Équivalence d'un titrage (1:1)", expr: "c<sub>A</sub> · V<sub>A</sub> = c<sub>B</sub> · V<sub>E</sub>", units: "Mêmes unités pour V<sub>A</sub> et V<sub>E</sub>" }
+          ],
+          traps: [
+            "Dans la loi de Kohlrausch, convertir les concentrations de mol·L<sup>−1</sup> en mol·m<sup>−3</sup> (× 1000) !",
+            "Ne jamais oublier le facteur de dilution F quand on remonte à la concentration de la solution commerciale (c<sub>mère</sub> = F · c<sub>diluée</sub>).",
+            "Confondre équivalence (saut de pH / rupture de pente) et demi-équivalence (V = V<sub>E</sub>/2, où pH = pK<sub>a</sub> pour un acide faible)."
+          ]
+        },
+        stages: [
+          {
+            id: "ab-s1",
+            title: "Découverte",
+            subtitle: "Couples, pH & lois de dosage",
+            xpReward: 40,
+            questions: [
+              {
+                id: "ab-1-1",
+                type: "qcm",
+                prompt: "Dans le couple acide-base CH<sub>3</sub>COOH / CH<sub>3</sub>COO<sup>−</sup>, quelle est la définition d'un acide au sens de Brönsted ?",
+                choices: [
+                  "Une espèce capable de céder un proton H<sup>+</sup>",
+                  "Une espèce capable de capter un proton H<sup>+</sup>",
+                  "Une espèce capable de libérer un électron e<sup>−</sup>",
+                  "Une espèce contenant obligatoirement un atome d'oxygène"
+                ],
+                answer: 0,
+                hint: "Acide = donneur, base = accepteur (de proton H<sup>+</sup>).",
+                explanation: "Selon Brönsted, un acide AH cède un proton H<sup>+</sup> pour se transformer en sa base conjuguée A<sup>−</sup> : CH<sub>3</sub>COOH = CH<sub>3</sub>COO<sup>−</sup> + H<sup>+</sup>."
+              },
+              {
+                id: "ab-1-2",
+                type: "match",
+                prompt: "Associe chaque grandeur ou loi à son expression correcte :",
+                pairs: [
+                  { left: "pH d'une solution", right: "−log([H<sub>3</sub>O<sup>+</sup>] / c°)" },
+                  { left: "Loi de Beer-Lambert", right: "A = ε · ℓ · c" },
+                  { left: "Loi de Kohlrausch", right: "σ = ∑ λ<sub>i</sub> · [X<sub>i</sub>]" },
+                  { left: "Titrage direct (1:1)", right: "c<sub>A</sub> · V<sub>A</sub> = c<sub>B</sub> · V<sub>E</sub>" }
+                ],
+                explanation: "Ce sont les 4 formules piliers du module Acides, Bases & Titrages. Vérifie toujours les unités avant d'appliquer Kohlrausch !"
+              },
+              {
+                id: "ab-1-3",
+                type: "calc",
+                prompt: "Une solution d'acide chlorhydrique (acide fort totalement dissocié) a une concentration [H<sub>3</sub>O<sup>+</sup>] = 1,0 × 10<sup>−2</sup> mol·L<sup>−1</sup>. Calcule son pH.",
+                answer: 2.0,
+                tolerance: 0.05,
+                unit: "",
+                hint: "Utilise pH = −log(1,0 × 10<sup>−2</sup>).",
+                explanation: "Comme −log(10<sup>−2</sup>) = 2,0, le pH de cette solution vaut exactement 2,0."
+              },
+              {
+                id: "ab-1-4",
+                type: "qcm",
+                prompt: "Le couple CH<sub>3</sub>COOH / CH<sub>3</sub>COO<sup>−</sup> a un pK<sub>a</sub> = 4,8. Dans une solution de pH = 6,0, quelle espèce prédomine ?",
+                choices: [
+                  "La base CH<sub>3</sub>COO<sup>−</sup>",
+                  "L'acide CH<sub>3</sub>COOH",
+                  "Les deux espèces sont à égalité",
+                  "On ne peut pas le savoir sans connaître le volume"
+                ],
+                answer: 0,
+                hint: "Compare pH et pK<sub>a</sub> : côté acide (< pK<sub>a</sub>) ou côté base (> pK<sub>a</sub>) ?",
+                explanation: "Ici pH = 6,0 > pK<sub>a</sub> = 4,8 : on est dans le domaine de prédominance de la forme basique CH<sub>3</sub>COO<sup>−</sup>."
+              }
+            ]
+          },
+          {
+            id: "ab-s2",
+            title: "Entraînement Bac",
+            subtitle: "Titrages & spectrophotométrie",
+            xpReward: 55,
+            questions: [
+              {
+                id: "ab-2-1",
+                type: "calc",
+                prompt: "On titre V<sub>A</sub> = 20,0 mL d'acide chlorhydrique par de la soude à c<sub>B</sub> = 0,10 mol·L<sup>−1</sup>. L'équivalence est repérée à V<sub>E</sub> = 15,0 mL. Calcule c<sub>A</sub> (en mol·L<sup>−1</sup>).",
+                answer: 0.075,
+                tolerance: 0.002,
+                unit: "mol/L",
+                hint: "À l'équivalence (stœchiométrie 1:1) : c<sub>A</sub> = c<sub>B</sub> × V<sub>E</sub> / V<sub>A</sub>.",
+                explanation: "c<sub>A</sub> = (0,10 × 15,0) / 20,0 = 0,075 mol·L<sup>−1</sup>. Comme V<sub>E</sub> et V<sub>A</sub> sont dans la même unité (mL), inutile de convertir en litres !"
+              },
+              {
+                id: "ab-2-2",
+                type: "order",
+                prompt: "Remets dans l'ordre les 4 étapes pour exploiter un titrage conductimétrique :",
+                steps: [
+                  "Écrire l'équation de la réaction support du titrage",
+                  "Repérer la rupture de pente pour lire V<sub>E</sub>",
+                  "Écrire la relation entre quantités de matière à l'équivalence",
+                  "Calculer la concentration c<sub>A</sub> de l'espèce titrée"
+                ],
+                explanation: "Une rédaction rigoureuse au bac commence toujours par l'équation du titrage avant d'exploiter V<sub>E</sub> et la stœchiométrie."
+              },
+              {
+                id: "ab-2-3",
+                type: "qcm",
+                prompt: "Une solution aqueuse a un pH = 3,0 à 25 °C. Quelle est sa concentration en ions oxonium [H<sub>3</sub>O<sup>+</sup>] ?",
+                choices: [
+                  "1,0 × 10<sup>−3</sup> mol·L<sup>−1</sup>",
+                  "3,0 × 10<sup>−1</sup> mol·L<sup>−1</sup>",
+                  "1,0 × 10<sup>3</sup> mol·L<sup>−1</sup>",
+                  "3,0 × 10<sup>−3</sup> mol·L<sup>−1</sup>"
+                ],
+                answer: 0,
+                hint: "Inverse de −log : [H<sub>3</sub>O<sup>+</sup>] = c° · 10<sup>−pH</sup>.",
+                explanation: "[H<sub>3</sub>O<sup>+</sup>] = 1,0 × 10<sup>−3,0</sup> = 1,0 × 10<sup>−3</sup> mol·L<sup>−1</sup>."
+              },
+              {
+                id: "ab-2-4",
+                type: "calc",
+                prompt: "Un dosage par étalonnage spectrophotométrique donne la droite d'étalonnage A = 250 · c (avec c en mol·L<sup>−1</sup>). Pour A = 0,50, calcule c en <b>mmol·L<sup>−1</sup></b>.",
+                answer: 2.0,
+                tolerance: 0.05,
+                unit: "mmol/L",
+                hint: "Calcule d'abord c = A / 250 en mol·L<sup>−1</sup>, puis multiplie par 1000 pour passer en mmol·L<sup>−1</sup>.",
+                explanation: "c = 0,50 / 250 = 0,0020 mol·L<sup>−1</sup> = 2,0 mmol·L<sup>−1</sup>. Attention à la conversion finale !"
+              }
+            ]
+          },
+          {
+            id: "ab-s3",
+            title: "Boss du chapitre",
+            subtitle: "Dilution, demi-équivalence & Kohlrausch",
+            xpReward: 70,
+            questions: [
+              {
+                id: "ab-3-1",
+                type: "calc",
+                prompt: "Pour réaliser le titrage d'un vinaigre, on dilue la solution commerciale <b>10 fois</b>. On trouve c<sub>dil</sub> = 0,042 mol·L<sup>−1</sup>. Quelle est la concentration c<sub>mère</sub> du vinaigre (en mol·L<sup>−1</sup>) ?",
+                answer: 0.42,
+                tolerance: 0.01,
+                unit: "mol/L",
+                hint: "Facteur de dilution F = 10, donc c<sub>mère</sub> = F × c<sub>dil</sub>.",
+                explanation: "c<sub>mère</sub> = 10 × 0,042 = 0,42 mol·L<sup>−1</sup>. C'est le point que le correcteur vérifie systématiquement au bac !"
+              },
+              {
+                id: "ab-3-2",
+                type: "qcm",
+                prompt: "Lors du titrage pH-métrique d'un acide faible AH par une base forte HO<sup>−</sup>, que vaut le pH à la demi-équivalence (V = V<sub>E</sub> / 2) ?",
+                choices: [
+                  "pH = pK<sub>a</sub>",
+                  "pH = 7,0",
+                  "pH = 2 × pK<sub>a</sub>",
+                  "pH = 14 − pK<sub>a</sub>"
+                ],
+                answer: 0,
+                hint: "À la demi-équivalence, la moitié de AH a été transformée en A<sup>−</sup> : [A<sup>−</sup>] = [AH].",
+                explanation: "Quand [A<sup>−</sup>] = [AH], le terme log([A<sup>−</sup>]/[AH]) = log(1) = 0, donc pH = pK<sub>a</sub>."
+              },
+              {
+                id: "ab-3-3",
+                type: "calc",
+                prompt: "Une solution de NaCl a une concentration c = 10 mol·m<sup>−3</sup>. On donne λ<sub>Na⁺</sub> = 5,0 mS·m<sup>2</sup>·mol<sup>−1</sup> et λ<sub>Cl⁻</sub> = 7,6 mS·m<sup>2</sup>·mol<sup>−1</sup>. Calcule sa conductivité σ en <b>mS·m<sup>−1</sup></b>.",
+                answer: 126,
+                tolerance: 1,
+                unit: "mS/m",
+                hint: "σ = (λ<sub>Na⁺</sub> + λ<sub>Cl⁻</sub>) × c. La concentration est déjà en mol·m<sup>−3</sup> !",
+                explanation: "σ = (5,0 + 7,6) × 10 = 12,6 × 10 = 126 mS·m<sup>−1</sup> (soit 0,126 S·m<sup>−1</sup>)."
+              },
+              {
+                id: "ab-3-4",
+                type: "match",
+                prompt: "Relie chaque méthode expérimentale à sa signature graphique :",
+                pairs: [
+                  { left: "Titrage pH-métrique", right: "Méthode des tangentes au saut de pH" },
+                  { left: "Titrage conductimétrique", right: "Intersection de deux droites" },
+                  { left: "Demi-équivalence (AH/HO<sup>−</sup>)", right: "[AH] = [A<sup>−</sup>] ⇒ pH = pK<sub>a</sub>" },
+                  { left: "Beer-Lambert", right: "Droite A = k·c passant par l'origine" }
+                ],
+                explanation: "Savoir reconnaître instantanément chaque exploitation graphique fait gagner du temps précieux à l'écrit."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "cinetique",
+        title: "Cinétique chimique",
+        shortTitle: "Cinétique",
+        theme: "Constitution et transformations de la matière",
+        icon: "⚗️",
+        accent: "violet",
+        accentBg: "bg-violet-500",
+        accentSoft: "bg-violet-500/15",
+        accentBorder: "border-violet-500/40",
+        accentText: "text-violet-600",
+        accentDark: "border-violet-700",
+        summary: "Facteurs cinétiques, catalyse, vitesse volumique, temps de demi-réaction et loi d'ordre 1.",
+        sheet: {
+          formulas: [
+            { label: "Vitesse volumique d'apparition", expr: "v<sub>app</sub>(t) = <span class='frac'><span>d[P]</span><span>dt</span></span>", units: "en mol·L<sup>−1</sup>·s<sup>−1</sup> (pente de la tangente)" },
+            { label: "Vitesse volumique de disparition", expr: "v<sub>disp</sub>(t) = −<span class='frac'><span>d[R]</span><span>dt</span></span>", units: "toujours positive (signe − car [R] décroît)" },
+            { label: "Temps de demi-réaction", expr: "x(t<sub>1/2</sub>) = <span class='frac'><span>x<sub>f</sub></span><span>2</span></span>", units: "en s, min ou h" },
+            { label: "Loi de vitesse d'ordre 1", expr: "v<sub>disp</sub>(t) = k · [R](t)", units: "k en s<sup>−1</sup> (ou min<sup>−1</sup>)" },
+            { label: "Demie-vie (ordre 1)", expr: "t<sub>1/2</sub> = <span class='frac'><span>ln 2</span><span>k</span></span> &nbsp; ; &nbsp; [R](t) = [R]<sub>0</sub> · e<sup>−k·t</sup>", units: "t<sub>1/2</sub> indépendant de [R]<sub>0</sub>" }
+          ],
+          traps: [
+            "Un catalyseur accélère la réaction mais ne modifie JAMAIS l'état final ni le rendement (et n'apparaît pas dans l'équation bilan).",
+            "Ne pas confondre temps de demi-réaction t<sub>1/2</sub> et durée totale de la réaction (souvent de l'ordre de 5 à 7 × t<sub>1/2</sub> pour un ordre 1).",
+            "Pour la vitesse de disparition, ne pas oublier le signe moins devant d[R]/dt pour obtenir une vitesse positive."
+          ]
+        },
+        stages: [
+          {
+            id: "ci-s1",
+            title: "Découverte",
+            subtitle: "Catalyse, vitesse & t₁/₂",
+            xpReward: 40,
+            questions: [
+              {
+                id: "ci-1-1",
+                type: "qcm",
+                prompt: "Quel est l'effet exact d'un catalyseur sur une transformation chimique ?",
+                choices: [
+                  "Il augmente la vitesse sans modifier l'état final ni être consommé",
+                  "Il augmente l'avancement final x<sub>f</sub> et le rendement",
+                  "Il est consommé en priorité comme réactif limitant",
+                  "Il abaisse l'avancement final pour arrêter la réaction plus vite"
+                ],
+                answer: 0,
+                hint: "Un catalyseur est régénéré à la fin : il agit uniquement sur la cinétique.",
+                explanation: "Un catalyseur accélère la réaction (il diminue t<sub>1/2</sub>) mais laisse l'état final inchangé et n'est pas consommé dans le bilan."
+              },
+              {
+                id: "ci-1-2",
+                type: "match",
+                prompt: "Associe chaque notion de cinétique à sa définition ou formule :",
+                pairs: [
+                  { left: "Vitesse d'apparition de P", right: "v<sub>app</sub> = d[P] / dt" },
+                  { left: "Vitesse de disparition de R", right: "v<sub>disp</sub> = −d[R] / dt" },
+                  { left: "Temps de demi-réaction", right: "x(t<sub>1/2</sub>) = x<sub>f</sub> / 2" },
+                  { left: "Facteur cinétique classique", right: "Température / concentration initiale" }
+                ],
+                explanation: "Retiens le signe moins pour v<sub>disp</sub> : une vitesse volumique est toujours une grandeur positive."
+              },
+              {
+                id: "ci-1-3",
+                type: "qcm",
+                prompt: "Sans apport extérieur, comment évolue généralement la vitesse volumique de disparition d'un réactif au fil du temps ?",
+                choices: [
+                  "Elle diminue car la concentration en réactifs diminue",
+                  "Elle augmente car la réaction s'accélère toute seule",
+                  "Elle reste strictement constante jusqu'à l'état final",
+                  "Elle devient négative après t<sub>1/2</sub>"
+                ],
+                answer: 0,
+                hint: "La concentration des réactifs est un facteur cinétique !",
+                explanation: "Au cours du temps, les réactifs sont consommés : les chocs efficaces sont moins nombreux, donc la pente de la tangente diminue."
+              },
+              {
+                id: "ci-1-4",
+                type: "calc",
+                prompt: "Une réaction chimique atteint un avancement final x<sub>f</sub> = 8,4 mmol. Quelle est la valeur de l'avancement x(t<sub>1/2</sub>) (en mmol) au temps de demi-réaction ?",
+                answer: 4.2,
+                tolerance: 0.05,
+                unit: "mmol",
+                hint: "Par définition, x(t<sub>1/2</sub>) = x<sub>f</sub> / 2.",
+                explanation: "x(t<sub>1/2</sub>) = 8,4 / 2 = 4,2 mmol. Attention : cela ne signifie pas que la réaction est finie au double de t<sub>1/2</sub> !"
+              }
+            ]
+          },
+          {
+            id: "ci-s2",
+            title: "Entraînement Bac",
+            subtitle: "Tangentes & loi d'ordre 1",
+            xpReward: 55,
+            questions: [
+              {
+                id: "ci-2-1",
+                type: "calc",
+                prompt: "La tangente à la courbe [P](t) passe par les points (0 s ; 0,20 mol·L<sup>−1</sup>) et (15 s ; 0,50 mol·L<sup>−1</sup>). Calcule la vitesse volumique d'apparition v<sub>app</sub> (en mol·L<sup>−1</sup>·s<sup>−1</sup>).",
+                answer: 0.02,
+                tolerance: 0.001,
+                unit: "mol·L⁻¹·s⁻¹",
+                hint: "Coefficient directeur de la tangente : Δ[P] / Δt.",
+                explanation: "v<sub>app</sub> = (0,50 − 0,20) / (15 − 0) = 0,30 / 15 = 0,020 mol·L<sup>−1</sup>·s<sup>−1</sup>."
+              },
+              {
+                id: "ci-2-2",
+                type: "order",
+                prompt: "Ordonne les 4 étapes pour lire graphiquement t<sub>1/2</sub> sur la courbe x(t) :",
+                steps: [
+                  "Lire la valeur asymptotique x<sub>f</sub> (avancement final)",
+                  "Calculer x<sub>f</sub> / 2 et le repérer sur l'axe vertical",
+                  "Tracer l'horizontale jusqu'à l'intersection avec la courbe",
+                  "Projeter verticalement sur l'axe des temps pour lire t<sub>1/2</sub>"
+                ],
+                explanation: "Pense à laisser les traits de construction apparents sur la copie le jour du bac blanc !"
+              },
+              {
+                id: "ci-2-3",
+                type: "qcm",
+                prompt: "Pour une réaction modélisée par une loi de vitesse d'ordre 1 par rapport au réactif R, quelle relation vérifie la vitesse de disparition ?",
+                choices: [
+                  "v<sub>disp</sub>(t) = k · [R](t)",
+                  "v<sub>disp</sub>(t) = k · [R](t)<sup>2</sup>",
+                  "v<sub>disp</sub>(t) = k / [R](t)",
+                  "v<sub>disp</sub>(t) = k (constante)"
+                ],
+                answer: 0,
+                hint: "Ordre 1 = exposant 1 sur la concentration [R].",
+                explanation: "Une loi d'ordre 1 signifie que la vitesse de disparition est proportionnelle à la concentration [R] : v<sub>disp</sub> = k·[R]."
+              },
+              {
+                id: "ci-2-4",
+                type: "calc",
+                prompt: "Une réaction d'ordre 1 possède une constante de vitesse k = 0,020 s<sup>−1</sup>. Calcule t<sub>1/2</sub> en secondes (on prend ln 2 ≈ 0,693).",
+                answer: 34.7,
+                tolerance: 0.5,
+                unit: "s",
+                hint: "Pour un ordre 1, t<sub>1/2</sub> = ln(2) / k.",
+                explanation: "t<sub>1/2</sub> = 0,693 / 0,020 = 34,65 s ≈ 34,7 s."
+              }
+            ]
+          },
+          {
+            id: "ci-s3",
+            title: "Boss du chapitre",
+            subtitle: "Décroissance exponentielle & types de catalyse",
+            xpReward: 70,
+            questions: [
+              {
+                id: "ci-3-1",
+                type: "qcm",
+                prompt: "Quel critère permet de vérifier graphiquement qu'une transformation suit une cinétique d'ordre 1 ?",
+                choices: [
+                  "Le temps de demi-réaction t<sub>1/2</sub> est constant (ou ln[R] = f(t) est une droite)",
+                  "La courbe [R](t) est une droite décroissante",
+                  "La vitesse augmente exponentiellement avec le temps",
+                  "t<sub>1/2</sub> double lorsque [R]<sub>0</sub> double"
+                ],
+                answer: 0,
+                hint: "Résoudre d[R]/dt = −k[R] donne [R](t) = [R]<sub>0</sub> e<sup>−kt</sup>.",
+                explanation: "Seul l'ordre 1 donne un t<sub>1/2</sub> indépendant de la concentration initiale et une droite pour ln([R]) en fonction du temps."
+              },
+              {
+                id: "ci-3-2",
+                type: "calc",
+                prompt: "Pour une réaction d'ordre 1, au bout de <b>3 × t<sub>1/2</sub></b>, quel pourcentage (%) de la concentration initiale [R]<sub>0</sub> reste-t-il en solution ?",
+                answer: 12.5,
+                tolerance: 0.2,
+                unit: "%",
+                hint: "Chaque t<sub>1/2</sub> divise la concentration restante par 2 : (1/2)<sup>3</sup>.",
+                explanation: "Après 1 t<sub>1/2</sub> : 50 % ; après 2 t<sub>1/2</sub> : 25 % ; après 3 t<sub>1/2</sub> : 12,5 % !"
+              },
+              {
+                id: "ci-3-3",
+                type: "match",
+                prompt: "Associe chaque technique ou catalyse à sa situation :",
+                pairs: [
+                  { left: "Catalyse homogène", right: "Catalyseur et réactifs dans la même phase" },
+                  { left: "Catalyse hétérogène", right: "Catalyseur solide, réactifs liquides/gaz" },
+                  { left: "Catalyse enzymatique", right: "Catalyseur biologique (protéine)" },
+                  { left: "Trempe chimique", right: "Refroidissement brutal pour figer l'état" }
+                ],
+                explanation: "La trempe chimique exploite la température comme facteur cinétique pour permettre un titrage « au calme »."
+              },
+              {
+                id: "ci-3-4",
+                type: "calc",
+                prompt: "Une réaction d'ordre 1 a t<sub>1/2</sub> = 20 min et [R]<sub>0</sub> = 0,80 mol·L<sup>−1</sup>. Calcule [R] (en mol·L<sup>−1</sup>) après 40 min.",
+                answer: 0.2,
+                tolerance: 0.01,
+                unit: "mol/L",
+                hint: "40 min = 2 × t<sub>1/2</sub> : la concentration a été divisée par 2, deux fois.",
+                explanation: "Après 2 t<sub>1/2</sub> = 40 min, [R] = 0,80 / 2<sup>2</sup> = 0,80 / 4 = 0,20 mol·L<sup>−1</sup>."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ondes",
+        title: "Ondes, Diffraction & Interférences",
+        shortTitle: "Ondes & Optique",
+        theme: "Ondes et signaux",
+        icon: "🌊",
+        accent: "sky",
+        accentBg: "bg-sky-500",
+        accentSoft: "bg-sky-500/15",
+        accentBorder: "border-sky-500/40",
+        accentText: "text-sky-600",
+        accentDark: "border-sky-700",
+        summary: "Niveau sonore, diffraction, interférences lumineuses (Young) et effet Doppler.",
+        sheet: {
+          formulas: [
+            { label: "Niveau d'intensité sonore", expr: "L = 10 · log<span class='frac'><span>I</span><span>I<sub>0</sub></span></span>", units: "L en dB ; I<sub>0</sub> = 1,0×10<sup>−12</sup> W·m<sup>−2</sup>" },
+            { label: "Diffraction (petits angles)", expr: "θ = <span class='frac'><span>λ</span><span>a</span></span> &nbsp; ; &nbsp; L<sub>tache</sub> = <span class='frac'><span>2 · λ · D</span><span>a</span></span>", units: "θ en rad ; λ, a, D, L en m" },
+            { label: "Interférences (δ = d<sub>2</sub> − d<sub>1</sub>)", expr: "Constructives : δ = kλ &nbsp; | &nbsp; Destructives : δ = (k + ½)λ", units: "k entier relatif (∈ ℤ)" },
+            { label: "Interfrange (fentes d'Young)", expr: "i = <span class='frac'><span>λ · D</span><span>b</span></span>", units: "λ, D, b, i tous en m" },
+            { label: "Effet Doppler (approche)", expr: "Source se rapproche ⇒ f<sub>R</sub> &gt; f<sub>E</sub> et λ<sub>R</sub> &lt; λ<sub>E</sub>", units: "Son plus aigu / décalage vers le bleu" }
+          ],
+          traps: [
+            "Doubler l'intensité sonore I ne double pas les dB : cela ajoute exactement +3 dB (car 10·log(2) ≈ 3,0).",
+            "Piège classique des conversions : λ en nm (× 10<sup>−9</sup> m), a ou b en mm (× 10<sup>−3</sup> m), D en m !",
+            "Pour la diffraction, θ = λ/a est en radians, et la largeur de la tache centrale est 2·θ·D = 2λD/a (ne pas oublier le facteur 2 !)."
+          ]
+        },
+        stages: [
+          {
+            id: "on-s1",
+            title: "Découverte",
+            subtitle: "Diffraction & son",
+            xpReward: 40,
+            questions: [
+              {
+                id: "on-1-1",
+                type: "qcm",
+                prompt: "À quelle condition le phénomène de diffraction d'une onde lumineuse par une fente de largeur <i>a</i> est-il nettement observable ?",
+                choices: [
+                  "Lorsque la largeur a est de l'ordre de grandeur de λ (ou inférieure)",
+                  "Lorsque la largeur a est 1000 fois plus grande que λ",
+                  "Uniquement lorsque la lumière est blanche",
+                  "Uniquement dans le vide absolu"
+                ],
+                answer: 0,
+                hint: "Pense à la formule θ = λ / a : pour que θ ne soit pas quasi nul, il faut a proche de λ.",
+                explanation: "La diffraction devient marquée lorsque la taille de l'obstacle ou de l'ouverture a est voisine de la longueur d'onde λ (a ≤ 100·λ environ pour la lumière)."
+              },
+              {
+                id: "on-1-2",
+                type: "match",
+                prompt: "Relie chaque grandeur ondulatoire à sa formule :",
+                pairs: [
+                  { left: "Niveau sonore L (en dB)", right: "10 · log(I / I<sub>0</sub>)" },
+                  { left: "Demi-angle de diffraction θ", right: "λ / a" },
+                  { left: "Interfrange d'Young i", right: "λ · D / b" },
+                  { left: "Interférence constructive", right: "δ = k · λ" }
+                ],
+                explanation: "Observe bien la différence entre a (largeur d'une fente pour la diffraction) et b (distance entre les deux fentes pour les interférences)."
+              },
+              {
+                id: "on-1-3",
+                type: "calc",
+                prompt: "Un laser rouge (λ = 650 nm) traverse une fente de largeur a = 0,10 mm. Calcule l'écart angulaire θ en <b>milliradians (mrad)</b>.",
+                answer: 6.5,
+                tolerance: 0.1,
+                unit: "mrad",
+                hint: "θ = λ / a avec λ = 650 × 10<sup>−9</sup> m et a = 1,0 × 10<sup>−4</sup> m, puis × 1000.",
+                explanation: "θ = (650×10<sup>−9</sup>) / (1,0×10<sup>−4</sup>) = 6,5×10<sup>−3</sup> rad = 6,5 mrad."
+              },
+              {
+                id: "on-1-4",
+                type: "qcm",
+                prompt: "Un haut-parleur produit 60 dB. On en ajoute un second identique au même endroit (intensité I doublée). Quel niveau sonore perçoit-on ?",
+                choices: [
+                  "63 dB",
+                  "120 dB",
+                  "60 dB",
+                  "66 dB"
+                ],
+                answer: 0,
+                hint: "10 · log(2I / I<sub>0</sub>) = 10 · log(I / I<sub>0</sub>) + 10 · log(2).",
+                explanation: "L'échelle en dB est logarithmique : doubler l'intensité I ajoute +3 dB (et non pas × 2), soit 63 dB."
+              }
+            ]
+          },
+          {
+            id: "on-s2",
+            title: "Entraînement Bac",
+            subtitle: "Calculs SI & effet Doppler",
+            xpReward: 55,
+            questions: [
+              {
+                id: "on-2-1",
+                type: "calc",
+                prompt: "Une onde sonore a une intensité I = 1,0 × 10<sup>−5</sup> W·m<sup>−2</sup>. Sachant que I<sub>0</sub> = 1,0 × 10<sup>−12</sup> W·m<sup>−2</sup>, calcule le niveau sonore L en dB.",
+                answer: 70,
+                tolerance: 0.5,
+                unit: "dB",
+                hint: "I / I<sub>0</sub> = 10<sup>7</sup>, donc log(10<sup>7</sup>) = 7.",
+                explanation: "L = 10 × log(10<sup>−5</sup> / 10<sup>−12</sup>) = 10 × log(10<sup>7</sup>) = 70 dB."
+              },
+              {
+                id: "on-2-2",
+                type: "calc",
+                prompt: "Une fente a = 0,050 mm diffracte un laser λ = 500 nm sur un écran à D = 2,0 m. Calcule la largeur L de la tache centrale en <b>cm</b>.",
+                answer: 4.0,
+                tolerance: 0.1,
+                unit: "cm",
+                hint: "L = 2 · λ · D / a (n'oublie pas le facteur 2 !).",
+                explanation: "L = (2 × 500×10<sup>−9</sup> × 2,0) / (5,0×10<sup>−5</sup>) = 0,040 m = 4,0 cm."
+              },
+              {
+                id: "on-2-3",
+                type: "order",
+                prompt: "Ordonne les étapes pour exploiter une figure d'interférences d'Young :",
+                steps: [
+                  "Convertir λ, D et b en mètres (unités SI)",
+                  "Calculer l'interfrange i = λ · D / b",
+                  "Comparer la différence de marche δ à un multiple de λ",
+                  "Conclure : frange brillante (constructive) ou sombre (destructive)"
+                ],
+                explanation: "Les erreurs d'interférences au bac viennent à 80 % d'une mauvaise conversion nm / mm / m."
+              },
+              {
+                id: "on-2-4",
+                type: "qcm",
+                prompt: "Une sirène d'ambulance se rapproche rapidement d'un piéton immobile. Que constate-t-il par effet Doppler ?",
+                choices: [
+                  "Une fréquence reçue plus grande (son plus aigu)",
+                  "Une fréquence reçue plus faible (son plus grave)",
+                  "Une longueur d'onde reçue plus grande",
+                  "La vitesse du son dans l'air augmente"
+                ],
+                answer: 0,
+                hint: "Les fronts d'onde se compriment devant la source en mouvement.",
+                explanation: "Quand la source se rapproche, les crêtes d'onde sont rapprochées : λ<sub>R</sub> &lt; λ<sub>E</sub> donc f<sub>R</sub> &gt; f<sub>E</sub> (son plus aigu)."
+              }
+            ]
+          },
+          {
+            id: "on-s3",
+            title: "Boss du chapitre",
+            subtitle: "Fentes d'Young & décalage spectral",
+            xpReward: 70,
+            questions: [
+              {
+                id: "on-3-1",
+                type: "calc",
+                prompt: "Fentes d'Young : λ = 600 nm, écran à D = 1,5 m, écart entre fentes b = 0,30 mm. Calcule l'interfrange i en <b>mm</b>.",
+                answer: 3.0,
+                tolerance: 0.1,
+                unit: "mm",
+                hint: "i = λ · D / b en mètres, puis × 1000 pour les mm.",
+                explanation: "i = (600×10<sup>−9</sup> × 1,5) / (3,0×10<sup>−4</sup>) = 3,0×10<sup>−3</sup> m = 3,0 mm."
+              },
+              {
+                id: "on-3-2",
+                type: "qcm",
+                prompt: "Le spectre d'une galaxie lointaine montre un décalage vers le rouge (<i>redshift</i>) par rapport aux raies mesurées en laboratoire. Que peut-on affirmer ?",
+                choices: [
+                  "λ<sub>R</sub> &gt; λ<sub>E</sub> : la galaxie s'éloigne de la Terre",
+                  "λ<sub>R</sub> &lt; λ<sub>E</sub> : la galaxie se rapproche de la Terre",
+                  "λ<sub>R</sub> &gt; λ<sub>E</sub> : la galaxie se rapproche de la Terre",
+                  "f<sub>R</sub> &gt; f<sub>E</sub> : la galaxie est immobile"
+                ],
+                answer: 0,
+                hint: "Dans le spectre visible, le rouge correspond aux plus grandes longueurs d'onde.",
+                explanation: "Un décalage vers le rouge signifie λ<sub>R</sub> &gt; λ<sub>E</sub> (et f<sub>R</sub> &lt; f<sub>E</sub>) : la source s'éloigne par effet Doppler-Fizeau."
+              },
+              {
+                id: "on-3-3",
+                type: "calc",
+                prompt: "Deux ondes cohérentes (λ = 500 nm) se superposent en M avec une différence de marche δ = 1,25 µm. Calcule le rapport δ / λ (pour savoir si l'interférence est constructive ou destructive).",
+                answer: 2.5,
+                tolerance: 0.05,
+                unit: "",
+                hint: "Convertis 1,25 µm en nm (1250 nm) puis divise par 500 nm.",
+                explanation: "δ / λ = 1250 / 500 = 2,5 = 2 + 1/2 : comme c'est un demi-entier, l'interférence est destructive (frange sombre) !"
+              },
+              {
+                id: "on-3-4",
+                type: "match",
+                prompt: "Relie chaque évolution à son effet physique :",
+                pairs: [
+                  { left: "On réduit la largeur a de la fente", right: "L'écart angulaire θ augmente" },
+                  { left: "On éloigne l'écran (D augmente)", right: "L'interfrange i augmente" },
+                  { left: "δ = (k + ½)λ", right: "Interférence destructive (sombre)" },
+                  { left: "Source en approche", right: "λ<sub>R</sub> &lt; λ<sub>E</sub> et f<sub>R</sub> &gt; f<sub>E</sub>" }
+                ],
+                explanation: "Ces relations de proportionnalité tombent très souvent en QCM ou en question qualitative au bac !"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "mecanique",
+        title: "Cinématique & Lois de Newton",
+        shortTitle: "Mécanique",
+        theme: "Mouvement et interactions",
+        icon: "🚀",
+        accent: "orange",
+        accentBg: "bg-orange-500",
+        accentSoft: "bg-orange-500/15",
+        accentBorder: "border-orange-500/40",
+        accentText: "text-orange-600",
+        accentDark: "border-orange-700",
+        summary: "Vecteurs position/vitesse/accélération, repère de Frenet, 2e loi de Newton et tir parabolique.",
+        sheet: {
+          formulas: [
+            { label: "Vitesse & accélération", expr: "<span class='vec'>v</span> = <span class='frac'><span>d<span class='vec'>OM</span></span><span>dt</span></span> &nbsp; ; &nbsp; <span class='vec'>a</span> = <span class='frac'><span>d<span class='vec'>v</span></span><span>dt</span></span>", units: "v en m·s<sup>−1</sup> ; a en m·s<sup>−2</sup>" },
+            { label: "Repère de Frenet", expr: "<span class='vec'>a</span> = <span class='frac'><span>dv</span><span>dt</span></span><span class='vec'>u</span><sub>t</sub> + <span class='frac'><span>v<sup>2</sup></span><span>R</span></span><span class='vec'>u</span><sub>n</sub>", units: "R rayon de courbure (m)" },
+            { label: "2e loi de Newton", expr: "∑<span class='vec'>F</span><sub>ext</sub> = m · <span class='vec'>a</span>", units: "m en kg ; F en N (réf. galiléen)" },
+            { label: "Équations horaires (champ <span class='vec'>g</span>)", expr: "x(t) = (v<sub>0</sub> cos α)t &nbsp; ; &nbsp; y(t) = −½gt<sup>2</sup> + (v<sub>0</sub> sin α)t + y<sub>0</sub>", units: "axe Oy vertical vers le haut" },
+            { label: "Sommet de la trajectoire", expr: "v<sub>y</sub>(t<sub>S</sub>) = 0 &nbsp; ⇒ &nbsp; t<sub>S</sub> = <span class='frac'><span>v<sub>0</sub> sin α</span><span>g</span></span>", units: "v<sub>x</sub> reste non nulle au sommet !" }
+          ],
+          traps: [
+            "Ne jamais oublier les constantes d'intégration (conditions initiales v<sub>0x</sub>, v<sub>0y</sub>, x<sub>0</sub>, y<sub>0</sub>) lors des primitives successives !",
+            "Au sommet d'un tir parabolique, v<sub>y</sub> = 0 mais la vitesse totale n'est PAS nulle (v<sub>x</sub> = v<sub>0</sub> cos α) et l'accélération vaut toujours <span class='vec'>g</span>.",
+            "Toujours citer « système », « référentiel supposé galiléen » et « bilan des forces » avant d'écrire la 2e loi de Newton."
+          ]
+        },
+        stages: [
+          {
+            id: "me-s1",
+            title: "Découverte",
+            subtitle: "Vecteurs, Frenet & 2e loi",
+            xpReward: 40,
+            questions: [
+              {
+                id: "me-1-1",
+                type: "qcm",
+                prompt: "Dans un référentiel galiléen, pour un système de masse constante <i>m</i>, quelle relation traduit la deuxième loi de Newton ?",
+                choices: [
+                  "∑<span class='vec'>F</span><sub>ext</sub> = m · <span class='vec'>a</span>",
+                  "∑<span class='vec'>F</span><sub>ext</sub> = m · <span class='vec'>v</span>",
+                  "∑<span class='vec'>F</span><sub>ext</sub> = <span class='frac'><span><span class='vec'>a</span></span><span>m</span></span>",
+                  "∑<span class='vec'>F</span><sub>ext</sub> = ½ · m · v<sup>2</sup>"
+                ],
+                answer: 0,
+                hint: "Les forces extérieures provoquent une accélération, pas une vitesse !",
+                explanation: "En Terminale (masse constante), ∑<span class='vec'>F</span><sub>ext</sub> = m · <span class='vec'>a</span>. N'oublie jamais de préciser le référentiel galiléen !"
+              },
+              {
+                id: "me-1-2",
+                type: "match",
+                prompt: "Associe chaque grandeur cinématique à son expression :",
+                pairs: [
+                  { left: "Vecteur vitesse", right: "d<span class='vec'>OM</span> / dt" },
+                  { left: "Vecteur accélération", right: "d<span class='vec'>v</span> / dt" },
+                  { left: "Accélération normale (Frenet)", right: "a<sub>n</sub> = v<sup>2</sup> / R" },
+                  { left: "Accélération tangentielle", right: "a<sub>t</sub> = dv / dt" }
+                ],
+                explanation: "Dans le repère de Frenet, a<sub>t</sub> mesure la variation de la valeur de la vitesse, et a<sub>n</sub> le changement de direction."
+              },
+              {
+                id: "me-1-3",
+                type: "qcm",
+                prompt: "Un mobile effectue un mouvement circulaire <b>uniforme</b> de rayon R à la vitesse constante v. Que vaut son vecteur accélération dans le repère de Frenet ?",
+                choices: [
+                  "<span class='vec'>a</span> = (v<sup>2</sup> / R) · <span class='vec'>u</span><sub>n</sub> (centripète)",
+                  "<span class='vec'>a</span> = <span class='vec'>0</span>",
+                  "<span class='vec'>a</span> = (v<sup>2</sup> / R) · <span class='vec'>u</span><sub>t</sub>",
+                  "<span class='vec'>a</span> = (dv / dt) · <span class='vec'>u</span><sub>n</sub>"
+                ],
+                answer: 0,
+                hint: "Uniforme ⇒ v = constante, donc dv/dt = 0.",
+                explanation: "Même à vitesse constante, le vecteur vitesse tourne ! Donc a<sub>t</sub> = 0 mais a<sub>n</sub> = v<sup>2</sup>/R dirige <span class='vec'>a</span> vers le centre."
+              },
+              {
+                id: "me-1-4",
+                type: "calc",
+                prompt: "Une voiture de masse m = 1 000 kg accélère sur route plane avec a = 2,5 m·s<sup>−2</sup>. Calcule la norme de la résultante des forces extérieures en <b>kN</b>.",
+                answer: 2.5,
+                tolerance: 0.05,
+                unit: "kN",
+                hint: "F = m × a en newtons, puis divise par 1000 pour convertir en kN.",
+                explanation: "F = 1000 × 2,5 = 2500 N = 2,5 kN."
+              }
+            ]
+          },
+          {
+            id: "me-s2",
+            title: "Entraînement Bac",
+            subtitle: "Chute libre & projectiles",
+            xpReward: 55,
+            questions: [
+              {
+                id: "me-2-1",
+                type: "order",
+                prompt: "Remets dans l'ordre la démonstration type bac pour établir les équations horaires d'un projectile :",
+                steps: [
+                  "Définir système, référentiel galiléen et bilan des forces (<span class='vec'>P</span> seul)",
+                  "Appliquer la 2e loi de Newton pour obtenir <span class='vec'>a</span> = <span class='vec'>g</span>",
+                  "Intégrer <span class='vec'>a</span>(t) avec (v<sub>0x</sub>, v<sub>0y</sub>) pour trouver <span class='vec'>v</span>(t)",
+                  "Intégrer <span class='vec'>v</span>(t) avec (x<sub>0</sub>, y<sub>0</sub>) pour trouver <span class='vec'>OM</span>(t)"
+                ],
+                explanation: "C'est l'enchaînement classique qui rapporte le maximum de points sur l'exercice de mécanique !"
+              },
+              {
+                id: "me-2-2",
+                type: "calc",
+                prompt: "Un ballon est lancé avec v<sub>0</sub> = 20 m·s<sup>−1</sup> et un angle α = 30° (sin 30° = 0,50). Avec g = 10 m·s<sup>−2</sup>, calcule le temps t<sub>S</sub> (en s) pour atteindre le sommet.",
+                answer: 1.0,
+                tolerance: 0.05,
+                unit: "s",
+                hint: "Au sommet, v<sub>y</sub>(t<sub>S</sub>) = −g·t<sub>S</sub> + v<sub>0</sub>·sin(α) = 0.",
+                explanation: "t<sub>S</sub> = (v<sub>0</sub> · sin 30°) / g = (20 × 0,50) / 10 = 1,0 s."
+              },
+              {
+                id: "me-2-3",
+                type: "qcm",
+                prompt: "Dans le champ de pesanteur uniforme (frottements négligés, axe Oy vertical vers le haut), que vaut la composante a<sub>x</sub> de l'accélération ?",
+                choices: [
+                  "a<sub>x</sub> = 0 (mouvement horizontal uniforme)",
+                  "a<sub>x</sub> = −g",
+                  "a<sub>x</sub> = +g",
+                  "a<sub>x</sub> = v<sub>0</sub> · cos α"
+                ],
+                answer: 0,
+                hint: "Le poids est purement vertical : sa projection sur l'axe horizontal Ox est nulle.",
+                explanation: "P<sub>x</sub> = 0 ⇒ a<sub>x</sub> = 0. Par conséquent, v<sub>x</sub>(t) = v<sub>0</sub> cos α reste constante tout au long du vol !"
+              },
+              {
+                id: "me-2-4",
+                type: "calc",
+                prompt: "Un satellite en mouvement circulaire uniforme a une vitesse v = 7 000 m·s<sup>−1</sup> sur une orbite de rayon R = 7,0 × 10<sup>6</sup> m. Calcule son accélération normale a<sub>n</sub> (en m·s<sup>−2</sup>).",
+                answer: 7.0,
+                tolerance: 0.1,
+                unit: "m/s²",
+                hint: "Utilise a<sub>n</sub> = v<sup>2</sup> / R.",
+                explanation: "a<sub>n</sub> = (7000)<sup>2</sup> / (7,0×10<sup>6</sup>) = (49×10<sup>6</sup>) / (7,0×10<sup>6</sup>) = 7,0 m·s<sup>−2</sup>."
+              }
+            ]
+          },
+          {
+            id: "me-s3",
+            title: "Boss du chapitre",
+            subtitle: "Hauteur maximale, dérivation & synthèse",
+            xpReward: 70,
+            questions: [
+              {
+                id: "me-3-1",
+                type: "calc",
+                prompt: "Un projectile part du sol (y<sub>0</sub> = 0) avec v<sub>0</sub> = 20 m·s<sup>−1</sup> et α = 30° (sin 30° = 0,50 ; g = 10 m·s<sup>−2</sup>). Sachant qu'il atteint le sommet à t<sub>S</sub> = 1,0 s, calcule la hauteur maximale y<sub>max</sub> (en m).",
+                answer: 5.0,
+                tolerance: 0.1,
+                unit: "m",
+                hint: "y(t<sub>S</sub>) = −½·g·t<sub>S</sub><sup>2</sup> + (v<sub>0</sub>·sin α)·t<sub>S</sub>.",
+                explanation: "y(1,0) = −5 × (1,0)<sup>2</sup> + 10 × 1,0 = 5,0 m."
+              },
+              {
+                id: "me-3-2",
+                type: "qcm",
+                prompt: "Une pierre est lancée verticalement vers le haut (frottements négligés). Au sommet exact de sa trajectoire, que valent sa vitesse et son accélération ?",
+                choices: [
+                  "v = 0 m·s<sup>−1</sup> et <span class='vec'>a</span> = <span class='vec'>g</span> ≠ <span class='vec'>0</span>",
+                  "v = 0 m·s<sup>−1</sup> et <span class='vec'>a</span> = <span class='vec'>0</span>",
+                  "v ≠ 0 m·s<sup>−1</sup> et <span class='vec'>a</span> = <span class='vec'>0</span>",
+                  "v = −g et <span class='vec'>a</span> = <span class='vec'>0</span>"
+                ],
+                answer: 0,
+                hint: "Le poids s'exerce-t-il encore au sommet de la trajectoire ?",
+                explanation: "La pierre s'arrête un instant (v = 0), mais son poids agit toujours : son accélération reste constamment égale à <span class='vec'>g</span> !"
+              },
+              {
+                id: "me-3-3",
+                type: "calc",
+                prompt: "La position horizontale d'un mobile suit x(t) = 3t<sup>2</sup> − 2t + 1 (en m). Calcule sa vitesse v<sub>x</sub> (en m·s<sup>−1</sup>) à l'instant t = 2 s.",
+                answer: 10,
+                tolerance: 0.1,
+                unit: "m/s",
+                hint: "Dérive x(t) par rapport à t, puis remplace t par 2.",
+                explanation: "v<sub>x</sub>(t) = dx/dt = 6t − 2. À t = 2 s : v<sub>x</sub>(2) = 6×2 − 2 = 10 m·s<sup>−1</sup>."
+              },
+              {
+                id: "me-3-4",
+                type: "match",
+                prompt: "Associe chaque situation mécanique à sa propriété clé :",
+                pairs: [
+                  { left: "Mouvement rectiligne uniforme", right: "<span class='vec'>a</span> = <span class='vec'>0</span>" },
+                  { left: "Sommet d'un tir parabolique", right: "v<sub>y</sub> = 0 et a<sub>y</sub> = −g" },
+                  { left: "Portée d'un tir (y = 0)", right: "Distance x atteinte à l'impact" },
+                  { left: "Conditions initiales (t = 0)", right: "Fixent les constantes d'intégration" }
+                ],
+                explanation: "Tu as maintenant tous les réflexes de mécanique du 1er trimestre. Quarky est fier de toi !"
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. BANQUE DU SPRINT FORMULES (60 s) — 18 formules clés
+    // =========================================================================
+    const SPRINT_FORMULAS = [
+      { q: "Définition du pH", a: "pH = −log([H<sub>3</sub>O<sup>+</sup>] / c°)" },
+      { q: "Concentration en ions H<sub>3</sub>O<sup>+</sup>", a: "[H<sub>3</sub>O<sup>+</sup>] = c° · 10<sup>−pH</sup>" },
+      { q: "Constante d'acidité K<sub>a</sub>", a: "[A<sup>−</sup>][H<sub>3</sub>O<sup>+</sup>] / ([AH]·c°)" },
+      { q: "Loi de Beer-Lambert", a: "A = ε · ℓ · c" },
+      { q: "Loi de Kohlrausch", a: "σ = ∑ λ<sub>i</sub> · [X<sub>i</sub>]" },
+      { q: "Relation à l'équivalence (1:1)", a: "c<sub>A</sub> · V<sub>A</sub> = c<sub>B</sub> · V<sub>E</sub>" },
+      { q: "Vitesse volumique d'apparition", a: "v<sub>app</sub> = d[P] / dt" },
+      { q: "Vitesse volumique de disparition", a: "v<sub>disp</sub> = −d[R] / dt" },
+      { q: "Avancement à t<sub>1/2</sub>", a: "x(t<sub>1/2</sub>) = x<sub>f</sub> / 2" },
+      { q: "Loi de vitesse d'ordre 1", a: "v<sub>disp</sub> = k · [R]" },
+      { q: "Temps de demi-réaction (ordre 1)", a: "t<sub>1/2</sub> = ln(2) / k" },
+      { q: "Niveau d'intensité sonore", a: "L = 10 · log(I / I<sub>0</sub>)" },
+      { q: "Demi-angle de diffraction", a: "θ = λ / a" },
+      { q: "Largeur de la tache centrale", a: "L = 2 · λ · D / a" },
+      { q: "Interfrange (fentes d'Young)", a: "i = λ · D / b" },
+      { q: "Deuxième loi de Newton", a: "∑<span class='vec'>F</span><sub>ext</sub> = m · <span class='vec'>a</span>" },
+      { q: "Accélération normale (Frenet)", a: "a<sub>n</sub> = v<sup>2</sup> / R" },
+      { q: "Position verticale en chute libre", a: "y(t) = −½gt<sup>2</sup> + v<sub>0y</sub>t + y<sub>0</sub>" }
+    ];
+
+    // =========================================================================
+    // 3. DÉFI CHRONO « PIÈGES DU BAC » — 10 Vrai / Faux
+    // =========================================================================
+    const TRAPS_QUESTIONS = [
+      {
+        statement: "Doubler l'intensité sonore I d'une enceinte double son niveau d'intensité sonore L en décibels.",
+        isTrue: false,
+        explanation: "Faux ! L'échelle en dB est logarithmique : multiplier I par 2 ajoute +3 dB (car 10·log 2 ≈ 3,0)."
+      },
+      {
+        statement: "Un catalyseur accélère la réaction chimique et augmente la valeur de l'avancement final x<sub>f</sub>.",
+        isTrue: false,
+        explanation: "Faux ! Un catalyseur accélère la cinétique mais ne modifie jamais l'état final ni le rendement."
+      },
+      {
+        statement: "Dans la loi de Kohlrausch σ = ∑ λ<sub>i</sub>[X<sub>i</sub>], les concentrations s'expriment en mol·m<sup>−3</sup> (unités SI).",
+        isTrue: true,
+        explanation: "Vrai ! 1 mol·L<sup>−1</sup> = 1 000 mol·m<sup>−3</sup>. Oublier ce facteur 1000 est un grand classique d'erreur au bac."
+      },
+      {
+        statement: "Au sommet d'un tir parabolique (frottements négligés), le vecteur vitesse et le vecteur accélération sont tous deux nuls.",
+        isTrue: false,
+        explanation: "Faux ! Au sommet, v<sub>y</sub> = 0 mais v<sub>x</sub> = v<sub>0</sub> cos α ≠ 0, et l'accélération vaut toujours <span class='vec'>g</span>."
+      },
+      {
+        statement: "Pour une réaction d'ordre 1, le temps de demi-réaction t<sub>1/2</sub> est indépendant de la concentration initiale [R]<sub>0</sub>.",
+        isTrue: true,
+        explanation: "Vrai ! Car t<sub>1/2</sub> = ln(2) / k ne dépend que de la constante de vitesse k."
+      },
+      {
+        statement: "Lors du titrage d'un acide faible par une base forte, on a pH = pK<sub>a</sub> à l'équivalence (V = V<sub>E</sub>).",
+        isTrue: false,
+        explanation: "Faux ! On a pH = pK<sub>a</sub> à la <b>demi-équivalence</b> (V = V<sub>E</sub> / 2), lorsque [A<sup>−</sup>] = [AH]."
+      },
+      {
+        statement: "En diffraction lumineuse, si on diminue la largeur <i>a</i> de la fente, la tache centrale sur l'écran s'élargit.",
+        isTrue: true,
+        explanation: "Vrai ! Car L = 2·λ·D / a : L est inversement proportionnelle à a."
+      },
+      {
+        statement: "Lorsque deux ondes cohérentes se rencontrent avec une différence de marche δ = 2,5 λ, l'interférence est constructive.",
+        isTrue: false,
+        explanation: "Faux ! δ = (2 + ½)λ est un multiple demi-entier de λ : les ondes sont en opposition de phase (interférence destructive, frange sombre)."
+      },
+      {
+        statement: "Un mobile en mouvement circulaire uniforme possède une accélération non nulle dirigée vers le centre du cercle.",
+        isTrue: true,
+        explanation: "Vrai ! Dans le repère de Frenet, a<sub>t</sub> = 0 mais a<sub>n</sub> = v<sup>2</sup>/R ≠ 0 : <span class='vec'>a</span> est centripète."
+      },
+      {
+        statement: "Si une source lumineuse s'éloigne de nous, la longueur d'onde reçue λ<sub>R</sub> est plus grande que la longueur d'onde émise λ<sub>E</sub>.",
+        isTrue: true,
+        explanation: "Vrai ! C'est le décalage vers le rouge (<i>redshift</i>) utilisé en astrophysique pour mesurer la fuite des galaxies."
+      }
+    ];
+
+    // =========================================================================
+    // 4. BADGES (8 badges à débloquer)
+    // =========================================================================
+    const BADGES = [
+      { id: "first_step", icon: "🚀", title: "Premier Décollage", desc: "Valider une première étape de parcours", check: (s) => Object.keys(s.completedStages).length >= 1 },
+      { id: "ph_master", icon: "🧪", title: "Maître du pH", desc: "Compléter les 3 étapes d'Acides & Titrages", check: (s) => isModuleDone(s, "acides-bases") },
+      { id: "kinetics_pro", icon: "⚗️", title: "Pro de la Cinétique", desc: "Compléter les 3 étapes de Cinétique", check: (s) => isModuleDone(s, "cinetique") },
+      { id: "wave_lord", icon: "🌊", title: "Seigneur des Ondes", desc: "Compléter les 3 étapes d'Ondes & Optique", check: (s) => isModuleDone(s, "ondes") },
+      { id: "newton_ace", icon: "🛸", title: "As de Newton", desc: "Compléter les 3 étapes de Mécanique", check: (s) => isModuleDone(s, "mecanique") },
+      { id: "combo_fire", icon: "🔥", title: "En Feu !", desc: "Enchaîner 5 bonnes réponses de suite", check: (s) => s.maxCombo >= 5 },
+      { id: "sprinter_60", icon: "⚡", title: "Sprinter 60s", desc: "Réussir 8 formules en un Sprint 60s", check: (s) => s.bestSprint >= 8 },
+      { id: "bac_ready", icon: "🎓", title: "Prête pour le Bac Blanc", desc: "Obtenir au moins 14/20 au Mini Bac Blanc", check: (s) => s.bestBacBlanc >= 14 }
+    ];
+
+    // Index global des questions pour l'atelier Zéro Erreur & Mini Bac Blanc
+    const ALL_QUESTIONS = [];
+    MODULES.forEach((mod) => {
+      mod.stages.forEach((st) => {
+        st.questions.forEach((q) => {
+          ALL_QUESTIONS.push({ ...q, moduleId: mod.id, moduleTitle: mod.shortTitle, stageId: st.id });
+        });
+      });
+    });
+
+    function isModuleDone(s, modId) {
+      const mod = MODULES.find((m) => m.id === modId);
+      return mod ? mod.stages.every((st) => s.completedStages[st.id] !== undefined) : false;
+    }
+
+    // =========================================================================
+    // 5. ÉTAT & PERSISTANCE (localStorage sécurisé)
+    // =========================================================================
+    const STORAGE_KEY = "physiquest_v1";
+
+    function todayISO() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function defaultState() {
+      return {
+        xp: 0,
+        streak: 0,
+        lastPlayDate: null,
+        completedStages: {},
+        mistakes: [],
+        badges: [],
+        bestSprint: 0,
+        bestBacBlanc: -1,
+        trapsDone: 0,
+        totalCorrect: 0,
+        totalAnswered: 0,
+        maxCombo: 0,
+        carMode: false,
+        soundOn: false
+      };
+    }
+
+    let audioCtx = null;
+    let lastShareText = "";
+
+    function playSound(type) {
+      if (!state.soundOn) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const notes = type === "good" ? [[523.25, 0, 0.09], [659.25, 0.08, 0.14]]
+          : type === "bad" ? [[261.63, 0, 0.1], [220.0, 0.09, 0.15]]
+          : type === "win" ? [[523.25, 0, 0.1], [659.25, 0.1, 0.1], [783.99, 0.2, 0.22]]
+          : [[587.33, 0, 0.07]];
+        notes.forEach(([freq, delay, dur]) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type === "bad" ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(freq, now + delay);
+          gain.gain.setValueAtTime(0.001, now + delay);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + delay + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + delay);
+          osc.stop(now + delay + dur + 0.02);
+        });
+      } catch (e) {
+        // Audio non bloquant
+      }
+    }
+
+    function applyPrefsUI() {
+      const body = document.body;
+      if (body && body.classList) {
+        if (state.carMode) body.classList.add("car-mode");
+        else body.classList.remove("car-mode");
+      }
+      const carBtn = document.getElementById("btn-car-mode");
+      if (carBtn) {
+        if (state.carMode) carBtn.classList.add("is-on");
+        else carBtn.classList.remove("is-on");
+        carBtn.setAttribute("aria-pressed", state.carMode ? "true" : "false");
+      }
+      const soundBtn = document.getElementById("btn-sound");
+      const soundIcon = document.getElementById("sound-icon");
+      if (soundBtn) {
+        if (state.soundOn) soundBtn.classList.add("is-on");
+        else soundBtn.classList.remove("is-on");
+        soundBtn.setAttribute("aria-pressed", state.soundOn ? "true" : "false");
+      }
+      if (soundIcon) soundIcon.textContent = state.soundOn ? "🔊" : "🔇";
+    }
+
+    function toggleCarMode() {
+      state.carMode = !state.carMode;
+      saveState();
+      applyPrefsUI();
+      if (!session) {
+        setBanner(
+          state.carMode ? "idle" : "happy",
+          state.carMode
+            ? "<b>Mode Confort Voiture activé</b> : texte agrandi et animations coupées pour lire tranquille !"
+            : "Mode normal réactivé : retour des animations et des confettis !"
+        );
+      }
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      saveState();
+      applyPrefsUI();
+      if (state.soundOn) playSound("ping");
+    }
+
+    function setShareFeedback(msg) {
+      const el = document.getElementById("share-feedback");
+      if (el) {
+        el.textContent = msg;
+        el.classList.remove("hidden");
+      }
+    }
+
+    function fallbackCopyShare(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => setShareFeedback("✅ Score copié ! Colle-le dans un SMS ou WhatsApp."),
+            () => setShareFeedback("Copie ce score : " + text)
+          );
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        setShareFeedback("✅ Score copié ! Colle-le dans un SMS ou WhatsApp.");
+      } catch (e) {
+        setShareFeedback("Score prêt : " + text);
+      }
+    }
+
+    function shareScore() {
+      const text = lastShareText || `PhysiQuest — ${state.xp} XP, série de ${state.streak} j et ${computeReadiness()} % prête pour le Bac Blanc !`;
+      if (navigator.share) {
+        navigator.share({ title: "PhysiQuest", text }).then(
+          () => setShareFeedback("✅ Score partagé !"),
+          (err) => {
+            if (err && err.name === "AbortError") return;
+            fallbackCopyShare(text);
+          }
+        );
+      } else {
+        fallbackCopyShare(text);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Fallback silencieux si localStorage est indisponible
+      }
+    }
+
+    let state = loadState();
+    let currentTab = "path";
+    let session = null; // session active (stage / sprint / traps / bacblanc / errors)
+    let sessionCombo = 0;
+    let activeTimer = null;
+    let bannerMood = "idle";
+    let bannerMessage = "Prête pour 5 minutes de physique ? On sécurise des points faciles pour le bac blanc !";
+
+    function registerActivityDate() {
+      const today = todayISO();
+      if (state.lastPlayDate === today) return;
+      if (state.lastPlayDate) {
+        const prev = new Date(state.lastPlayDate + "T12:00:00");
+        const curr = new Date(today + "T12:00:00");
+        const diffDays = Math.round((curr - prev) / 86400000);
+        state.streak = diffDays === 1 ? state.streak + 1 : 1;
+      } else {
+        state.streak = 1;
+      }
+      state.lastPlayDate = today;
+      saveState();
+    }
+
+    function computeReadiness() {
+      const totalStages = MODULES.reduce((acc, m) => acc + m.stages.length, 0); // 12
+      const doneStages = Object.keys(state.completedStages).length;
+      const stagePart = (doneStages / totalStages) * 75;
+      const sprintPart = Math.min(1, state.bestSprint / 8) * 7;
+      const trapsPart = Math.min(1, state.trapsDone / 1) * 6;
+      const bacPart = state.bestBacBlanc >= 0 ? Math.min(1, state.bestBacBlanc / 16) * 12 : 0;
+      return Math.min(100, Math.round(stagePart + sprintPart + trapsPart + bacPart));
+    }
+
+    function addXP(amount) {
+      state.xp += amount;
+      registerActivityDate();
+      saveState();
+      updateHeaderStats();
+    }
+
+    function checkAndUnlockBadges() {
+      const newlyUnlocked = [];
+      BADGES.forEach((b) => {
+        if (!state.badges.includes(b.id) && b.check(state)) {
+          state.badges.push(b.id);
+          newlyUnlocked.push(b);
+        }
+      });
+      if (newlyUnlocked.length > 0) {
+        saveState();
+        showBadgeToast(newlyUnlocked[0]);
+        launchConfetti(45);
+      }
+    }
+
+    let toastTimeout = null;
+    function showBadgeToast(badge) {
+      const el = document.getElementById("badge-toast");
+      document.getElementById("badge-toast-icon").textContent = badge.icon;
+      document.getElementById("badge-toast-title").textContent = badge.title;
+      el.classList.remove("hidden", "toast-anim");
+      void el.offsetWidth;
+      el.classList.add("toast-anim");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add("hidden"), 3450);
+    }
+
+    // =========================================================================
+    // 6. MASCOTTE QUARKY (SVG ANIMÉ — 5 ÉTATS)
+    // =========================================================================
+    function renderQuarky(mood, size) {
+      mood = mood || "idle";
+      size = size || 76;
+      const configs = {
+        idle: { body1: "#06b6d4", body2: "#0284c7", orbit1: "#22d3ee", orbit2: "#38bdf8", glow: "#22d3ee", cls: "quarky-idle", fast: false, glasses: false, sparkles: false },
+        happy: { body1: "#10b981", body2: "#059669", orbit1: "#34d399", orbit2: "#6ee7b7", glow: "#10b981", cls: "quarky-happy", fast: false, glasses: false, sparkles: true },
+        encourage: { body1: "#f59e0b", body2: "#ea580c", orbit1: "#fbbf24", orbit2: "#fb923c", glow: "#f59e0b", cls: "quarky-encourage", fast: false, glasses: false, sparkles: false },
+        fire: { body1: "#f97316", body2: "#e11d48", orbit1: "#facc15", orbit2: "#fb7185", glow: "#facc15", cls: "quarky-fire", fast: true, glasses: true, sparkles: true },
+        celebrate: { body1: "#8b5cf6", body2: "#ec4899", orbit1: "#facc15", orbit2: "#34d399", glow: "#facc15", cls: "quarky-celebrate", fast: true, glasses: true, sparkles: true }
+      };
+      const c = configs[mood] || configs.idle;
+      const uid = "qk_" + Math.random().toString(36).slice(2, 7);
+
+      let eyes = "";
+      let mouth = "";
+      if (mood === "happy" || mood === "celebrate") {
+        eyes = `<path d="M46 56 Q50 50 54 56" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M66 56 Q70 50 74 56" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>`;
+        mouth = `<path d="M49 66 Q60 77 71 66" fill="#fff" fill-opacity="0.22" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+      } else if (mood === "encourage") {
+        eyes = `<circle cx="50" cy="56" r="3.8" fill="#fff"/>
+                <path d="M65 56 Q70 52 75 56" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>`;
+        mouth = `<path d="M51 67 Q60 73 69 66" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+      } else if (mood === "fire") {
+        eyes = `<circle cx="50" cy="56" r="3.5" fill="#fff"/><circle cx="70" cy="56" r="3.5" fill="#fff"/>`;
+        mouth = `<path d="M50 67 Q60 76 70 67" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>`;
+      } else {
+        eyes = `<circle cx="50" cy="56" r="4" fill="#fff"/><circle cx="51.2" cy="54.8" r="1.4" fill="#0f172a"/>
+                <circle cx="70" cy="56" r="4" fill="#fff"/><circle cx="71.2" cy="54.8" r="1.4" fill="#0f172a"/>`;
+        mouth = `<path d="M51 66 Q60 73 69 66" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+      }
+
+      const glassesSvg = c.glasses
+        ? `<g stroke="#fef08a" stroke-width="2.4" fill="#0f172a" fill-opacity="0.28">
+             <rect x="40" y="48" width="18" height="14" rx="5"/>
+             <rect x="62" y="48" width="18" height="14" rx="5"/>
+             <line x1="58" y1="54" x2="62" y2="54" stroke-linecap="round"/>
+           </g>`
+        : "";
+
+      const sparklesSvg = c.sparkles
+        ? `<g fill="#facc15">
+             <path d="M16 24 L18 18 L20 24 L26 26 L20 28 L18 34 L16 28 L10 26 Z"/>
+             <path d="M98 18 L99.5 14 L101 18 L105 19.5 L101 21 L99.5 25 L98 21 L94 19.5 Z"/>
+             <circle cx="102" cy="96" r="3" fill="#34d399"/>
+           </g>`
+        : "";
+
+      return `<div class="inline-flex items-center justify-center ${c.cls} ${c.fast ? "orbit-fast" : ""}" style="width:${size}px;height:${size}px;">
+        <svg viewBox="0 0 120 120" width="${size}" height="${size}" role="img" aria-label="Mascotte Quarky">
+          <defs>
+            <radialGradient id="${uid}" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="${c.body1}"/>
+              <stop offset="100%" stop-color="${c.body2}"/>
+            </radialGradient>
+          </defs>
+          <circle cx="60" cy="60" r="38" fill="${c.glow}" opacity="0.18" class="${c.fast ? "aura-pulse" : ""}"/>
+          <g class="orbit-a">
+            <ellipse cx="60" cy="60" rx="51" ry="20" transform="rotate(-28 60 60)" fill="none" stroke="${c.orbit1}" stroke-width="3" opacity="0.82"/>
+            <circle cx="104" cy="36" r="5.5" fill="${c.orbit1}" stroke="#fff" stroke-width="1.8"/>
+          </g>
+          <g class="orbit-b">
+            <ellipse cx="60" cy="60" rx="51" ry="20" transform="rotate(34 60 60)" fill="none" stroke="${c.orbit2}" stroke-width="3" opacity="0.72"/>
+            <circle cx="18" cy="32" r="5" fill="${c.orbit2}" stroke="#fff" stroke-width="1.8"/>
+          </g>
+          <circle cx="60" cy="60" r="29" fill="url(#${uid})" stroke="#fff" stroke-width="2.5"/>
+          <ellipse cx="49" cy="44" rx="8" ry="4" transform="rotate(-22 49 44)" fill="#fff" opacity="0.28"/>
+          <circle cx="43" cy="63" r="3.8" fill="#fb7185" opacity="0.45"/>
+          <circle cx="77" cy="63" r="3.8" fill="#fb7185" opacity="0.45"/>
+          ${eyes}
+          ${mouth}
+          ${glassesSvg}
+          ${sparklesSvg}
+        </svg>
+      </div>`;
+    }
+
+    function setBanner(mood, message) {
+      bannerMood = mood;
+      bannerMessage = message;
+      const bq = document.getElementById("banner-quarky");
+      const bs = document.getElementById("banner-speech");
+      const cp = document.getElementById("banner-combo-pill");
+      if (bq) bq.innerHTML = renderQuarky(mood, 68);
+      if (bs) bs.innerHTML = message;
+      if (cp) {
+        if (sessionCombo >= 3) {
+          cp.textContent = "Série ×" + sessionCombo;
+          cp.classList.remove("hidden");
+        } else {
+          cp.classList.add("hidden");
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. CONFETTIS <CANVAS> LÉGERS (JS PUR)
+    // =========================================================================
+    function launchConfetti(count) {
+      if (state.carMode) return;
+      count = count || 70;
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#10b981", "#06b6d4", "#facc15", "#f97316", "#ec4899", "#8b5cf6"];
+      const particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: -15 - Math.random() * 80,
+        vx: (Math.random() - 0.5) * 6,
+        vy: 3 + Math.random() * 5,
+        size: 6 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.25,
+        life: 1
+      }));
+
+      let frames = 0;
+      function step() {
+        frames++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = 0;
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.12;
+          p.rot += p.vrot;
+          if (frames > 75) p.life -= 0.03;
+          if (p.life > 0 && p.y < canvas.height + 30) {
+            alive++;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+            ctx.restore();
+          }
+        }
+        if (alive > 0 && frames < 140) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(step);
+    }
+
+    // =========================================================================
+    // 8. UTILITAIRES
+    // =========================================================================
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m + ":" + String(s).padStart(2, "0");
+    }
+
+    function stopTimer() {
+      if (activeTimer) {
+        clearInterval(activeTimer);
+        activeTimer = null;
+      }
+    }
+
+    function updateHeaderStats() {
+      document.getElementById("stat-streak").textContent = state.streak;
+      document.getElementById("stat-xp").textContent = state.xp;
+      document.getElementById("stat-ready").textContent = computeReadiness() + "%";
+      const dot = document.getElementById("mistakes-dot");
+      const dotMob = document.getElementById("mistakes-dot-mobile");
+      if (state.mistakes.length > 0) {
+        if (dot) { dot.textContent = state.mistakes.length; dot.classList.remove("hidden"); }
+        if (dotMob) { dotMob.textContent = state.mistakes.length; dotMob.classList.remove("hidden"); }
+      } else {
+        if (dot) dot.classList.add("hidden");
+        if (dotMob) dotMob.classList.add("hidden");
+      }
+    }
+
+    function updateNavStyles() {
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        const active = btn.dataset.tab === currentTab && !session;
+        btn.className = "nav-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 " +
+          (active
+            ? "bg-sky-500 text-white shadow-sm"
+            : "text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--foreground)]");
+      });
+      document.querySelectorAll(".mob-nav-btn").forEach((btn) => {
+        const active = btn.dataset.tab === currentTab && !session;
+        btn.className = "mob-nav-btn" + (active ? " is-active" : "");
+      });
+      const mobNav = document.getElementById("mobile-nav");
+      if (mobNav) {
+        if (session) mobNav.classList.add("is-hidden");
+        else mobNav.classList.remove("is-hidden");
+      }
+    }
+
+    // =========================================================================
+    // 9. NAVIGATION & VUES PRINCIPALES
+    // =========================================================================
+    function navigate(tab) {
+      stopTimer();
+      session = null;
+      currentTab = tab;
+      document.getElementById("quarky-banner").classList.remove("hidden");
+      updateNavStyles();
+      updateHeaderStats();
+
+      if (tab === "path") {
+        const done = Object.keys(state.completedStages).length;
+        if (done === 0) setBanner("idle", "Bienvenue sur <b>PhysiQuest</b> ! Choisis n'importe quel module du 1er trimestre et on démarre en douceur.");
+        else if (done === 12) setBanner("celebrate", "Incroyable : les 12 étapes sont validées ! Lance un <b>Mini Bac Blanc</b> pour tester ton 18+/20 !");
+        else setBanner("happy", `Déjà <b>${done}/12 étapes</b> validées ! Quelle notion on sécurise maintenant ?`);
+        renderPathView();
+      } else if (tab === "sheets") {
+        setBanner("idle", "Voici tes fiches <b>« L'essentiel en 30 secondes »</b> : formules, unités SI et pièges à éviter au bac blanc.");
+        renderSheetsView();
+      } else if (tab === "challenges") {
+        if (state.mistakes.length > 0) {
+          setBanner("encourage", `Tu as <b>${state.mistakes.length} question(s)</b> à transformer en points bonus dans l'Atelier « Zéro Erreur » !`);
+        } else {
+          setBanner("fire", "Prête pour un défi chronométré ? Un petit <b>Sprint Formules de 60 s</b> pour fixer les automatismes !");
+        }
+        renderChallengesView();
+      } else if (tab === "badges") {
+        setBanner(state.badges.length >= 4 ? "celebrate" : "idle", `Tu as débloqué <b>${state.badges.length}/${BADGES.length} badges</b>. Continue comme ça pendant les vacances !`);
+        renderBadgesView();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ---------- VUE 1 : PARCOURS ----------
+    function renderPathView() {
+      const ready = computeReadiness();
+      const totalStages = 12;
+      const doneStages = Object.keys(state.completedStages).length;
+
+      let html = `
+        <div class="mb-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm anim-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs sm:text-sm font-black uppercase tracking-wide text-[var(--foreground)]">Jauge « Prête pour le Bac Blanc »</span>
+            <span class="text-sm font-black text-emerald-600 tabular-nums">${ready} % · ${doneStages}/${totalStages} étapes</span>
+          </div>
+          <div class="w-full h-3.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-cyan-500 to-sky-500 transition-all duration-500" style="width:${ready}%"></div>
+          </div>
+          <div class="mt-2.5 flex flex-wrap gap-2">
+            <button onclick="startQuickChallenge('bacblanc')" class="btn-duo text-xs font-extrabold px-3 py-1.5 rounded-xl bg-sky-500 text-white border-b-4 border-sky-700">🎯 Lancer un Mini Bac Blanc</button>
+            <button onclick="startQuickChallenge('sprint')" class="btn-duo text-xs font-extrabold px-3 py-1.5 rounded-xl bg-amber-400 text-slate-900 border-b-4 border-amber-600">⚡ Sprint Formules 60s</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 anim-in">
+      `;
+
+      MODULES.forEach((mod) => {
+        const modDone = mod.stages.filter((st) => state.completedStages[st.id] !== undefined).length;
+        const pct = Math.round((modDone / mod.stages.length) * 100);
+        html += `
+          <article class="bg-[var(--card)] border-2 ${mod.accentBorder} rounded-2xl p-4 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-11 h-11 rounded-2xl ${mod.accentBg} text-white flex items-center justify-center text-xl shadow-sm shrink-0">${mod.icon}</div>
+                  <div class="min-w-0">
+                    <h2 class="text-base font-black leading-tight text-[var(--foreground)]">${mod.title}</h2>
+                    <div class="text-xs text-[var(--muted-foreground)] font-semibold">${mod.theme}</div>
+                  </div>
+                </div>
+                <span class="text-xs font-black px-2 py-1 rounded-full ${mod.accentSoft} ${mod.accentText} shrink-0 tabular-nums">${modDone}/3</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] mb-3 leading-relaxed">${mod.summary}</p>
+              <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden mb-3">
+                <div class="h-full ${mod.accentBg} rounded-full transition-all duration-500" style="width:${pct}%"></div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              ${mod.stages.map((st, idx) => {
+                const score = state.completedStages[st.id];
+                const isDone = score !== undefined;
+                const icon = idx === 2 ? "👑" : idx === 1 ? "📘" : "🌱";
+                return `
+                  <button onclick="startStage('${mod.id}', '${st.id}')" class="btn-duo w-full text-left px-3.5 py-2.5 rounded-xl border ${isDone ? "bg-emerald-500/10 border-emerald-500/40" : "bg-[var(--background)] border-[var(--border)]"} border-b-4 hover:brightness-95 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="text-lg shrink-0">${isDone ? "✅" : icon}</span>
+                      <div class="min-w-0">
+                        <div class="text-sm font-extrabold text-[var(--foreground)] truncate">${idx + 1}. ${st.title}</div>
+                        <div class="text-xs text-[var(--muted-foreground)] truncate">${st.subtitle}</div>
+                      </div>
+                    </div>
+                    <span class="text-xs font-black px-2 py-1 rounded-lg ${isDone ? "bg-emerald-500 text-white" : mod.accentSoft + " " + mod.accentText} shrink-0 tabular-nums">
+                      ${isDone ? score + "/4" : "+" + st.xpReward + " XP"}
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-[var(--border)] flex justify-end">
+              <button onclick="openModuleSheet('${mod.id}')" class="text-xs font-bold ${mod.accentText} hover:underline">Voir la fiche de cours →</button>
+            </div>
+          </article>
+        `;
+      });
+
+      html += `</div>`;
+      document.getElementById("app-view").innerHTML = html;
+    }
+
+    // ---------- VUE 2 : FICHES DE COURS ----------
+    let selectedSheetId = "acides-bases";
+    function openModuleSheet(modId) {
+      selectedSheetId = modId;
+      navigate("sheets");
+    }
+
+    function renderSheetsView() {
+      const mod = MODULES.find((m) => m.id === selectedSheetId) || MODULES[0];
+      const html = `
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-4">
+          ${MODULES.map((m) => `
+            <button onclick="selectedSheetId='${m.id}'; renderSheetsView();" class="btn-duo px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap border-b-4 flex items-center gap-1.5 ${
+              m.id === mod.id
+                ? m.accentBg + " text-white " + m.accentDark
+                : "bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]"
+            }">
+              <span>${m.icon}</span><span>${m.shortTitle}</span>
+            </button>
+          `).join("")}
+        </div>
+
+        <article class="bg-[var(--card)] border-2 ${mod.accentBorder} rounded-2xl p-4 sm:p-6 shadow-sm anim-in space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl ${mod.accentBg} text-white flex items-center justify-center text-2xl">${mod.icon}</div>
+              <div>
+                <div class="text-xs font-black uppercase tracking-wider ${mod.accentText}">L'essentiel en 30 secondes</div>
+                <h2 class="text-lg sm:text-xl font-black text-[var(--foreground)]">${mod.title}</h2>
+              </div>
+            </div>
+            <button onclick="startStage('${mod.id}', '${mod.stages[0].id}')" class="btn-duo px-4 py-2 rounded-xl ${mod.accentBg} text-white text-xs sm:text-sm font-extrabold border-b-4 ${mod.accentDark}">S'entraîner →</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${mod.sheet.formulas.map((f) => `
+              <div class="rounded-2xl bg-[var(--background)] border border-[var(--border)] p-3.5">
+                <div class="text-xs font-extrabold ${mod.accentText} mb-1.5">${f.label}</div>
+                <div class="text-sm sm:text-base font-bold text-[var(--foreground)] leading-snug mb-1.5">${f.expr}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${f.units}</div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="rounded-2xl bg-amber-500/10 border border-amber-500/40 p-4">
+            <div class="text-xs font-black uppercase tracking-wider text-amber-600 mb-2 flex items-center gap-1.5">
+              <span>⚠️</span><span>3 pièges classiques à éviter au Bac Blanc</span>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm text-[var(--foreground)]">
+              ${mod.sheet.traps.map((t, i) => `
+                <li class="flex items-start gap-2 leading-snug">
+                  <span class="w-5 h-5 rounded-full bg-amber-500 text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                  <span>${t}</span>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+        </article>
+      `;
+      document.getElementById("app-view").innerHTML = html;
+    }
+
+    // ---------- VUE 3 : DÉFIS ----------
+    function renderChallengesView() {
+      const mCount = state.mistakes.length;
+      const html = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 anim-in">
+          <div class="bg-[var(--card)] border-2 border-amber-500/40 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-12 h-12 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center text-2xl font-black">⚡</span>
+                <span class="text-xs font-black px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-600 tabular-nums">Record : ${state.bestSprint}</span>
+              </div>
+              <h3 class="text-lg font-black text-[var(--foreground)] mb-1">Sprint Formules (60 s)</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed mb-4">Enchaîne un maximum de formules de Terminale avant la fin du chrono ! Bonus de combo XP.</p>
+            </div>
+            <button onclick="startQuickChallenge('sprint')" class="btn-duo w-full py-2.5 rounded-xl bg-amber-400 text-slate-900 font-black text-sm border-b-4 border-amber-600">Lancer le Sprint</button>
+          </div>
+
+          <div class="bg-[var(--card)] border-2 border-rose-500/40 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-12 h-12 rounded-2xl bg-rose-500 text-white flex items-center justify-center text-2xl font-black">🕵️</span>
+                <span class="text-xs font-black px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-600">8 Vrai / Faux</span>
+              </div>
+              <h3 class="text-lg font-black text-[var(--foreground)] mb-1">Pièges du Bac (Chrono)</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed mb-4">Repère les fausses bonnes idées sur les unités, les signes, les dB et la catalyse en un éclair.</p>
+            </div>
+            <button onclick="startQuickChallenge('traps')" class="btn-duo w-full py-2.5 rounded-xl bg-rose-500 text-white font-black text-sm border-b-4 border-rose-700">Chasser les pièges</button>
+          </div>
+
+          <div class="bg-[var(--card)] border-2 border-sky-500/40 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-12 h-12 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-2xl font-black">🎓</span>
+                <span class="text-xs font-black px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-600 tabular-nums">${state.bestBacBlanc >= 0 ? "Record : " + state.bestBacBlanc + "/20" : "12 questions · 10 min"}</span>
+              </div>
+              <h3 class="text-lg font-black text-[var(--foreground)] mb-1">Mini Bac Blanc</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed mb-4">3 questions tirées de chaque module (12 au total). Note sur 20, mention et bilan détaillé par chapitre.</p>
+            </div>
+            <button onclick="startQuickChallenge('bacblanc')" class="btn-duo w-full py-2.5 rounded-xl bg-sky-500 text-white font-black text-sm border-b-4 border-sky-700">Passer le Mini Bac Blanc</button>
+          </div>
+
+          <div class="bg-[var(--card)] border-2 border-emerald-500/40 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-2xl font-black">🛠️</span>
+                <span class="text-xs font-black px-2.5 py-1 rounded-full ${mCount > 0 ? "bg-rose-500 text-white" : "bg-emerald-500/15 text-emerald-600"} tabular-nums">${mCount > 0 ? mCount + " à corriger" : "0 erreur !"}</span>
+              </div>
+              <h3 class="text-lg font-black text-[var(--foreground)] mb-1">Atelier « Zéro Erreur »</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed mb-4">Quarky mémorise tes questions ratées. Réussis-les ici pour les effacer et gagner +15 XP bonus chacune !</p>
+            </div>
+            <button onclick="startQuickChallenge('errors')" ${mCount === 0 ? "disabled" : ""} class="btn-duo w-full py-2.5 rounded-xl font-black text-sm border-b-4 ${mCount > 0 ? "bg-emerald-500 text-white border-emerald-700" : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] cursor-not-allowed"}">
+              ${mCount > 0 ? "Corriger mes " + mCount + " erreur(s)" : "Aucune erreur en attente 🎉"}
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById("app-view").innerHTML = html;
+    }
+
+    // ---------- VUE 4 : BADGES ----------
+    let confirmResetOpen = false;
+    function renderBadgesView() {
+      const accuracy = state.totalAnswered > 0 ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+      const html = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5 anim-in">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 text-center">
+            <div class="text-xl font-black text-sky-600 tabular-nums">${state.xp}</div>
+            <div class="text-xs text-[var(--muted-foreground)] font-bold">Total XP</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 text-center">
+            <div class="text-xl font-black text-amber-500 tabular-nums">${state.streak} j</div>
+            <div class="text-xs text-[var(--muted-foreground)] font-bold">Série active</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 text-center">
+            <div class="text-xl font-black text-emerald-600 tabular-nums">${accuracy}%</div>
+            <div class="text-xs text-[var(--muted-foreground)] font-bold">Précision</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 text-center">
+            <div class="text-xl font-black text-violet-600 tabular-nums">×${state.maxCombo}</div>
+            <div class="text-xs text-[var(--muted-foreground)] font-bold">Meilleur combo</div>
+          </div>
+        </div>
+
+        <h2 class="text-sm font-black uppercase tracking-wider text-[var(--muted-foreground)] mb-3">Trophées (${state.badges.length}/${BADGES.length})</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 anim-in">
+          ${BADGES.map((b) => {
+            const unlocked = state.badges.includes(b.id);
+            return `
+              <div class="rounded-2xl p-4 border-2 flex items-center gap-3.5 ${unlocked ? "bg-[var(--card)] border-amber-400 shadow-sm" : "bg-[var(--card)]/60 border-[var(--border)] opacity-70"}">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 ${unlocked ? "bg-amber-400/20" : "bg-[var(--background)] grayscale"}">${b.icon}</div>
+                <div class="min-w-0">
+                  <div class="text-sm font-black text-[var(--foreground)] flex items-center gap-1.5">
+                    <span class="truncate">${b.title}</span>
+                    ${unlocked ? "<span class='text-xs text-emerald-600 font-black'>✓</span>" : ""}
+                  </div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${b.desc}</div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="border-t border-[var(--border)] pt-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs text-[var(--muted-foreground)]">Sauvegarde automatique dans ton navigateur.</div>
+          ${!confirmResetOpen
+            ? `<button onclick="confirmResetOpen=true; renderBadgesView();" class="text-xs font-bold text-rose-500 hover:underline">Réinitialiser ma progression</button>`
+            : `<div class="flex items-center gap-2 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2">
+                 <span class="text-xs font-bold text-[var(--foreground)]">Tout effacer ?</span>
+                 <button onclick="resetProgress()" class="px-2.5 py-1 rounded-lg bg-rose-500 text-white text-xs font-black">Oui, effacer</button>
+                 <button onclick="confirmResetOpen=false; renderBadgesView();" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold">Annuler</button>
+               </div>`
+          }
+        </div>
+      `;
+      document.getElementById("app-view").innerHTML = html;
+    }
+
+    function resetProgress() {
+      confirmResetOpen = false;
+      state = defaultState();
+      sessionCombo = 0;
+      saveState();
+      updateHeaderStats();
+      navigate("path");
+    }
+
+    // =========================================================================
+    // 10. MOTEUR DE SESSION (ÉTAPES, MINI BAC BLANC, ATELIER ERREURS)
+    // =========================================================================
+    function startStage(modId, stageId) {
+      const mod = MODULES.find((m) => m.id === modId);
+      const st = mod.stages.find((s) => s.id === stageId);
+      stopTimer();
+      session = {
+        mode: "stage",
+        title: `${mod.shortTitle} · ${st.title}`,
+        moduleId: mod.id,
+        stageId: st.id,
+        xpReward: st.xpReward,
+        questions: st.questions.map((q) => ({ ...q, moduleId: mod.id, moduleTitle: mod.shortTitle })),
+        index: 0,
+        correct: 0,
+        answered: false,
+        hintShown: false,
+        byModule: {},
+        quarkyMood: "idle",
+        quarkyText: `Étape « ${st.title} » lancée ! Prends le temps de bien lire les unités.`
+      };
+      document.getElementById("quarky-banner").classList.add("hidden");
+      updateNavStyles();
+      renderQuizQuestion();
+    }
+
+    function startQuickChallenge(mode) {
+      stopTimer();
+      if (mode === "sprint") {
+        startSprintSession();
+        return;
+      }
+      if (mode === "traps") {
+        startTrapsSession();
+        return;
+      }
+      if (mode === "bacblanc") {
+        const picked = [];
+        MODULES.forEach((mod) => {
+          const pool = ALL_QUESTIONS.filter((q) => q.moduleId === mod.id);
+          picked.push(...shuffle(pool).slice(0, 3));
+        });
+        session = {
+          mode: "bacblanc",
+          title: "Mini Bac Blanc (12 questions)",
+          questions: shuffle(picked),
+          index: 0,
+          correct: 0,
+          answered: false,
+          hintShown: false,
+          timeLeft: 600,
+          byModule: {},
+          quarkyMood: "idle",
+          quarkyText: "Mode Bac Blanc activé ! 10 minutes pour 12 questions couvrant tout le T1. Tu gères !"
+        };
+        document.getElementById("quarky-banner").classList.add("hidden");
+        updateNavStyles();
+        startCountdown();
+        renderQuizQuestion();
+        return;
+      }
+      if (mode === "errors") {
+        const pool = state.mistakes.map((id) => ALL_QUESTIONS.find((q) => q.id === id)).filter(Boolean);
+        if (pool.length === 0) return;
+        session = {
+          mode: "errors",
+          title: "Atelier « Zéro Erreur »",
+          questions: shuffle(pool),
+          index: 0,
+          correct: 0,
+          answered: false,
+          hintShown: false,
+          byModule: {},
+          quarkyMood: "encourage",
+          quarkyText: "On transforme tes anciennes erreurs en points bonus (+15 XP chacune) !"
+        };
+        document.getElementById("quarky-banner").classList.add("hidden");
+        updateNavStyles();
+        renderQuizQuestion();
+      }
+    }
+
+    function startCountdown() {
+      stopTimer();
+      activeTimer = setInterval(() => {
+        if (!session || session.timeLeft === undefined) return;
+        session.timeLeft--;
+        const tEl = document.getElementById("quiz-timer");
+        if (tEl) {
+          tEl.textContent = formatTime(Math.max(0, session.timeLeft));
+          if (session.timeLeft <= 30) tEl.classList.add("text-rose-500");
+        }
+        if (session.timeLeft <= 0) {
+          stopTimer();
+          finishSession();
+        }
+      }, 1000);
+    }
+
+    // États temporaires des mécaniques match et order
+    let matchState = null;
+    let orderState = null;
+
+    function initQuestionMechanics(q) {
+      matchState = null;
+      orderState = null;
+      if (q.type === "match") {
+        matchState = {
+          leftOrder: q.pairs.map((p, i) => ({ idx: i, text: p.left })),
+          rightOrder: shuffle(q.pairs.map((p, i) => ({ idx: i, text: p.right }))),
+          selectedLeft: null,
+          matched: [], // indices résolus
+          wrongFlash: null
+        };
+      } else if (q.type === "order") {
+        orderState = {
+          pool: shuffle(q.steps.map((s, i) => ({ idx: i, text: s }))),
+          chosen: []
+        };
+      }
+    }
+
+    function renderQuizQuestion() {
+      if (!session || session.index >= session.questions.length) {
+        finishSession();
+        return;
+      }
+      const q = session.questions[session.index];
+      session.answered = false;
+      session.hintShown = false;
+      initQuestionMechanics(q);
+      renderCurrentQuestionUI();
+    }
+
+    function renderCurrentQuestionUI(feedbackObj) {
+      const q = session.questions[session.index];
+      const total = session.questions.length;
+      const pct = Math.round(((session.index + (session.answered ? 1 : 0)) / total) * 100);
+      const typeLabels = { qcm: "QCM conceptuel", match: "Association éclair", calc: "Calcul guidé", order: "Remise en ordre" };
+
+      let bodyHtml = "";
+      if (q.type === "qcm") {
+        bodyHtml = `<div class="grid grid-cols-1 gap-2.5">
+          ${q.choices.map((ch, idx) => {
+            let cls = "bg-[var(--background)] border-[var(--border)] text-[var(--foreground)] hover:border-sky-400";
+            if (session.answered && feedbackObj) {
+              if (idx === q.answer) cls = "bg-emerald-500/15 border-emerald-500 text-emerald-600";
+              else if (idx === feedbackObj.picked && !feedbackObj.isCorrect) cls = "bg-rose-500/15 border-rose-500 text-rose-600";
+              else cls = "bg-[var(--background)] border-[var(--border)] opacity-60";
+            }
+            return `<button ${session.answered ? "disabled" : ""} onclick="submitQCM(${idx})" class="btn-duo text-left px-4 py-3 rounded-2xl border-2 border-b-4 text-sm font-semibold flex items-center gap-3 ${cls}">
+              <span class="w-7 h-7 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-black flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+              <span class="leading-snug">${ch}</span>
+            </button>`;
+          }).join("")}
+        </div>`;
+      } else if (q.type === "calc") {
+        bodyHtml = `
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-4">
+            <label for="calc-input" class="block text-xs font-bold text-[var(--muted-foreground)] mb-2">Saisis ta réponse numérique (virgule ou point accepté) :</label>
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+              <input id="calc-input" type="text" inputmode="decimal" placeholder="Ex : 2,5" ${session.answered ? "disabled" : ""} onkeydown="if(event.key==='Enter') submitCalc()" class="w-full sm:flex-1 px-4 py-3 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] focus:border-sky-500 outline-none text-base font-bold tabular-nums text-[var(--foreground)]" />
+              ${q.unit ? `<span class="px-3 py-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-black text-[var(--muted-foreground)] shrink-0">${q.unit}</span>` : ""}
+              <button ${session.answered ? "disabled" : ""} onclick="submitCalc()" class="btn-duo w-full sm:w-auto px-5 py-3 rounded-xl bg-sky-500 text-white font-black text-sm border-b-4 border-sky-700 shrink-0 disabled:opacity-50">Valider</button>
+            </div>
+          </div>
+        `;
+      } else if (q.type === "match") {
+        bodyHtml = `
+          <p class="text-xs font-bold text-[var(--muted-foreground)] mb-2.5">Clique sur un élément à gauche, puis sur son correspondant à droite :</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-2">
+              ${matchState.leftOrder.map((item) => {
+                const isDone = matchState.matched.includes(item.idx);
+                const isSel = matchState.selectedLeft === item.idx;
+                const cls = isDone
+                  ? "bg-emerald-500/15 border-emerald-500 text-emerald-600 opacity-75"
+                  : isSel
+                    ? "bg-sky-500/20 border-sky-500 text-sky-600"
+                    : "bg-[var(--background)] border-[var(--border)] hover:border-sky-400";
+                return `<button ${isDone || session.answered ? "disabled" : ""} onclick="clickMatchLeft(${item.idx})" class="w-full text-left px-3.5 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition ${cls}">
+                  ${isDone ? "✓ " : ""}${item.text}
+                </button>`;
+              }).join("")}
+            </div>
+            <div class="space-y-2">
+              ${matchState.rightOrder.map((item) => {
+                const isDone = matchState.matched.includes(item.idx);
+                const isWrong = matchState.wrongFlash === item.idx;
+                const cls = isDone
+                  ? "bg-emerald-500/15 border-emerald-500 text-emerald-600 opacity-75"
+                  : isWrong
+                    ? "bg-rose-500/20 border-rose-500 text-rose-600"
+                    : "bg-[var(--background)] border-[var(--border)] hover:border-sky-400";
+                return `<button ${isDone || session.answered ? "disabled" : ""} onclick="clickMatchRight(${item.idx})" class="w-full text-left px-3.5 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition ${cls}">
+                  ${isDone ? "✓ " : ""}${item.text}
+                </button>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      } else if (q.type === "order") {
+        bodyHtml = `
+          <div class="mb-3 p-3 rounded-2xl bg-[var(--background)] border-2 border-dashed border-[var(--border)] min-h-[72px] space-y-1.5">
+            <div class="text-xs font-bold text-[var(--muted-foreground)] mb-1">Ton ordre (${orderState.chosen.length}/${q.steps.length}) :</div>
+            ${orderState.chosen.length === 0
+              ? `<div class="text-xs text-[var(--muted-foreground)] italic">Clique sur les étapes ci-dessous dans l'ordre logique…</div>`
+              : orderState.chosen.map((item, pos) => `
+                  <button ${session.answered ? "disabled" : ""} onclick="removeOrderStep(${pos})" class="w-full text-left px-3 py-2 rounded-xl bg-sky-500/15 border border-sky-500/40 text-xs sm:text-sm font-bold flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-sky-500 text-white text-xs font-black flex items-center justify-center shrink-0">${pos + 1}</span>
+                    <span class="flex-1">${item.text}</span>
+                    ${!session.answered ? `<span class="text-xs text-sky-600">✕</span>` : ""}
+                  </button>
+                `).join("")
+            }
+          </div>
+          <div class="space-y-2 mb-3">
+            ${orderState.pool.map((item, pos) => `
+              <button ${session.answered ? "disabled" : ""} onclick="pickOrderStep(${pos})" class="btn-duo w-full text-left px-3.5 py-2.5 rounded-xl bg-[var(--background)] border-2 border-b-4 border-[var(--border)] hover:border-sky-400 text-xs sm:text-sm font-semibold">
+                + ${item.text}
+              </button>
+            `).join("")}
+          </div>
+          ${!session.answered
+            ? `<button ${orderState.chosen.length !== q.steps.length ? "disabled" : ""} onclick="submitOrder()" class="btn-duo w-full py-2.5 rounded-xl bg-sky-500 text-white font-black text-sm border-b-4 border-sky-700 disabled:opacity-40 disabled:cursor-not-allowed">Vérifier l'ordre</button>`
+            : ""
+          }
+        `;
+      }
+
+      const hintBtn = (!session.answered && q.hint)
+        ? `<div class="mt-3">
+             ${!session.hintShown
+               ? `<button onclick="showHint()" class="text-xs font-bold text-amber-600 hover:underline">💡 Besoin d'un petit indice ?</button>`
+               : `<div class="text-xs sm:text-sm bg-amber-500/10 border border-amber-500/40 rounded-xl p-3 text-[var(--foreground)]"><b>Indice :</b> ${q.hint}</div>`
+             }
+           </div>`
+        : "";
+
+      const feedbackHtml = (session.answered && feedbackObj)
+        ? `<div class="mt-4 rounded-2xl p-4 border-2 anim-in ${feedbackObj.isCorrect ? "bg-emerald-500/15 border-emerald-500" : "bg-amber-500/15 border-amber-500"}">
+             <div class="flex items-center justify-between gap-2 mb-1.5">
+               <span class="text-sm font-black ${feedbackObj.isCorrect ? "text-emerald-600" : "text-amber-600"}">
+                 ${feedbackObj.isCorrect ? "✅ Excellent !" : "💡 Piège repéré !"}
+               </span>
+               ${feedbackObj.isCorrect ? `<span class="text-xs font-black px-2 py-0.5 rounded-full bg-emerald-500 text-white">+${feedbackObj.xpGained} XP</span>` : ""}
+             </div>
+             ${!feedbackObj.isCorrect && feedbackObj.correctText ? `<div class="text-xs font-bold text-[var(--foreground)] mb-1">Bonne réponse : ${feedbackObj.correctText}</div>` : ""}
+             <p class="text-xs sm:text-sm text-[var(--foreground)] leading-snug mb-3">${q.explanation}</p>
+             <button onclick="nextQuestion()" class="btn-duo w-full py-2.5 rounded-xl ${feedbackObj.isCorrect ? "bg-emerald-500 border-emerald-700" : "bg-amber-500 border-amber-700"} text-white font-black text-sm border-b-4">
+               ${session.index + 1 < total ? "Question suivante →" : "Voir mon bilan →"}
+             </button>
+           </div>`
+        : "";
+
+      document.getElementById("app-view").innerHTML = `
+        <div class="max-w-2xl mx-auto anim-in">
+          <div class="flex items-center gap-3 mb-3">
+            <button onclick="navigate(currentTab)" class="w-9 h-9 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-sm font-black hover:bg-[var(--background)] shrink-0" title="Quitter">✕</button>
+            <div class="flex-1 h-3 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-emerald-400 to-cyan-500 transition-all duration-300" style="width:${pct}%"></div>
+            </div>
+            ${session.timeLeft !== undefined
+              ? `<span id="quiz-timer" class="text-xs font-black tabular-nums px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] shrink-0">${formatTime(session.timeLeft)}</span>`
+              : `<span class="text-xs font-black text-[var(--muted-foreground)] tabular-nums shrink-0">${session.index + 1}/${total}</span>`
+            }
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 mb-4 flex items-center gap-3 shadow-sm">
+            <div class="shrink-0">${renderQuarky(session.quarkyMood, 58)}</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 mb-0.5">
+                <span class="text-xs font-black uppercase tracking-wider text-cyan-600">${session.title}</span>
+                ${sessionCombo >= 3 ? `<span class="text-xs font-black px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-600">×${sessionCombo}</span>` : ""}
+              </div>
+              <div class="text-xs sm:text-sm font-medium text-[var(--foreground)] leading-snug">${session.quarkyText}</div>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border-2 border-[var(--border)] rounded-2xl p-4 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center gap-2 mb-2.5">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-600">${typeLabels[q.type]}</span>
+              ${q.moduleTitle ? `<span class="text-xs font-bold text-[var(--muted-foreground)]">${q.moduleTitle}</span>` : ""}
+            </div>
+            <h2 class="text-base sm:text-lg font-extrabold text-[var(--foreground)] leading-snug mb-4">${q.prompt}</h2>
+            ${bodyHtml}
+            ${hintBtn}
+            ${feedbackHtml}
+          </div>
+        </div>
+      `;
+
+      if (q.type === "calc" && !session.answered) {
+        const inp = document.getElementById("calc-input");
+        if (inp) inp.focus();
+      }
+    }
+
+    function showHint() {
+      session.hintShown = true;
+      session.quarkyText = "Petit coup de pouce débloqué ! Tu vas trouver.";
+      renderCurrentQuestionUI();
+    }
+
+    function recordAnswer(q, isCorrect, extra) {
+      session.answered = true;
+      state.totalAnswered++;
+      const modKey = q.moduleId || "general";
+      if (!session.byModule[modKey]) session.byModule[modKey] = { correct: 0, total: 0 };
+      session.byModule[modKey].total++;
+
+      let xpGained = 0;
+      if (isCorrect) {
+        session.correct++;
+        state.totalCorrect++;
+        session.byModule[modKey].correct++;
+        sessionCombo++;
+        if (sessionCombo > state.maxCombo) state.maxCombo = sessionCombo;
+        const mult = sessionCombo >= 5 ? 2 : sessionCombo >= 3 ? 1.5 : 1;
+        xpGained = Math.round((session.mode === "errors" ? 15 : 12) * mult);
+        addXP(xpGained);
+        playSound("good");
+
+        // Retirer de la liste des erreurs si présent
+        state.mistakes = state.mistakes.filter((id) => id !== q.id);
+        saveState();
+
+        if (sessionCombo >= 3) {
+          session.quarkyMood = "fire";
+          session.quarkyText = `Série ×${sessionCombo} ! Tu es en mode mention Très Bien (+${xpGained} XP) !`;
+        } else {
+          session.quarkyMood = "happy";
+          const cheers = [
+            `Propre ! +${xpGained} XP dans la poche.`,
+            `Exact ! Un point sécurisé pour le bac blanc.`,
+            `Impeccable ! Continue sur cette lancée.`
+          ];
+          session.quarkyText = cheers[Math.floor(Math.random() * cheers.length)];
+        }
+      } else {
+        sessionCombo = 0;
+        playSound("bad");
+        if (!state.mistakes.includes(q.id)) {
+          state.mistakes.push(q.id);
+          saveState();
+        }
+        session.quarkyMood = "encourage";
+        session.quarkyText = "Pas grave, c'est un piège classique ! Lis l'astuce juste en dessous, tu ne te feras plus avoir.";
+      }
+      updateHeaderStats();
+      checkAndUnlockBadges();
+      renderCurrentQuestionUI({ isCorrect, xpGained, ...extra });
+    }
+
+    function submitQCM(idx) {
+      if (session.answered) return;
+      const q = session.questions[session.index];
+      const ok = idx === q.answer;
+      recordAnswer(q, ok, { picked: idx, correctText: q.choices[q.answer] });
+    }
+
+    function submitCalc() {
+      if (session.answered) return;
+      const inp = document.getElementById("calc-input");
+      if (!inp) return;
+      const raw = inp.value.trim().replace(/\s+/g, "").replace(",", ".");
+      const val = parseFloat(raw);
+      if (isNaN(val)) {
+        session.quarkyMood = "encourage";
+        session.quarkyText = "Entre un nombre (ex. 2,5 ou 0.075) pour valider ta réponse !";
+        renderCurrentQuestionUI();
+        return;
+      }
+      const q = session.questions[session.index];
+      const ok = Math.abs(val - q.answer) <= q.tolerance;
+      const formatted = String(q.answer).replace(".", ",") + (q.unit ? " " + q.unit : "");
+      recordAnswer(q, ok, { correctText: formatted });
+    }
+
+    function clickMatchLeft(idx) {
+      if (!matchState || session.answered) return;
+      matchState.selectedLeft = idx;
+      matchState.wrongFlash = null;
+      renderCurrentQuestionUI();
+    }
+
+    function clickMatchRight(idx) {
+      if (!matchState || session.answered || matchState.selectedLeft === null) return;
+      if (matchState.selectedLeft === idx) {
+        matchState.matched.push(idx);
+        matchState.selectedLeft = null;
+        matchState.wrongFlash = null;
+        if (matchState.matched.length === session.questions[session.index].pairs.length) {
+          recordAnswer(session.questions[session.index], true, {});
+        } else {
+          session.quarkyMood = "happy";
+          session.quarkyText = "Paire validée ! Continue.";
+          renderCurrentQuestionUI();
+        }
+      } else {
+        matchState.wrongFlash = idx;
+        sessionCombo = 0;
+        session.quarkyMood = "encourage";
+        session.quarkyText = "Pas celle-ci ! Regarde bien les symboles et unités.";
+        renderCurrentQuestionUI();
+      }
+    }
+
+    function pickOrderStep(pos) {
+      if (!orderState || session.answered) return;
+      const [item] = orderState.pool.splice(pos, 1);
+      orderState.chosen.push(item);
+      renderCurrentQuestionUI();
+    }
+
+    function removeOrderStep(pos) {
+      if (!orderState || session.answered) return;
+      const [item] = orderState.chosen.splice(pos, 1);
+      orderState.pool.push(item);
+      renderCurrentQuestionUI();
+    }
+
+    function submitOrder() {
+      if (!orderState || session.answered) return;
+      const q = session.questions[session.index];
+      const ok = orderState.chosen.every((item, pos) => item.idx === pos);
+      recordAnswer(q, ok, { correctText: q.steps.map((s, i) => `${i + 1}. ${s}`).join(" → ") });
+    }
+
+    function nextQuestion() {
+      session.index++;
+      renderQuizQuestion();
+    }
+
+    function finishSession() {
+      stopTimer();
+      const total = session.questions.length;
+      const score = session.correct;
+      const ratio = total > 0 ? score / total : 0;
+
+      if (session.mode === "stage") {
+        const prev = state.completedStages[session.stageId];
+        if (prev === undefined || score > prev) state.completedStages[session.stageId] = score;
+        addXP(session.xpReward);
+        checkAndUnlockBadges();
+        if (ratio >= 0.75) { launchConfetti(80); playSound("win"); }
+      } else if (session.mode === "bacblanc") {
+        const grade = Math.round((score / total) * 20 * 2) / 2;
+        if (grade > state.bestBacBlanc) state.bestBacBlanc = grade;
+        addXP(60 + score * 5);
+        checkAndUnlockBadges();
+        if (grade >= 12) { launchConfetti(90); playSound("win"); }
+      } else {
+        checkAndUnlockBadges();
+        if (ratio >= 0.75) { launchConfetti(60); playSound("win"); }
+      }
+      saveState();
+      updateHeaderStats();
+
+      let extraBlock = "";
+      let headline = `${score} / ${total}`;
+      let sub = ratio >= 0.75 ? "Superbe session ! Tu maîtrises le sujet." : "Belle tentative ! Chaque erreur est une future réussite.";
+      lastShareText = `PhysiQuest (${session.title}) : ${score}/${total} ! Total : ${state.xp} XP · ${computeReadiness()} % prête pour le Bac Blanc 🚀`;
+
+      if (session.mode === "bacblanc") {
+        const grade = Math.round((score / total) * 20 * 2) / 2;
+        headline = `${String(grade).replace(".", ",")} / 20`;
+        const mention = grade >= 16 ? "Mention Très Bien ! 🌟" : grade >= 14 ? "Mention Bien ! 👏" : grade >= 12 ? "Mention Assez Bien 👍" : "Bon entraînement, on cible les chapitres fragiles !";
+        sub = mention;
+        lastShareText = `PhysiQuest — Mini Bac Blanc : ${String(grade).replace(".", ",")}/20 (${mention.replace(/\s*[🌟👏👍]/g, "")}) ! Total : ${state.xp} XP`;
+        extraBlock = `
+          <div class="mt-4 text-left space-y-2.5">
+            <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">Bilan par module</div>
+            ${MODULES.map((m) => {
+              const b = session.byModule[m.id] || { correct: 0, total: 0 };
+              const p = b.total > 0 ? Math.round((b.correct / b.total) * 100) : 0;
+              return `<div>
+                <div class="flex justify-between text-xs font-bold mb-1"><span>${m.icon} ${m.shortTitle}</span><span class="tabular-nums">${b.correct}/${b.total}</span></div>
+                <div class="w-full h-2.5 rounded-full bg-[var(--background)] overflow-hidden">
+                  <div class="h-full ${p >= 66 ? "bg-emerald-500" : p >= 34 ? "bg-amber-400" : "bg-rose-500"} rounded-full" style="width:${p}%"></div>
+                </div>
+              </div>`;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      document.getElementById("app-view").innerHTML = `
+        <div class="max-w-lg mx-auto bg-[var(--card)] border-2 border-[var(--border)] rounded-3xl p-6 text-center shadow-sm anim-in">
+          <div class="mb-2">${renderQuarky(ratio >= 0.75 ? "celebrate" : "happy", 104)}</div>
+          <div class="text-xs font-black uppercase tracking-wider text-cyan-600 mb-1">${session.title}</div>
+          <div class="text-4xl font-black text-[var(--foreground)] mb-1 tabular-nums">${headline}</div>
+          <p class="text-sm font-medium text-[var(--muted-foreground)] mb-4">${sub}</p>
+          ${extraBlock}
+          <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
+            <button onclick="navigate('path')" class="btn-duo flex-1 py-2.5 rounded-xl bg-sky-500 text-white font-black text-sm border-b-4 border-sky-700">Retour au parcours</button>
+            <button onclick="startQuickChallenge('sprint')" class="btn-duo flex-1 py-2.5 rounded-xl bg-amber-400 text-slate-900 font-black text-sm border-b-4 border-amber-600">⚡ Sprint Formules</button>
+          </div>
+          <button onclick="shareScore()" class="btn-duo mt-3 w-full py-2.5 rounded-xl bg-emerald-500/15 text-emerald-600 border-2 border-emerald-500/40 font-extrabold text-sm">📤 Partager mon score</button>
+          <div id="share-feedback" class="hidden mt-2 text-xs font-bold text-emerald-600"></div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. SPRINT FORMULES (60 s)
+    // =========================================================================
+    function startSprintSession() {
+      session = {
+        mode: "sprint",
+        title: "Sprint Formules 60s",
+        timeLeft: 60,
+        score: 0,
+        attempts: 0,
+        combo: 0,
+        currentItem: null,
+        choices: [],
+        lastMsg: "Clique la bonne formule le plus vite possible !"
+      };
+      document.getElementById("quarky-banner").classList.add("hidden");
+      updateNavStyles();
+      nextSprintItem();
+      stopTimer();
+      activeTimer = setInterval(() => {
+        session.timeLeft--;
+        const t = document.getElementById("sprint-timer");
+        if (t) {
+          t.textContent = session.timeLeft + "s";
+          if (session.timeLeft <= 10) t.classList.add("text-rose-500");
+        }
+        if (session.timeLeft <= 0) {
+          stopTimer();
+          finishSprint();
+        }
+      }, 1000);
+    }
+
+    function nextSprintItem() {
+      const target = SPRINT_FORMULAS[Math.floor(Math.random() * SPRINT_FORMULAS.length)];
+      const distractors = shuffle(SPRINT_FORMULAS.filter((f) => f.q !== target.q)).slice(0, 3);
+      session.currentItem = target;
+      session.choices = shuffle([target, ...distractors]);
+      renderSprintUI();
+    }
+
+    function renderSprintUI(flashOk) {
+      const mood = flashOk === true ? (session.combo >= 3 ? "fire" : "happy") : flashOk === false ? "encourage" : "idle";
+      document.getElementById("app-view").innerHTML = `
+        <div class="max-w-xl mx-auto">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <button onclick="navigate('challenges')" class="w-9 h-9 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-sm font-black">✕</button>
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-600 font-black text-sm tabular-nums">Score : ${session.score}</span>
+              <span id="sprint-timer" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-black text-sm tabular-nums">${session.timeLeft}s</span>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border-2 border-amber-400/50 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="shrink-0">${renderQuarky(mood, 56)}</div>
+              <div class="text-xs sm:text-sm font-bold text-[var(--muted-foreground)]">${session.lastMsg}</div>
+            </div>
+            <div class="text-xs font-black uppercase tracking-wider text-amber-600 mb-1">Quelle est la formule de :</div>
+            <h2 class="text-xl sm:text-2xl font-black text-[var(--foreground)] mb-5">${session.currentItem.q}</h2>
+            <div class="grid grid-cols-1 gap-2.5">
+              ${session.choices.map((c, idx) => `
+                <button onclick="answerSprint(${idx})" class="btn-duo text-left px-4 py-3.5 rounded-2xl bg-[var(--background)] border-2 border-b-4 border-[var(--border)] hover:border-amber-400 text-sm sm:text-base font-bold text-[var(--foreground)]">
+                  ${c.a}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerSprint(idx) {
+      if (!session || session.mode !== "sprint") return;
+      session.attempts++;
+      const picked = session.choices[idx];
+      if (picked.q === session.currentItem.q) {
+        session.score++;
+        session.combo++;
+        if (session.combo > state.maxCombo) state.maxCombo = session.combo;
+        session.lastMsg = session.combo >= 3 ? `Combo ×${session.combo} ! +10 XP !` : "Bien vu ! Enchaîne !";
+        addXP(10);
+        playSound("good");
+        nextSprintItem();
+      } else {
+        session.combo = 0;
+        playSound("bad");
+        session.lastMsg = `C'était : ${session.currentItem.a}`;
+        renderSprintUI(false);
+        setTimeout(() => {
+          if (session && session.mode === "sprint" && session.timeLeft > 0) nextSprintItem();
+        }, 650);
+      }
+    }
+
+    function finishSprint() {
+      if (session.score > state.bestSprint) state.bestSprint = session.score;
+      addXP(20);
+      checkAndUnlockBadges();
+      if (session.score >= 6) { launchConfetti(75); playSound("win"); }
+      lastShareText = `PhysiQuest — Sprint Formules 60s : ${session.score} formule(s) trouvée(s) (record : ${state.bestSprint}) ! ⚡`;
+      document.getElementById("app-view").innerHTML = `
+        <div class="max-w-lg mx-auto bg-[var(--card)] border-2 border-amber-400 rounded-3xl p-6 text-center shadow-sm anim-in">
+          <div class="mb-2">${renderQuarky(session.score >= 8 ? "celebrate" : "happy", 104)}</div>
+          <div class="text-xs font-black uppercase tracking-wider text-amber-600 mb-1">Sprint Formules terminé !</div>
+          <div class="text-4xl font-black text-[var(--foreground)] mb-1 tabular-nums">${session.score} formule${session.score > 1 ? "s" : ""}</div>
+          <p class="text-sm text-[var(--muted-foreground)] mb-5">Record personnel : <b>${state.bestSprint}</b> · Tu as débloqué +20 XP de bonus !${session.score >= 8 ? " Badge Sprinter 60s validé !" : ""}</p>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <button onclick="startQuickChallenge('sprint')" class="btn-duo flex-1 py-2.5 rounded-xl bg-amber-400 text-slate-900 font-black text-sm border-b-4 border-amber-600">Rejouer</button>
+            <button onclick="navigate('challenges')" class="btn-duo flex-1 py-2.5 rounded-xl bg-[var(--background)] border-2 border-b-4 border-[var(--border)] font-black text-sm">Autres défis</button>
+          </div>
+          <button onclick="shareScore()" class="btn-duo mt-3 w-full py-2.5 rounded-xl bg-emerald-500/15 text-emerald-600 border-2 border-emerald-500/40 font-extrabold text-sm">📤 Partager mon score</button>
+          <div id="share-feedback" class="hidden mt-2 text-xs font-bold text-emerald-600"></div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 12. DÉFI CHRONO « PIÈGES DU BAC » (8 Vrai / Faux)
+    // =========================================================================
+    function startTrapsSession() {
+      session = {
+        mode: "traps",
+        title: "Pièges du Bac",
+        items: shuffle(TRAPS_QUESTIONS).slice(0, 8),
+        index: 0,
+        score: 0,
+        answered: false,
+        lastOk: null
+      };
+      document.getElementById("quarky-banner").classList.add("hidden");
+      updateNavStyles();
+      renderTrapsUI();
+    }
+
+    function renderTrapsUI() {
+      const it = session.items[session.index];
+      const pct = Math.round(((session.index + (session.answered ? 1 : 0)) / session.items.length) * 100);
+      const mood = !session.answered ? "idle" : session.lastOk ? "happy" : "encourage";
+      document.getElementById("app-view").innerHTML = `
+        <div class="max-w-xl mx-auto anim-in">
+          <div class="flex items-center gap-3 mb-4">
+            <button onclick="navigate('challenges')" class="w-9 h-9 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-sm font-black">✕</button>
+            <div class="flex-1 h-3 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+              <div class="h-full bg-rose-500 transition-all duration-300" style="width:${pct}%"></div>
+            </div>
+            <span class="text-xs font-black tabular-nums text-[var(--muted-foreground)]">${session.index + 1}/${session.items.length}</span>
+          </div>
+
+          <div class="bg-[var(--card)] border-2 border-rose-500/40 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-3">
+              ${renderQuarky(mood, 56)}
+              <span class="text-xs font-black uppercase tracking-wider text-rose-500">Vrai ou Faux ? Attention au piège !</span>
+            </div>
+            <h2 class="text-base sm:text-lg font-extrabold text-[var(--foreground)] leading-snug mb-5">${it.statement}</h2>
+            <div class="grid grid-cols-2 gap-3">
+              <button ${session.answered ? "disabled" : ""} onclick="answerTrap(true)" class="btn-duo py-4 rounded-2xl border-2 border-b-4 text-base font-black ${
+                session.answered && it.isTrue ? "bg-emerald-500 text-white border-emerald-700"
+                : session.answered ? "bg-[var(--background)] border-[var(--border)] opacity-50"
+                : "bg-emerald-500/15 text-emerald-600 border-emerald-500/50 hover:bg-emerald-500/25"
+              }">✓ VRAI</button>
+              <button ${session.answered ? "disabled" : ""} onclick="answerTrap(false)" class="btn-duo py-4 rounded-2xl border-2 border-b-4 text-base font-black ${
+                session.answered && !it.isTrue ? "bg-rose-500 text-white border-rose-700"
+                : session.answered ? "bg-[var(--background)] border-[var(--border)] opacity-50"
+                : "bg-rose-500/15 text-rose-600 border-rose-500/50 hover:bg-rose-500/25"
+              }">✕ FAUX</button>
+            </div>
+            ${session.answered ? `
+              <div class="mt-4 p-4 rounded-2xl border-2 anim-in ${session.lastOk ? "bg-emerald-500/15 border-emerald-500" : "bg-amber-500/15 border-amber-500"}">
+                <div class="text-sm font-black mb-1 ${session.lastOk ? "text-emerald-600" : "text-amber-600"}">${session.lastOk ? "Bien déjoué ! +12 XP" : "Bien essayé ! Retiens cette astuce :"}</div>
+                <p class="text-xs sm:text-sm text-[var(--foreground)] mb-3 leading-snug">${it.explanation}</p>
+                <button onclick="nextTrap()" class="btn-duo w-full py-2.5 rounded-xl bg-sky-500 text-white font-black text-sm border-b-4 border-sky-700">
+                  ${session.index + 1 < session.items.length ? "Suivant →" : "Voir mon score →"}
+                </button>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function answerTrap(val) {
+      if (session.answered) return;
+      const it = session.items[session.index];
+      session.answered = true;
+      session.lastOk = val === it.isTrue;
+      state.totalAnswered++;
+      if (session.lastOk) {
+        session.score++;
+        state.totalCorrect++;
+        addXP(12);
+        playSound("good");
+      } else {
+        playSound("bad");
+        saveState();
+      }
+      renderTrapsUI();
+    }
+
+    function nextTrap() {
+      session.index++;
+      session.answered = false;
+      if (session.index >= session.items.length) {
+        state.trapsDone++;
+        addXP(25);
+        checkAndUnlockBadges();
+        if (session.score >= 6) { launchConfetti(70); playSound("win"); }
+        lastShareText = `PhysiQuest — Pièges du Bac : ${session.score}/${session.items.length} pièges déjoués ! Total : ${state.xp} XP 🕵️`;
+        document.getElementById("app-view").innerHTML = `
+          <div class="max-w-lg mx-auto bg-[var(--card)] border-2 border-rose-400 rounded-3xl p-6 text-center shadow-sm anim-in">
+            <div class="mb-2">${renderQuarky(session.score >= 6 ? "celebrate" : "happy", 104)}</div>
+            <div class="text-xs font-black uppercase tracking-wider text-rose-500 mb-1">Chasse aux pièges terminée !</div>
+            <div class="text-4xl font-black text-[var(--foreground)] mb-1 tabular-nums">${session.score} / ${session.items.length}</div>
+            <p class="text-sm text-[var(--muted-foreground)] mb-5">+25 XP de bonus ! Tu as maintenant l'œil affûté pour le jour J.</p>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button onclick="startQuickChallenge('traps')" class="btn-duo flex-1 py-2.5 rounded-xl bg-rose-500 text-white font-black text-sm border-b-4 border-rose-700">Rejouer</button>
+              <button onclick="navigate('path')" class="btn-duo flex-1 py-2.5 rounded-xl bg-[var(--background)] border-2 border-b-4 border-[var(--border)] font-black text-sm">Parcours</button>
+            </div>
+            <button onclick="shareScore()" class="btn-duo mt-3 w-full py-2.5 rounded-xl bg-emerald-500/15 text-emerald-600 border-2 border-emerald-500/40 font-extrabold text-sm">📤 Partager mon score</button>
+            <div id="share-feedback" class="hidden mt-2 text-xs font-bold text-emerald-600"></div>
+          </div>
+        `;
+      } else {
+        renderTrapsUI();
+      }
+    }
+
+    // =========================================================================
+    // 13. PWA PLEIN ÉCRAN, BANNIÈRE D'INSTALLATION & SERVICE WORKER
+    // =========================================================================
+    let deferredPrompt = null;
+
+    function isStandaloneMode() {
+      try {
+        const mq = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+        return Boolean(mq || window.navigator.standalone === true);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function isIOS() {
+      try {
+        return /iPad|iPhone|iPod/.test(navigator.userAgent || "");
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function isInstallDismissed() {
+      try {
+        return sessionStorage.getItem("pq_install_dismissed") === "1";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function dismissInstallBanner() {
+      try {
+        sessionStorage.setItem("pq_install_dismissed", "1");
+      } catch (e) {}
+      const banner = document.getElementById("install-banner");
+      if (banner) banner.classList.add("hidden");
+    }
+
+    function updateInstallBanner() {
+      const banner = document.getElementById("install-banner");
+      const textEl = document.getElementById("install-banner-text");
+      const btnEl = document.getElementById("btn-install-pwa");
+      if (!banner || !textEl || !btnEl) return;
+
+      if (isStandaloneMode() || isInstallDismissed()) {
+        banner.classList.add("hidden");
+        return;
+      }
+
+      if (deferredPrompt) {
+        textEl.innerHTML = "<b>Astuce plein écran :</b> installe PhysiQuest sur ton écran d'accueil pour jouer sans barre de navigateur et hors-ligne en voiture !";
+        btnEl.classList.remove("hidden");
+        banner.classList.remove("hidden");
+      } else if (isIOS()) {
+        textEl.innerHTML = "<b>Plein écran sur iPhone :</b> appuie sur <b>Partager</b> ⬆️ puis <b>Sur l'écran d'accueil</b> ➕ pour enlever Safari et jouer hors-ligne !";
+        btnEl.classList.add("hidden");
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(() => {
+        deferredPrompt = null;
+        updateInstallBanner();
+      }).catch(() => {
+        deferredPrompt = null;
+        updateInstallBanner();
+      });
+    }
+
+    function updateFullscreenBtn() {
+      const btn = document.getElementById("btn-fullscreen");
+      if (!btn) return;
+      const canFS = Boolean(document.documentElement && document.documentElement.requestFullscreen);
+      if (canFS && !isStandaloneMode()) {
+        btn.classList.remove("hidden");
+        const isFS = Boolean(document.fullscreenElement);
+        btn.setAttribute("aria-pressed", isFS ? "true" : "false");
+        if (isFS) btn.classList.add("is-on");
+        else btn.classList.remove("is-on");
+      } else {
+        btn.classList.add("hidden");
+      }
+    }
+
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          }
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    if (window.addEventListener) {
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        updateInstallBanner();
+      });
+      window.addEventListener("appinstalled", () => {
+        deferredPrompt = null;
+        const banner = document.getElementById("install-banner");
+        if (banner) banner.classList.add("hidden");
+      });
+      if (document.addEventListener) {
+        document.addEventListener("fullscreenchange", updateFullscreenBtn);
+      }
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+    }
+
+    // Exposition des fonctions pour les gestionnaires inline
+    Object.assign(window, {
+      navigate,
+      openModuleSheet,
+      renderSheetsView,
+      renderBadgesView,
+      resetProgress,
+      startStage,
+      startQuickChallenge,
+      submitQCM,
+      submitCalc,
+      clickMatchLeft,
+      clickMatchRight,
+      pickOrderStep,
+      removeOrderStep,
+      submitOrder,
+      showHint,
+      nextQuestion,
+      answerSprint,
+      answerTrap,
+      nextTrap,
+      toggleCarMode,
+      toggleSound,
+      shareScore,
+      installPWA,
+      dismissInstallBanner,
+      toggleFullscreen
+    });
+
+    // Initialisation
+    applyPrefsUI();
+    updateFullscreenBtn();
+    updateInstallBanner();
+    navigate("path");
+  })();
+  </script>
+</body>
+</html>
