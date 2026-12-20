@@ -11,6 +11,6 @@ Application web éducative gamifiée façon Duolingo avec la mascotte **Quarky**
 Après la première ouverture, tous les quiz, fiches et défis fonctionnent **sans connexion internet**.
 
 ## Contenu
-- **4 modules du T1** (Acides/Bases & Titrages, Cinétique chimique, Ondes/Diffraction & Interférences, Cinématique & Lois de Newton) — 12 étapes, 48 questions variées et 4 fiches synthétiques.
+- **4 modules du T1** (Acides/Bases & Titrages, Méthodes physiques d'analyse, Cinématique & Lois de Newton, Lois de Kepler & Satellites) — 12 étapes, 48 questions variées et 4 fiches synthétiques.
 - **4 mini-challenges** : Sprint Formules 60 s, Pièges du Bac (Vrai/Faux), Mini Bac Blanc (note /20) et Atelier « Zéro Erreur ».
 - **Mode Confort Voiture (`🚗`)** : texte agrandi (+15 %) et zéro animation pour éviter le mal des transports.

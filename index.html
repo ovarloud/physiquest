@@ -758,26 +758,26 @@
         accentBorder: "border-emerald-500/40",
         accentText: "text-emerald-600",
         accentDark: "border-emerald-700",
-        summary: "Couples de Brönsted, pH, diagrammes de prédominance, dosages par étalonnage et titrages directs.",
+        summary: "Couples de Brönsted, pH, diagrammes de prédominance, dilutions et titrages pH-métriques directs.",
         sheet: {
           formulas: [
             { label: "Définition du pH", expr: "pH = −log([H<sub>3</sub>O<sup>+</sup>] / c°) &nbsp;⇔&nbsp; [H<sub>3</sub>O<sup>+</sup>] = c° · 10<sup>−pH</sup>", units: "c° = 1,0 mol·L<sup>−1</sup> ; pH sans unité" },
             { label: "Couple acide / base (pK<sub>a</sub>)", expr: "K<sub>a</sub> = <span class='frac'><span>[A<sup>−</sup>]<sub>éq</sub> · [H<sub>3</sub>O<sup>+</sup>]<sub>éq</sub></span><span>[AH]<sub>éq</sub> · c°</span></span> &nbsp; ; &nbsp; pK<sub>a</sub> = −log(K<sub>a</sub>)", units: "Si pH &lt; pK<sub>a</sub>, AH prédomine" },
-            { label: "Loi de Beer-Lambert", expr: "A = ε · ℓ · c = k · c", units: "A sans unité ; c en mol·L<sup>−1</sup>" },
-            { label: "Loi de Kohlrausch", expr: "σ = ∑ λ<sub>i</sub> · [X<sub>i</sub>]", units: "σ en S·m<sup>−1</sup> ; [X<sub>i</sub>] en <b>mol·m<sup>−3</sup></b>" },
-            { label: "Équivalence d'un titrage (1:1)", expr: "c<sub>A</sub> · V<sub>A</sub> = c<sub>B</sub> · V<sub>E</sub>", units: "Mêmes unités pour V<sub>A</sub> et V<sub>E</sub>" }
+            { label: "Produit ionique de l'eau (25 °C)", expr: "K<sub>e</sub> = [H<sub>3</sub>O<sup>+</sup>] · [HO<sup>−</sup>] / (c°)<sup>2</sup> = 10<sup>−14</sup>", units: "pK<sub>e</sub> = 14,0 (solution neutre : pH = 7,0)" },
+            { label: "Équivalence d'un titrage (1:1)", expr: "c<sub>A</sub> · V<sub>A</sub> = c<sub>B</sub> · V<sub>E</sub>", units: "Mêmes unités pour V<sub>A</sub> et V<sub>E</sub>" },
+            { label: "Dilution (conservation de n)", expr: "c<sub>mère</sub> · V<sub>mère</sub> = c<sub>fille</sub> · V<sub>fille</sub> &nbsp; ; &nbsp; F = <span class='frac'><span>c<sub>mère</sub></span><span>c<sub>fille</sub></span></span>", units: "c<sub>mère</sub> = F · c<sub>diluée</sub>" }
           ],
           traps: [
-            "Dans la loi de Kohlrausch, convertir les concentrations de mol·L<sup>−1</sup> en mol·m<sup>−3</sup> (× 1000) !",
+            "Diluer un acide fort par 10 augmente son pH d'une unité (+1), car [H<sub>3</sub>O<sup>+</sup>] est divisée par 10.",
             "Ne jamais oublier le facteur de dilution F quand on remonte à la concentration de la solution commerciale (c<sub>mère</sub> = F · c<sub>diluée</sub>).",
-            "Confondre équivalence (saut de pH / rupture de pente) et demi-équivalence (V = V<sub>E</sub>/2, où pH = pK<sub>a</sub> pour un acide faible)."
+            "Confondre équivalence (saut de pH, méthode des tangentes) et demi-équivalence (V = V<sub>E</sub>/2, où pH = pK<sub>a</sub> pour un acide faible)."
           ]
         },
         stages: [
           {
             id: "ab-s1",
             title: "Découverte",
-            subtitle: "Couples, pH & lois de dosage",
+            subtitle: "Couples, pH & prédominance",
             xpReward: 40,
             questions: [
               {
@@ -797,14 +797,14 @@
               {
                 id: "ab-1-2",
                 type: "match",
-                prompt: "Associe chaque grandeur ou loi à son expression correcte :",
+                prompt: "Associe chaque grandeur ou relation acide-base à son expression correcte :",
                 pairs: [
                   { left: "pH d'une solution", right: "−log([H<sub>3</sub>O<sup>+</sup>] / c°)" },
-                  { left: "Loi de Beer-Lambert", right: "A = ε · ℓ · c" },
-                  { left: "Loi de Kohlrausch", right: "σ = ∑ λ<sub>i</sub> · [X<sub>i</sub>]" },
+                  { left: "pK<sub>a</sub> d'un couple", right: "−log(K<sub>a</sub>)" },
+                  { left: "Produit ionique K<sub>e</sub> (25 °C)", right: "10<sup>−14</sup>" },
                   { left: "Titrage direct (1:1)", right: "c<sub>A</sub> · V<sub>A</sub> = c<sub>B</sub> · V<sub>E</sub>" }
                 ],
-                explanation: "Ce sont les 4 formules piliers du module Acides, Bases & Titrages. Vérifie toujours les unités avant d'appliquer Kohlrausch !"
+                explanation: "Ce sont les 4 formules piliers du module Acides, Bases & Titrages. Pense à vérifier la stœchiométrie avant d'écrire la relation à l'équivalence !"
               },
               {
                 id: "ab-1-3",
@@ -827,15 +827,15 @@
                   "On ne peut pas le savoir sans connaître le volume"
                 ],
                 answer: 0,
-                hint: "Compare pH et pK<sub>a</sub> : côté acide (< pK<sub>a</sub>) ou côté base (> pK<sub>a</sub>) ?",
-                explanation: "Ici pH = 6,0 > pK<sub>a</sub> = 4,8 : on est dans le domaine de prédominance de la forme basique CH<sub>3</sub>COO<sup>−</sup>."
+                hint: "Compare pH et pK<sub>a</sub> : côté acide (&lt; pK<sub>a</sub>) ou côté base (&gt; pK<sub>a</sub>) ?",
+                explanation: "Ici pH = 6,0 &gt; pK<sub>a</sub> = 4,8 : on est dans le domaine de prédominance de la forme basique CH<sub>3</sub>COO<sup>−</sup>."
               }
             ]
           },
           {
             id: "ab-s2",
             title: "Entraînement Bac",
-            subtitle: "Titrages & spectrophotométrie",
+            subtitle: "Titrages directs & dilution",
             xpReward: 55,
             questions: [
               {
@@ -851,10 +851,10 @@
               {
                 id: "ab-2-2",
                 type: "order",
-                prompt: "Remets dans l'ordre les 4 étapes pour exploiter un titrage conductimétrique :",
+                prompt: "Remets dans l'ordre les 4 étapes pour exploiter un titrage pH-métrique :",
                 steps: [
                   "Écrire l'équation de la réaction support du titrage",
-                  "Repérer la rupture de pente pour lire V<sub>E</sub>",
+                  "Repérer V<sub>E</sub> par la méthode des tangentes au saut de pH",
                   "Écrire la relation entre quantités de matière à l'équivalence",
                   "Calculer la concentration c<sub>A</sub> de l'espèce titrée"
                 ],
@@ -877,19 +877,19 @@
               {
                 id: "ab-2-4",
                 type: "calc",
-                prompt: "Un dosage par étalonnage spectrophotométrique donne la droite d'étalonnage A = 250 · c (avec c en mol·L<sup>−1</sup>). Pour A = 0,50, calcule c en <b>mmol·L<sup>−1</sup></b>.",
-                answer: 2.0,
-                tolerance: 0.05,
-                unit: "mmol/L",
-                hint: "Calcule d'abord c = A / 250 en mol·L<sup>−1</sup>, puis multiplie par 1000 pour passer en mmol·L<sup>−1</sup>.",
-                explanation: "c = 0,50 / 250 = 0,0020 mol·L<sup>−1</sup> = 2,0 mmol·L<sup>−1</sup>. Attention à la conversion finale !"
+                prompt: "On dilue <b>5 fois</b> une solution mère de concentration c<sub>mère</sub> = 0,25 mol·L<sup>−1</sup>. Calcule la concentration c<sub>fille</sub> obtenue (en mol·L<sup>−1</sup>).",
+                answer: 0.05,
+                tolerance: 0.002,
+                unit: "mol/L",
+                hint: "c<sub>fille</sub> = c<sub>mère</sub> / F avec F = 5.",
+                explanation: "Par conservation de la quantité de matière, c<sub>fille</sub> = 0,25 / 5 = 0,050 mol·L<sup>−1</sup>."
               }
             ]
           },
           {
             id: "ab-s3",
             title: "Boss du chapitre",
-            subtitle: "Dilution, demi-équivalence & Kohlrausch",
+            subtitle: "Facteur de dilution, demi-équivalence & acide fort",
             xpReward: 70,
             questions: [
               {
@@ -919,6 +919,174 @@
               {
                 id: "ab-3-3",
                 type: "calc",
+                prompt: "Une solution d'acide chlorhydrique (acide fort) a un pH = 2,0. On ajoute de l'eau distillée pour multiplier son volume par <b>10</b>. Quel est le nouveau pH ?",
+                answer: 3.0,
+                tolerance: 0.05,
+                unit: "",
+                hint: "La concentration [H<sub>3</sub>O<sup>+</sup>] est divisée par 10 : elle passe de 10<sup>−2</sup> à 10<sup>−3</sup> mol·L<sup>−1</sup>.",
+                explanation: "Comme pH = −log(10<sup>−3</sup>) = 3,0, diluer un acide fort par 10 fait augmenter le pH de +1 unité !"
+              },
+              {
+                id: "ab-3-4",
+                type: "match",
+                prompt: "Relie chaque cas acide-base à sa propriété exacte :",
+                pairs: [
+                  { left: "Titrage pH-métrique", right: "Méthode des tangentes au saut de pH" },
+                  { left: "Demi-équivalence (AH/HO<sup>−</sup>)", right: "[AH] = [A<sup>−</sup>] ⇒ pH = pK<sub>a</sub>" },
+                  { left: "Acide fort dans l'eau", right: "Transformation totale (pH = −log(c/c°))" },
+                  { left: "Solution neutre à 25 °C", right: "[H<sub>3</sub>O<sup>+</sup>] = [HO<sup>−</sup>] ⇒ pH = 7,0" }
+                ],
+                explanation: "Maîtriser ces repères te permet de vérifier instantanément si un résultat de calcul de pH est cohérent le jour du bac."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "analyse-physique",
+        title: "Méthodes physiques d'analyse",
+        shortTitle: "Analyse physique",
+        theme: "Constitution et transformations de la matière",
+        icon: "🔬",
+        accent: "violet",
+        accentBg: "bg-violet-500",
+        accentSoft: "bg-violet-500/15",
+        accentBorder: "border-violet-500/40",
+        accentText: "text-violet-600",
+        accentDark: "border-violet-700",
+        summary: "Spectrophotométrie (Beer-Lambert), conductimétrie (Kohlrausch), gaz parfaits et spectroscopie IR.",
+        sheet: {
+          formulas: [
+            { label: "Loi de Beer-Lambert", expr: "A = ε · ℓ · c = k · c", units: "A sans unité ; c en mol·L<sup>−1</sup> ; couleur perçue = complémentaire" },
+            { label: "Loi de Kohlrausch", expr: "σ = ∑ λ<sub>i</sub> · [X<sub>i</sub>]", units: "σ en S·m<sup>−1</sup> ; [X<sub>i</sub>] en <b>mol·m<sup>−3</sup></b> (1 mol·L<sup>−1</sup> = 1000 mol·m<sup>−3</sup>)" },
+            { label: "Conductance électrique", expr: "G = <span class='frac'><span>I</span><span>U</span></span> = k<sub>cell</sub> · σ", units: "G en siemens (S) ; I en A ; U en V" },
+            { label: "Équation des gaz parfaits", expr: "P · V = n · R · T &nbsp; ; &nbsp; V<sub>m</sub> = <span class='frac'><span>V</span><span>n</span></span>", units: "P en Pa ; V en m<sup>3</sup> ; T(K) = θ(°C) + 273,15 ; R = 8,314" },
+            { label: "Spectroscopie infrarouge (IR)", expr: "σ̃ = <span class='frac'><span>1</span><span>λ</span></span> (en cm<sup>−1</sup>)", units: "O–H : bande large 3200–3600 cm<sup>−1</sup> ; C=O : fine ~1700 cm<sup>−1</sup>" }
+          ],
+          traps: [
+            "Dans la loi de Kohlrausch, toujours convertir les concentrations de mol·L<sup>−1</sup> en mol·m<sup>−3</sup> (× 1 000) !",
+            "Dans P·V = n·R·T, penser aux 3 conversions SI : P en Pa (1 bar = 10<sup>5</sup> Pa), V en m<sup>3</sup> (1 L = 10<sup>−3</sup> m<sup>3</sup>) et T en Kelvin (+273,15).",
+            "Une solution colorée n'absorbe PAS la couleur qu'on voit : elle absorbe la couleur <b>complémentaire</b> (ex. une solution bleue absorbe dans l'orange)."
+          ]
+        },
+        stages: [
+          {
+            id: "ap-s1",
+            title: "Découverte",
+            subtitle: "Couleur, conversions & unités SI",
+            xpReward: 40,
+            questions: [
+              {
+                id: "ap-1-1",
+                type: "qcm",
+                prompt: "Une solution aqueuse de sulfate de cuivre apparaît <b>bleue</b> à l'œil nu. Dans quel domaine du spectre visible absorbe-t-elle principalement la lumière ?",
+                choices: [
+                  "Dans l'orange (sa couleur complémentaire)",
+                  "Uniquement dans le bleu",
+                  "Dans l'ultraviolet uniquement",
+                  "Elle n'absorbe aucune radiation visible"
+                ],
+                answer: 0,
+                hint: "Utilise le cercle chromatique : la couleur perçue est opposée à la couleur absorbée.",
+                explanation: "Une solution bleue transmet le bleu et absorbe sa couleur complémentaire (l'orange, vers 600–620 nm) : on règle le spectrophotomètre sur ce maximum d'absorption."
+              },
+              {
+                id: "ap-1-2",
+                type: "match",
+                prompt: "Associe chaque méthode ou loi physique à sa relation fondamentale :",
+                pairs: [
+                  { left: "Loi de Beer-Lambert", right: "A = ε · ℓ · c" },
+                  { left: "Loi de Kohlrausch", right: "σ = ∑ λ<sub>i</sub> · [X<sub>i</sub>]" },
+                  { left: "Conductance électrique", right: "G = I / U = k<sub>cell</sub> · σ" },
+                  { left: "Équation des gaz parfaits", right: "P · V = n · R · T" }
+                ],
+                explanation: "Retiens bien quelle méthode s'applique aux espèces colorées (Beer-Lambert), aux ions (Kohlrausch) et aux gaz (PV = nRT) !"
+              },
+              {
+                id: "ap-1-3",
+                type: "calc",
+                prompt: "Pour appliquer la loi de Kohlrausch, convertis une concentration c = 2,5 × 10<sup>−3</sup> mol·L<sup>−1</sup> en <b>mol·m<sup>−3</sup></b>.",
+                answer: 2.5,
+                tolerance: 0.05,
+                unit: "mol/m³",
+                hint: "1 m<sup>3</sup> = 1 000 L, donc il faut multiplier par 1 000 !",
+                explanation: "2,5 × 10<sup>−3</sup> mol·L<sup>−1</sup> × 1 000 = 2,5 mol·m<sup>−3</sup>."
+              },
+              {
+                id: "ap-1-4",
+                type: "calc",
+                prompt: "Pour utiliser l'équation des gaz parfaits, convertis une température de θ = 27 °C en <b>kelvins (K)</b>.",
+                answer: 300.15,
+                tolerance: 0.25,
+                unit: "K",
+                hint: "T(K) = θ(°C) + 273,15.",
+                explanation: "T = 27 + 273,15 = 300,15 K (souvent arrondi à 300 K selon les chiffres significatifs)."
+              }
+            ]
+          },
+          {
+            id: "ap-s2",
+            title: "Entraînement Bac",
+            subtitle: "Beer-Lambert, IR & gaz parfaits",
+            xpReward: 55,
+            questions: [
+              {
+                id: "ap-2-1",
+                type: "calc",
+                prompt: "Un dosage par étalonnage spectrophotométrique donne la droite A = 250 · c (avec c en mol·L<sup>−1</sup>). Pour A = 0,50, calcule c en <b>mmol·L<sup>−1</sup></b>.",
+                answer: 2.0,
+                tolerance: 0.05,
+                unit: "mmol/L",
+                hint: "Calcule d'abord c = A / 250 en mol·L<sup>−1</sup>, puis multiplie par 1 000 pour passer en mmol·L<sup>−1</sup>.",
+                explanation: "c = 0,50 / 250 = 0,0020 mol·L<sup>−1</sup> = 2,0 mmol·L<sup>−1</sup>."
+              },
+              {
+                id: "ap-2-2",
+                type: "order",
+                prompt: "Ordonne les 4 étapes d'un dosage par étalonnage (Beer-Lambert ou conductimétrie) :",
+                steps: [
+                  "Préparer une gamme de solutions étalons de concentrations connues",
+                  "Mesurer l'absorbance A (ou la conductivité σ) de chaque étalon",
+                  "Tracer la droite d'étalonnage passant par l'origine",
+                  "Reporter la mesure de la solution inconnue pour lire sa concentration"
+                ],
+                explanation: "Un dosage par étalonnage est non destructif : on compare simplement la grandeur physique mesurée à une droite modèle."
+              },
+              {
+                id: "ap-2-3",
+                type: "qcm",
+                prompt: "Sur un spectre infrarouge (IR), quelle signature permet d'identifier un groupe hydroxyle <b>O–H</b> (alcool lié) ?",
+                choices: [
+                  "Une bande large et intense vers 3 200 – 3 600 cm<sup>−1</sup>",
+                  "Une bande très fine vers 1 700 cm<sup>−1</sup>",
+                  "Un pic isolé à 500 cm<sup>−1</sup>",
+                  "Une absence totale de transmittance au-dessus de 2 000 cm<sup>−1</sup>"
+                ],
+                answer: 0,
+                hint: "La liaison O–H associée par liaisons hydrogène donne une bande caractéristique large (et C=O une bande fine vers 1700 cm<sup>−1</sup>).",
+                explanation: "Une bande forte et large entre 3 200 et 3 600 cm<sup>−1</sup> signe la présence de liaisons O–H liées (ex. alcool). La bande fine forte vers 1 700 cm<sup>−1</sup> correspond à C=O."
+              },
+              {
+                id: "ap-2-4",
+                type: "calc",
+                prompt: "On considère n = 1,0 mol de gaz parfait à T = 300 K sous P = 1,0 × 10<sup>5</sup> Pa (R = 8,31 J·mol<sup>−1</sup>·K<sup>−1</sup>). Calcule le volume V en <b>litres (L)</b>.",
+                answer: 24.9,
+                tolerance: 0.25,
+                unit: "L",
+                hint: "Calcule V = (n · R · T) / P en m<sup>3</sup>, puis multiplie par 1 000 pour obtenir des litres.",
+                explanation: "V = (1,0 × 8,31 × 300) / 10<sup>5</sup> = 0,02493 m<sup>3</sup> ≈ 24,9 L (c'est le volume molaire à 27 °C et 1 bar !)."
+              }
+            ]
+          },
+          {
+            id: "ap-s3",
+            title: "Boss du chapitre",
+            subtitle: "Kohlrausch, conductance & diagnostic IR",
+            xpReward: 70,
+            questions: [
+              {
+                id: "ap-3-1",
+                type: "calc",
                 prompt: "Une solution de NaCl a une concentration c = 10 mol·m<sup>−3</sup>. On donne λ<sub>Na⁺</sub> = 5,0 mS·m<sup>2</sup>·mol<sup>−1</sup> et λ<sub>Cl⁻</sub> = 7,6 mS·m<sup>2</sup>·mol<sup>−1</sup>. Calcule sa conductivité σ en <b>mS·m<sup>−1</sup></b>.",
                 answer: 126,
                 tolerance: 1,
@@ -927,408 +1095,40 @@
                 explanation: "σ = (5,0 + 7,6) × 10 = 12,6 × 10 = 126 mS·m<sup>−1</sup> (soit 0,126 S·m<sup>−1</sup>)."
               },
               {
-                id: "ab-3-4",
-                type: "match",
-                prompt: "Relie chaque méthode expérimentale à sa signature graphique :",
-                pairs: [
-                  { left: "Titrage pH-métrique", right: "Méthode des tangentes au saut de pH" },
-                  { left: "Titrage conductimétrique", right: "Intersection de deux droites" },
-                  { left: "Demi-équivalence (AH/HO<sup>−</sup>)", right: "[AH] = [A<sup>−</sup>] ⇒ pH = pK<sub>a</sub>" },
-                  { left: "Beer-Lambert", right: "Droite A = k·c passant par l'origine" }
-                ],
-                explanation: "Savoir reconnaître instantanément chaque exploitation graphique fait gagner du temps précieux à l'écrit."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: "cinetique",
-        title: "Cinétique chimique",
-        shortTitle: "Cinétique",
-        theme: "Constitution et transformations de la matière",
-        icon: "⚗️",
-        accent: "violet",
-        accentBg: "bg-violet-500",
-        accentSoft: "bg-violet-500/15",
-        accentBorder: "border-violet-500/40",
-        accentText: "text-violet-600",
-        accentDark: "border-violet-700",
-        summary: "Facteurs cinétiques, catalyse, vitesse volumique, temps de demi-réaction et loi d'ordre 1.",
-        sheet: {
-          formulas: [
-            { label: "Vitesse volumique d'apparition", expr: "v<sub>app</sub>(t) = <span class='frac'><span>d[P]</span><span>dt</span></span>", units: "en mol·L<sup>−1</sup>·s<sup>−1</sup> (pente de la tangente)" },
-            { label: "Vitesse volumique de disparition", expr: "v<sub>disp</sub>(t) = −<span class='frac'><span>d[R]</span><span>dt</span></span>", units: "toujours positive (signe − car [R] décroît)" },
-            { label: "Temps de demi-réaction", expr: "x(t<sub>1/2</sub>) = <span class='frac'><span>x<sub>f</sub></span><span>2</span></span>", units: "en s, min ou h" },
-            { label: "Loi de vitesse d'ordre 1", expr: "v<sub>disp</sub>(t) = k · [R](t)", units: "k en s<sup>−1</sup> (ou min<sup>−1</sup>)" },
-            { label: "Demie-vie (ordre 1)", expr: "t<sub>1/2</sub> = <span class='frac'><span>ln 2</span><span>k</span></span> &nbsp; ; &nbsp; [R](t) = [R]<sub>0</sub> · e<sup>−k·t</sup>", units: "t<sub>1/2</sub> indépendant de [R]<sub>0</sub>" }
-          ],
-          traps: [
-            "Un catalyseur accélère la réaction mais ne modifie JAMAIS l'état final ni le rendement (et n'apparaît pas dans l'équation bilan).",
-            "Ne pas confondre temps de demi-réaction t<sub>1/2</sub> et durée totale de la réaction (souvent de l'ordre de 5 à 7 × t<sub>1/2</sub> pour un ordre 1).",
-            "Pour la vitesse de disparition, ne pas oublier le signe moins devant d[R]/dt pour obtenir une vitesse positive."
-          ]
-        },
-        stages: [
-          {
-            id: "ci-s1",
-            title: "Découverte",
-            subtitle: "Catalyse, vitesse & t₁/₂",
-            xpReward: 40,
-            questions: [
-              {
-                id: "ci-1-1",
+                id: "ap-3-2",
                 type: "qcm",
-                prompt: "Quel est l'effet exact d'un catalyseur sur une transformation chimique ?",
+                prompt: "Une molécule organique présente une bande forte et fine à 1 715 cm<sup>−1</sup> et <b>aucune</b> bande large vers 3 300 cm<sup>−1</sup>. Quel groupe fonctionnel possède-t-elle ?",
                 choices: [
-                  "Il augmente la vitesse sans modifier l'état final ni être consommé",
-                  "Il augmente l'avancement final x<sub>f</sub> et le rendement",
-                  "Il est consommé en priorité comme réactif limitant",
-                  "Il abaisse l'avancement final pour arrêter la réaction plus vite"
+                  "Un groupe carbonyle C=O (cétone ou aldéhyde)",
+                  "Un groupe hydroxyle O–H (alcool)",
+                  "Un groupe carboxyle COOH (acide carboxylique)",
+                  "Aucun groupe polarisé"
                 ],
                 answer: 0,
-                hint: "Un catalyseur est régénéré à la fin : il agit uniquement sur la cinétique.",
-                explanation: "Un catalyseur accélère la réaction (il diminue t<sub>1/2</sub>) mais laisse l'état final inchangé et n'est pas consommé dans le bilan."
+                hint: "Un acide carboxylique aurait AUSSI une très large bande O–H entre 2 500 et 3 300 cm<sup>−1</sup>.",
+                explanation: "C=O seul (~1 715 cm<sup>−1</sup>) sans bande large O–H caractérise un aldéhyde ou une cétone."
               },
               {
-                id: "ci-1-2",
-                type: "match",
-                prompt: "Associe chaque notion de cinétique à sa définition ou formule :",
-                pairs: [
-                  { left: "Vitesse d'apparition de P", right: "v<sub>app</sub> = d[P] / dt" },
-                  { left: "Vitesse de disparition de R", right: "v<sub>disp</sub> = −d[R] / dt" },
-                  { left: "Temps de demi-réaction", right: "x(t<sub>1/2</sub>) = x<sub>f</sub> / 2" },
-                  { left: "Facteur cinétique classique", right: "Température / concentration initiale" }
-                ],
-                explanation: "Retiens le signe moins pour v<sub>disp</sub> : une vitesse volumique est toujours une grandeur positive."
-              },
-              {
-                id: "ci-1-3",
-                type: "qcm",
-                prompt: "Sans apport extérieur, comment évolue généralement la vitesse volumique de disparition d'un réactif au fil du temps ?",
-                choices: [
-                  "Elle diminue car la concentration en réactifs diminue",
-                  "Elle augmente car la réaction s'accélère toute seule",
-                  "Elle reste strictement constante jusqu'à l'état final",
-                  "Elle devient négative après t<sub>1/2</sub>"
-                ],
-                answer: 0,
-                hint: "La concentration des réactifs est un facteur cinétique !",
-                explanation: "Au cours du temps, les réactifs sont consommés : les chocs efficaces sont moins nombreux, donc la pente de la tangente diminue."
-              },
-              {
-                id: "ci-1-4",
+                id: "ap-3-3",
                 type: "calc",
-                prompt: "Une réaction chimique atteint un avancement final x<sub>f</sub> = 8,4 mmol. Quelle est la valeur de l'avancement x(t<sub>1/2</sub>) (en mmol) au temps de demi-réaction ?",
-                answer: 4.2,
+                prompt: "Une cellule de conductimétrie soumise à une tension U = 2,0 V est traversée par un courant d'intensité I = 4,0 mA. Calcule la conductance G en <b>millisiemens (mS)</b>.",
+                answer: 2.0,
                 tolerance: 0.05,
-                unit: "mmol",
-                hint: "Par définition, x(t<sub>1/2</sub>) = x<sub>f</sub> / 2.",
-                explanation: "x(t<sub>1/2</sub>) = 8,4 / 2 = 4,2 mmol. Attention : cela ne signifie pas que la réaction est finie au double de t<sub>1/2</sub> !"
-              }
-            ]
-          },
-          {
-            id: "ci-s2",
-            title: "Entraînement Bac",
-            subtitle: "Tangentes & loi d'ordre 1",
-            xpReward: 55,
-            questions: [
-              {
-                id: "ci-2-1",
-                type: "calc",
-                prompt: "La tangente à la courbe [P](t) passe par les points (0 s ; 0,20 mol·L<sup>−1</sup>) et (15 s ; 0,50 mol·L<sup>−1</sup>). Calcule la vitesse volumique d'apparition v<sub>app</sub> (en mol·L<sup>−1</sup>·s<sup>−1</sup>).",
-                answer: 0.02,
-                tolerance: 0.001,
-                unit: "mol·L⁻¹·s⁻¹",
-                hint: "Coefficient directeur de la tangente : Δ[P] / Δt.",
-                explanation: "v<sub>app</sub> = (0,50 − 0,20) / (15 − 0) = 0,30 / 15 = 0,020 mol·L<sup>−1</sup>·s<sup>−1</sup>."
+                unit: "mS",
+                hint: "G = I / U (en siemens : 4,0×10<sup>−3</sup> / 2,0).",
+                explanation: "G = (4,0×10<sup>−3</sup> A) / (2,0 V) = 2,0×10<sup>−3</sup> S = 2,0 mS."
               },
               {
-                id: "ci-2-2",
-                type: "order",
-                prompt: "Ordonne les 4 étapes pour lire graphiquement t<sub>1/2</sub> sur la courbe x(t) :",
-                steps: [
-                  "Lire la valeur asymptotique x<sub>f</sub> (avancement final)",
-                  "Calculer x<sub>f</sub> / 2 et le repérer sur l'axe vertical",
-                  "Tracer l'horizontale jusqu'à l'intersection avec la courbe",
-                  "Projeter verticalement sur l'axe des temps pour lire t<sub>1/2</sub>"
-                ],
-                explanation: "Pense à laisser les traits de construction apparents sur la copie le jour du bac blanc !"
-              },
-              {
-                id: "ci-2-3",
-                type: "qcm",
-                prompt: "Pour une réaction modélisée par une loi de vitesse d'ordre 1 par rapport au réactif R, quelle relation vérifie la vitesse de disparition ?",
-                choices: [
-                  "v<sub>disp</sub>(t) = k · [R](t)",
-                  "v<sub>disp</sub>(t) = k · [R](t)<sup>2</sup>",
-                  "v<sub>disp</sub>(t) = k / [R](t)",
-                  "v<sub>disp</sub>(t) = k (constante)"
-                ],
-                answer: 0,
-                hint: "Ordre 1 = exposant 1 sur la concentration [R].",
-                explanation: "Une loi d'ordre 1 signifie que la vitesse de disparition est proportionnelle à la concentration [R] : v<sub>disp</sub> = k·[R]."
-              },
-              {
-                id: "ci-2-4",
-                type: "calc",
-                prompt: "Une réaction d'ordre 1 possède une constante de vitesse k = 0,020 s<sup>−1</sup>. Calcule t<sub>1/2</sub> en secondes (on prend ln 2 ≈ 0,693).",
-                answer: 34.7,
-                tolerance: 0.5,
-                unit: "s",
-                hint: "Pour un ordre 1, t<sub>1/2</sub> = ln(2) / k.",
-                explanation: "t<sub>1/2</sub> = 0,693 / 0,020 = 34,65 s ≈ 34,7 s."
-              }
-            ]
-          },
-          {
-            id: "ci-s3",
-            title: "Boss du chapitre",
-            subtitle: "Décroissance exponentielle & types de catalyse",
-            xpReward: 70,
-            questions: [
-              {
-                id: "ci-3-1",
-                type: "qcm",
-                prompt: "Quel critère permet de vérifier graphiquement qu'une transformation suit une cinétique d'ordre 1 ?",
-                choices: [
-                  "Le temps de demi-réaction t<sub>1/2</sub> est constant (ou ln[R] = f(t) est une droite)",
-                  "La courbe [R](t) est une droite décroissante",
-                  "La vitesse augmente exponentiellement avec le temps",
-                  "t<sub>1/2</sub> double lorsque [R]<sub>0</sub> double"
-                ],
-                answer: 0,
-                hint: "Résoudre d[R]/dt = −k[R] donne [R](t) = [R]<sub>0</sub> e<sup>−kt</sup>.",
-                explanation: "Seul l'ordre 1 donne un t<sub>1/2</sub> indépendant de la concentration initiale et une droite pour ln([R]) en fonction du temps."
-              },
-              {
-                id: "ci-3-2",
-                type: "calc",
-                prompt: "Pour une réaction d'ordre 1, au bout de <b>3 × t<sub>1/2</sub></b>, quel pourcentage (%) de la concentration initiale [R]<sub>0</sub> reste-t-il en solution ?",
-                answer: 12.5,
-                tolerance: 0.2,
-                unit: "%",
-                hint: "Chaque t<sub>1/2</sub> divise la concentration restante par 2 : (1/2)<sup>3</sup>.",
-                explanation: "Après 1 t<sub>1/2</sub> : 50 % ; après 2 t<sub>1/2</sub> : 25 % ; après 3 t<sub>1/2</sub> : 12,5 % !"
-              },
-              {
-                id: "ci-3-3",
+                id: "ap-3-4",
                 type: "match",
-                prompt: "Associe chaque technique ou catalyse à sa situation :",
+                prompt: "Associe chaque signature ou grandeur à sa bonne interprétation :",
                 pairs: [
-                  { left: "Catalyse homogène", right: "Catalyseur et réactifs dans la même phase" },
-                  { left: "Catalyse hétérogène", right: "Catalyseur solide, réactifs liquides/gaz" },
-                  { left: "Catalyse enzymatique", right: "Catalyseur biologique (protéine)" },
-                  { left: "Trempe chimique", right: "Refroidissement brutal pour figer l'état" }
+                  { left: "Droite A = k · c par l'origine", right: "Beer-Lambert (solution diluée)" },
+                  { left: "Bande large 3200–3600 cm<sup>−1</sup>", right: "Liaison O–H liée en IR" },
+                  { left: "1 mol·L<sup>−1</sup> en SI", right: "1 000 mol·m<sup>−3</sup>" },
+                  { left: "V<sub>m</sub> = V / n", right: "Volume molaire d'un gaz (L·mol<sup>−1</sup>)" }
                 ],
-                explanation: "La trempe chimique exploite la température comme facteur cinétique pour permettre un titrage « au calme »."
-              },
-              {
-                id: "ci-3-4",
-                type: "calc",
-                prompt: "Une réaction d'ordre 1 a t<sub>1/2</sub> = 20 min et [R]<sub>0</sub> = 0,80 mol·L<sup>−1</sup>. Calcule [R] (en mol·L<sup>−1</sup>) après 40 min.",
-                answer: 0.2,
-                tolerance: 0.01,
-                unit: "mol/L",
-                hint: "40 min = 2 × t<sub>1/2</sub> : la concentration a été divisée par 2, deux fois.",
-                explanation: "Après 2 t<sub>1/2</sub> = 40 min, [R] = 0,80 / 2<sup>2</sup> = 0,80 / 4 = 0,20 mol·L<sup>−1</sup>."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: "ondes",
-        title: "Ondes, Diffraction & Interférences",
-        shortTitle: "Ondes & Optique",
-        theme: "Ondes et signaux",
-        icon: "🌊",
-        accent: "sky",
-        accentBg: "bg-sky-500",
-        accentSoft: "bg-sky-500/15",
-        accentBorder: "border-sky-500/40",
-        accentText: "text-sky-600",
-        accentDark: "border-sky-700",
-        summary: "Niveau sonore, diffraction, interférences lumineuses (Young) et effet Doppler.",
-        sheet: {
-          formulas: [
-            { label: "Niveau d'intensité sonore", expr: "L = 10 · log<span class='frac'><span>I</span><span>I<sub>0</sub></span></span>", units: "L en dB ; I<sub>0</sub> = 1,0×10<sup>−12</sup> W·m<sup>−2</sup>" },
-            { label: "Diffraction (petits angles)", expr: "θ = <span class='frac'><span>λ</span><span>a</span></span> &nbsp; ; &nbsp; L<sub>tache</sub> = <span class='frac'><span>2 · λ · D</span><span>a</span></span>", units: "θ en rad ; λ, a, D, L en m" },
-            { label: "Interférences (δ = d<sub>2</sub> − d<sub>1</sub>)", expr: "Constructives : δ = kλ &nbsp; | &nbsp; Destructives : δ = (k + ½)λ", units: "k entier relatif (∈ ℤ)" },
-            { label: "Interfrange (fentes d'Young)", expr: "i = <span class='frac'><span>λ · D</span><span>b</span></span>", units: "λ, D, b, i tous en m" },
-            { label: "Effet Doppler (approche)", expr: "Source se rapproche ⇒ f<sub>R</sub> &gt; f<sub>E</sub> et λ<sub>R</sub> &lt; λ<sub>E</sub>", units: "Son plus aigu / décalage vers le bleu" }
-          ],
-          traps: [
-            "Doubler l'intensité sonore I ne double pas les dB : cela ajoute exactement +3 dB (car 10·log(2) ≈ 3,0).",
-            "Piège classique des conversions : λ en nm (× 10<sup>−9</sup> m), a ou b en mm (× 10<sup>−3</sup> m), D en m !",
-            "Pour la diffraction, θ = λ/a est en radians, et la largeur de la tache centrale est 2·θ·D = 2λD/a (ne pas oublier le facteur 2 !)."
-          ]
-        },
-        stages: [
-          {
-            id: "on-s1",
-            title: "Découverte",
-            subtitle: "Diffraction & son",
-            xpReward: 40,
-            questions: [
-              {
-                id: "on-1-1",
-                type: "qcm",
-                prompt: "À quelle condition le phénomène de diffraction d'une onde lumineuse par une fente de largeur <i>a</i> est-il nettement observable ?",
-                choices: [
-                  "Lorsque la largeur a est de l'ordre de grandeur de λ (ou inférieure)",
-                  "Lorsque la largeur a est 1000 fois plus grande que λ",
-                  "Uniquement lorsque la lumière est blanche",
-                  "Uniquement dans le vide absolu"
-                ],
-                answer: 0,
-                hint: "Pense à la formule θ = λ / a : pour que θ ne soit pas quasi nul, il faut a proche de λ.",
-                explanation: "La diffraction devient marquée lorsque la taille de l'obstacle ou de l'ouverture a est voisine de la longueur d'onde λ (a ≤ 100·λ environ pour la lumière)."
-              },
-              {
-                id: "on-1-2",
-                type: "match",
-                prompt: "Relie chaque grandeur ondulatoire à sa formule :",
-                pairs: [
-                  { left: "Niveau sonore L (en dB)", right: "10 · log(I / I<sub>0</sub>)" },
-                  { left: "Demi-angle de diffraction θ", right: "λ / a" },
-                  { left: "Interfrange d'Young i", right: "λ · D / b" },
-                  { left: "Interférence constructive", right: "δ = k · λ" }
-                ],
-                explanation: "Observe bien la différence entre a (largeur d'une fente pour la diffraction) et b (distance entre les deux fentes pour les interférences)."
-              },
-              {
-                id: "on-1-3",
-                type: "calc",
-                prompt: "Un laser rouge (λ = 650 nm) traverse une fente de largeur a = 0,10 mm. Calcule l'écart angulaire θ en <b>milliradians (mrad)</b>.",
-                answer: 6.5,
-                tolerance: 0.1,
-                unit: "mrad",
-                hint: "θ = λ / a avec λ = 650 × 10<sup>−9</sup> m et a = 1,0 × 10<sup>−4</sup> m, puis × 1000.",
-                explanation: "θ = (650×10<sup>−9</sup>) / (1,0×10<sup>−4</sup>) = 6,5×10<sup>−3</sup> rad = 6,5 mrad."
-              },
-              {
-                id: "on-1-4",
-                type: "qcm",
-                prompt: "Un haut-parleur produit 60 dB. On en ajoute un second identique au même endroit (intensité I doublée). Quel niveau sonore perçoit-on ?",
-                choices: [
-                  "63 dB",
-                  "120 dB",
-                  "60 dB",
-                  "66 dB"
-                ],
-                answer: 0,
-                hint: "10 · log(2I / I<sub>0</sub>) = 10 · log(I / I<sub>0</sub>) + 10 · log(2).",
-                explanation: "L'échelle en dB est logarithmique : doubler l'intensité I ajoute +3 dB (et non pas × 2), soit 63 dB."
-              }
-            ]
-          },
-          {
-            id: "on-s2",
-            title: "Entraînement Bac",
-            subtitle: "Calculs SI & effet Doppler",
-            xpReward: 55,
-            questions: [
-              {
-                id: "on-2-1",
-                type: "calc",
-                prompt: "Une onde sonore a une intensité I = 1,0 × 10<sup>−5</sup> W·m<sup>−2</sup>. Sachant que I<sub>0</sub> = 1,0 × 10<sup>−12</sup> W·m<sup>−2</sup>, calcule le niveau sonore L en dB.",
-                answer: 70,
-                tolerance: 0.5,
-                unit: "dB",
-                hint: "I / I<sub>0</sub> = 10<sup>7</sup>, donc log(10<sup>7</sup>) = 7.",
-                explanation: "L = 10 × log(10<sup>−5</sup> / 10<sup>−12</sup>) = 10 × log(10<sup>7</sup>) = 70 dB."
-              },
-              {
-                id: "on-2-2",
-                type: "calc",
-                prompt: "Une fente a = 0,050 mm diffracte un laser λ = 500 nm sur un écran à D = 2,0 m. Calcule la largeur L de la tache centrale en <b>cm</b>.",
-                answer: 4.0,
-                tolerance: 0.1,
-                unit: "cm",
-                hint: "L = 2 · λ · D / a (n'oublie pas le facteur 2 !).",
-                explanation: "L = (2 × 500×10<sup>−9</sup> × 2,0) / (5,0×10<sup>−5</sup>) = 0,040 m = 4,0 cm."
-              },
-              {
-                id: "on-2-3",
-                type: "order",
-                prompt: "Ordonne les étapes pour exploiter une figure d'interférences d'Young :",
-                steps: [
-                  "Convertir λ, D et b en mètres (unités SI)",
-                  "Calculer l'interfrange i = λ · D / b",
-                  "Comparer la différence de marche δ à un multiple de λ",
-                  "Conclure : frange brillante (constructive) ou sombre (destructive)"
-                ],
-                explanation: "Les erreurs d'interférences au bac viennent à 80 % d'une mauvaise conversion nm / mm / m."
-              },
-              {
-                id: "on-2-4",
-                type: "qcm",
-                prompt: "Une sirène d'ambulance se rapproche rapidement d'un piéton immobile. Que constate-t-il par effet Doppler ?",
-                choices: [
-                  "Une fréquence reçue plus grande (son plus aigu)",
-                  "Une fréquence reçue plus faible (son plus grave)",
-                  "Une longueur d'onde reçue plus grande",
-                  "La vitesse du son dans l'air augmente"
-                ],
-                answer: 0,
-                hint: "Les fronts d'onde se compriment devant la source en mouvement.",
-                explanation: "Quand la source se rapproche, les crêtes d'onde sont rapprochées : λ<sub>R</sub> &lt; λ<sub>E</sub> donc f<sub>R</sub> &gt; f<sub>E</sub> (son plus aigu)."
-              }
-            ]
-          },
-          {
-            id: "on-s3",
-            title: "Boss du chapitre",
-            subtitle: "Fentes d'Young & décalage spectral",
-            xpReward: 70,
-            questions: [
-              {
-                id: "on-3-1",
-                type: "calc",
-                prompt: "Fentes d'Young : λ = 600 nm, écran à D = 1,5 m, écart entre fentes b = 0,30 mm. Calcule l'interfrange i en <b>mm</b>.",
-                answer: 3.0,
-                tolerance: 0.1,
-                unit: "mm",
-                hint: "i = λ · D / b en mètres, puis × 1000 pour les mm.",
-                explanation: "i = (600×10<sup>−9</sup> × 1,5) / (3,0×10<sup>−4</sup>) = 3,0×10<sup>−3</sup> m = 3,0 mm."
-              },
-              {
-                id: "on-3-2",
-                type: "qcm",
-                prompt: "Le spectre d'une galaxie lointaine montre un décalage vers le rouge (<i>redshift</i>) par rapport aux raies mesurées en laboratoire. Que peut-on affirmer ?",
-                choices: [
-                  "λ<sub>R</sub> &gt; λ<sub>E</sub> : la galaxie s'éloigne de la Terre",
-                  "λ<sub>R</sub> &lt; λ<sub>E</sub> : la galaxie se rapproche de la Terre",
-                  "λ<sub>R</sub> &gt; λ<sub>E</sub> : la galaxie se rapproche de la Terre",
-                  "f<sub>R</sub> &gt; f<sub>E</sub> : la galaxie est immobile"
-                ],
-                answer: 0,
-                hint: "Dans le spectre visible, le rouge correspond aux plus grandes longueurs d'onde.",
-                explanation: "Un décalage vers le rouge signifie λ<sub>R</sub> &gt; λ<sub>E</sub> (et f<sub>R</sub> &lt; f<sub>E</sub>) : la source s'éloigne par effet Doppler-Fizeau."
-              },
-              {
-                id: "on-3-3",
-                type: "calc",
-                prompt: "Deux ondes cohérentes (λ = 500 nm) se superposent en M avec une différence de marche δ = 1,25 µm. Calcule le rapport δ / λ (pour savoir si l'interférence est constructive ou destructive).",
-                answer: 2.5,
-                tolerance: 0.05,
-                unit: "",
-                hint: "Convertis 1,25 µm en nm (1250 nm) puis divise par 500 nm.",
-                explanation: "δ / λ = 1250 / 500 = 2,5 = 2 + 1/2 : comme c'est un demi-entier, l'interférence est destructive (frange sombre) !"
-              },
-              {
-                id: "on-3-4",
-                type: "match",
-                prompt: "Relie chaque évolution à son effet physique :",
-                pairs: [
-                  { left: "On réduit la largeur a de la fente", right: "L'écart angulaire θ augmente" },
-                  { left: "On éloigne l'écran (D augmente)", right: "L'interfrange i augmente" },
-                  { left: "δ = (k + ½)λ", right: "Interférence destructive (sombre)" },
-                  { left: "Source en approche", right: "λ<sub>R</sub> &lt; λ<sub>E</sub> et f<sub>R</sub> &gt; f<sub>E</sub>" }
-                ],
-                explanation: "Ces relations de proportionnalité tombent très souvent en QCM ou en question qualitative au bac !"
+                explanation: "Toutes les méthodes physiques d'analyse sont désormais verrouillées pour le bac blanc !"
               }
             ]
           }
@@ -1529,61 +1329,252 @@
             ]
           }
         ]
+      },
+      {
+        id: "kepler",
+        title: "Lois de Kepler & Satellites",
+        shortTitle: "Lois de Kepler",
+        theme: "Mouvement et interactions",
+        icon: "🪐",
+        accent: "sky",
+        accentBg: "bg-sky-500",
+        accentSoft: "bg-sky-500/15",
+        accentBorder: "border-sky-500/40",
+        accentText: "text-sky-600",
+        accentDark: "border-sky-700",
+        summary: "Ellipses, loi des aires, 3e loi de Kepler, vitesse et période des satellites, satellite géostationnaire.",
+        sheet: {
+          formulas: [
+            { label: "1re loi de Kepler (orbites)", expr: "Trajectoire elliptique — astre attracteur au foyer", units: "cas particulier : cercle de rayon r = R<sub>T</sub> + h" },
+            { label: "2e loi de Kepler (aires)", expr: "Aires égales balayées en durées égales", units: "v<sub>max</sub> au périhélie ; v<sub>min</sub> à l'aphélie" },
+            { label: "3e loi de Kepler (périodes)", expr: "<span class='frac'><span>T<sup>2</sup></span><span>a<sup>3</sup></span></span> = <span class='frac'><span>4π<sup>2</sup></span><span>G · M</span></span> = constante", units: "T en s ; a en m ; M masse de l'astre central" },
+            { label: "Vitesse orbitale circulaire", expr: "v = √(<span class='frac'><span>G · M</span><span>r</span></span>) &nbsp; ; &nbsp; r = R<sub>T</sub> + h", units: "indépendante de la masse m du satellite !" },
+            { label: "Période de révolution circulaire", expr: "T = <span class='frac'><span>2π · r</span><span>v</span></span> = 2π √(<span class='frac'><span>r<sup>3</sup></span><span>G · M</span></span>)", units: "Géostationnaire : équateur, T ≈ 24 h (86 164 s)" }
+          ],
+          traps: [
+            "Le rayon orbital est r = R<sub>T</sub> + h (rayon de la Terre + altitude) — ne jamais utiliser uniquement l'altitude h !",
+            "Dans T<sup>2</sup> / a<sup>3</sup> = 4π<sup>2</sup> / (G·M), la vitesse v et la période T sont TOTALEMENT indépendantes de la masse m du satellite.",
+            "Toujours convertir les km en m (× 10<sup>3</sup>) et les heures / jours en secondes avant d'utiliser G = 6,67 × 10<sup>−11</sup> SI !"
+          ]
+        },
+        stages: [
+          {
+            id: "ke-s1",
+            title: "Découverte",
+            subtitle: "Les 3 lois de Kepler",
+            xpReward: 40,
+            questions: [
+              {
+                id: "ke-1-1",
+                type: "qcm",
+                prompt: "D'après la <b>première loi de Kepler</b>, quelle est la forme de la trajectoire d'une planète autour du Soleil (dans le référentiel héliocentrique) ?",
+                choices: [
+                  "Une ellipse dont le Soleil occupe l'un des foyers",
+                  "Un cercle dont le Soleil occupe exactement la périphérie",
+                  "Une parabole dont le Soleil occupe le sommet",
+                  "Une ellipse dont le Soleil occupe obligatoirement le centre"
+                ],
+                answer: 0,
+                hint: "Une ellipse possède deux foyers symétriques : le Soleil est sur l'un d'eux.",
+                explanation: "La 1re loi de Kepler (loi des orbites) énonce que chaque planète décrit une ellipse dont le Soleil occupe l'un des foyers."
+              },
+              {
+                id: "ke-1-2",
+                type: "match",
+                prompt: "Associe chaque loi de Kepler ou grandeur à son énoncé exact :",
+                pairs: [
+                  { left: "1re loi de Kepler", right: "Orbite elliptique (astre au foyer)" },
+                  { left: "2e loi de Kepler", right: "Loi des aires (v max au périhélie)" },
+                  { left: "3e loi de Kepler", right: "T<sup>2</sup> / a<sup>3</sup> = 4π<sup>2</sup> / (G · M)" },
+                  { left: "Rayon orbital d'un satellite", right: "r = R<sub>T</sub> + h" }
+                ],
+                explanation: "Retiens les trois mots-clés : Orbites (1re), Aires (2e), Périodes (3e) !"
+              },
+              {
+                id: "ke-1-3",
+                type: "calc",
+                prompt: "Un satellite évolue à une altitude h = 430 km autour de la Terre (rayon R<sub>T</sub> = 6 370 km). Calcule le rayon orbital r (en <b>km</b>).",
+                answer: 6800,
+                tolerance: 5,
+                unit: "km",
+                hint: "N'oublie pas d'ajouter le rayon terrestre : r = R<sub>T</sub> + h.",
+                explanation: "r = 6 370 + 430 = 6 800 km (soit 6,80 × 10<sup>6</sup> m dans les calculs SI)."
+              },
+              {
+                id: "ke-1-4",
+                type: "qcm",
+                prompt: "D'après la <b>deuxième loi de Kepler</b> (loi des aires), où une planète en orbite elliptique se déplace-t-elle le plus rapidement ?",
+                choices: [
+                  "Au périhélie (point le plus proche du Soleil)",
+                  "À l'aphélie (point le plus éloigné du Soleil)",
+                  "Sa vitesse est strictement constante partout",
+                  "À mi-chemin entre le périhélie et l'aphélie"
+                ],
+                answer: 0,
+                hint: "Pour balayer la même aire en une même durée quand le rayon est plus court, il faut parcourir un plus grand arc !",
+                explanation: "Plus la planète est proche du Soleil (périhélie), plus sa vitesse orbitale est élevée."
+              }
+            ]
+          },
+          {
+            id: "ke-s2",
+            title: "Entraînement Bac",
+            subtitle: "Période, 3e loi & géostationnaire",
+            xpReward: 55,
+            questions: [
+              {
+                id: "ke-2-1",
+                type: "calc",
+                prompt: "Un satellite en orbite circulaire de rayon r = 7,0 × 10<sup>6</sup> m se déplace à v = 7 000 m·s<sup>−1</sup>. Calcule sa période de révolution T en <b>minutes</b> (π ≈ 3,14).",
+                answer: 105,
+                tolerance: 2,
+                unit: "min",
+                hint: "Calcule d'abord T = 2π·r / v en secondes, puis divise par 60.",
+                explanation: "T = (2 × 3,14 × 7,0×10<sup>6</sup>) / 7 000 ≈ 6 283 s ≈ 104,7 min (≈ 105 min)."
+              },
+              {
+                id: "ke-2-2",
+                type: "order",
+                prompt: "Ordonne les 4 étapes pour établir la 3e loi de Kepler d'un satellite en orbite circulaire :",
+                steps: [
+                  "Choisir le référentiel géocentrique et écrire la force gravitationnelle",
+                  "Appliquer la 2e loi de Newton dans le repère de Frenet",
+                  "En déduire la vitesse orbitale v = √(G · M<sub>T</sub> / r)",
+                  "Remplacer v dans T = 2π·r / v et élever au carré pour trouver T<sup>2</sup>/r<sup>3</sup>"
+                ],
+                explanation: "Cette démonstration tombe très fréquemment en intégralité à l'écrit du bac !"
+              },
+              {
+                id: "ke-2-3",
+                type: "calc",
+                prompt: "Deux planètes A et B tournent autour du Soleil. Le demi-grand axe de B vérifie a<sub>B</sub> = 4 · a<sub>A</sub> et la période de A vaut T<sub>A</sub> = 1,0 an. Calcule T<sub>B</sub> en <b>ans</b>.",
+                answer: 8.0,
+                tolerance: 0.1,
+                unit: "ans",
+                hint: "T<sub>B</sub><sup>2</sup> / T<sub>A</sub><sup>2</sup> = (a<sub>B</sub> / a<sub>A</sub>)<sup>3</sup> = 4<sup>3</sup> = 64.",
+                explanation: "T<sub>B</sub><sup>2</sup> = 64 × T<sub>A</sub><sup>2</sup> ⇒ T<sub>B</sub> = √64 × 1,0 = 8,0 ans !"
+              },
+              {
+                id: "ke-2-4",
+                type: "qcm",
+                prompt: "Laquelle de ces conditions n'est <b>PAS</b> indispensable pour qu'un satellite soit géostationnaire ?",
+                choices: [
+                  "Avoir une masse identique à celle de la Lune",
+                  "Avoir une orbite circulaire située dans le plan équatorial",
+                  "Tourner dans le même sens que la Terre autour de l'axe des pôles",
+                  "Avoir une période égale au jour sidéral terrestre (≈ 23 h 56 min)"
+                ],
+                answer: 0,
+                hint: "La vitesse et la période d'un satellite dépendent-elles de sa propre masse m ?",
+                explanation: "La masse m du satellite se simplifie dans la 2e loi de Newton ! Seules l'orbite équatoriale circulaire, le sens de rotation et T = T<sub>sid</sub> comptent."
+              }
+            ]
+          },
+          {
+            id: "ke-s3",
+            title: "Boss du chapitre",
+            subtitle: "Vitesse orbitale, champ & synthèse",
+            xpReward: 70,
+            questions: [
+              {
+                id: "ke-3-1",
+                type: "calc",
+                prompt: "On prend G·M<sub>T</sub> = 4,0 × 10<sup>14</sup> m<sup>3</sup>·s<sup>−2</sup>. Calcule la vitesse orbitale v (en <b>km·s<sup>−1</sup></b>) d'un satellite circulaire de rayon r = 1,6 × 10<sup>7</sup> m.",
+                answer: 5.0,
+                tolerance: 0.1,
+                unit: "km/s",
+                hint: "v = √(G·M<sub>T</sub> / r) en m·s<sup>−1</sup>, puis divise par 1 000 pour convertir en km·s<sup>−1</sup>.",
+                explanation: "G·M<sub>T</sub> / r = (4,0×10<sup>14</sup>) / (1,6×10<sup>7</sup>) = 2,5×10<sup>7</sup> m<sup>2</sup>·s<sup>−2</sup> ⇒ v = √(25×10<sup>6</sup>) = 5 000 m·s<sup>−1</sup> = 5,0 km·s<sup>−1</sup>."
+              },
+              {
+                id: "ke-3-2",
+                type: "qcm",
+                prompt: "Deux satellites S<sub>1</sub> (100 kg) et S<sub>2</sub> (2 000 kg) sont placés sur la <b>même</b> orbite circulaire autour de la Terre. Que peut-on dire de leurs périodes T<sub>1</sub> et T<sub>2</sub> ?",
+                choices: [
+                  "T<sub>1</sub> = T<sub>2</sub> (la masse du satellite n'intervient pas)",
+                  "T<sub>2</sub> = 20 × T<sub>1</sub>",
+                  "T<sub>1</sub> = 20 × T<sub>2</sub>",
+                  "T<sub>2</sub> = √20 × T<sub>1</sub>"
+                ],
+                answer: 0,
+                hint: "Regarde la formule T<sup>2</sup> / r<sup>3</sup> = 4π<sup>2</sup> / (G·M<sub>T</sub>) : quelle masse apparaît ?",
+                explanation: "Seule la masse M<sub>T</sub> de l'astre attracteur intervient : tous les satellites sur la même orbite ont exactement la même vitesse et la même période."
+              },
+              {
+                id: "ke-3-3",
+                type: "calc",
+                prompt: "Avec G·M<sub>T</sub> = 4,0 × 10<sup>14</sup> m<sup>3</sup>·s<sup>−2</sup>, calcule la norme de l'accélération gravitationnelle <i>a</i> (en m·s<sup>−2</sup>) d'un satellite à r = 2,0 × 10<sup>7</sup> m du centre de la Terre.",
+                answer: 1.0,
+                tolerance: 0.05,
+                unit: "m/s²",
+                hint: "D'après la 2e loi de Newton : a = G·M<sub>T</sub> / r<sup>2</sup>.",
+                explanation: "r<sup>2</sup> = (2,0×10<sup>7</sup>)<sup>2</sup> = 4,0×10<sup>14</sup> m<sup>2</sup> ⇒ a = (4,0×10<sup>14</sup>) / (4,0×10<sup>14</sup>) = 1,0 m·s<sup>−2</sup>."
+              },
+              {
+                id: "ke-3-4",
+                type: "match",
+                prompt: "Relie chaque situation spatiale à sa conséquence physique :",
+                pairs: [
+                  { left: "Référentiel d'étude des planètes", right: "Référentiel héliocentrique" },
+                  { left: "Référentiel des satellites de la Terre", right: "Référentiel géocentrique" },
+                  { left: "Distance r augmente", right: "Vitesse v diminue, période T augmente" },
+                  { left: "Satellite géostationnaire", right: "Fixe au-dessus d'un point de l'équateur" }
+                ],
+                explanation: "Tu maîtrises désormais les lois de Kepler sur le bout des doigts pour le bac blanc !"
+              }
+            ]
+          }
+        ]
       }
     ];
 
     // =========================================================================
-    // 2. BANQUE DU SPRINT FORMULES (60 s) — 18 formules clés
+    // 2. BANQUE DU SPRINT FORMULES (60 s) — 18 formules clés (4 modules actifs)
     // =========================================================================
     const SPRINT_FORMULAS = [
       { q: "Définition du pH", a: "pH = −log([H<sub>3</sub>O<sup>+</sup>] / c°)" },
       { q: "Concentration en ions H<sub>3</sub>O<sup>+</sup>", a: "[H<sub>3</sub>O<sup>+</sup>] = c° · 10<sup>−pH</sup>" },
       { q: "Constante d'acidité K<sub>a</sub>", a: "[A<sup>−</sup>][H<sub>3</sub>O<sup>+</sup>] / ([AH]·c°)" },
+      { q: "Relation à l'équivalence (1:1)", a: "c<sub>A</sub> · V<sub>A</sub> = c<sub>B</sub> · V<sub>E</sub>" },
+      { q: "Conservation lors d'une dilution", a: "c<sub>mère</sub> · V<sub>mère</sub> = c<sub>fille</sub> · V<sub>fille</sub>" },
       { q: "Loi de Beer-Lambert", a: "A = ε · ℓ · c" },
       { q: "Loi de Kohlrausch", a: "σ = ∑ λ<sub>i</sub> · [X<sub>i</sub>]" },
-      { q: "Relation à l'équivalence (1:1)", a: "c<sub>A</sub> · V<sub>A</sub> = c<sub>B</sub> · V<sub>E</sub>" },
-      { q: "Vitesse volumique d'apparition", a: "v<sub>app</sub> = d[P] / dt" },
-      { q: "Vitesse volumique de disparition", a: "v<sub>disp</sub> = −d[R] / dt" },
-      { q: "Avancement à t<sub>1/2</sub>", a: "x(t<sub>1/2</sub>) = x<sub>f</sub> / 2" },
-      { q: "Loi de vitesse d'ordre 1", a: "v<sub>disp</sub> = k · [R]" },
-      { q: "Temps de demi-réaction (ordre 1)", a: "t<sub>1/2</sub> = ln(2) / k" },
-      { q: "Niveau d'intensité sonore", a: "L = 10 · log(I / I<sub>0</sub>)" },
-      { q: "Demi-angle de diffraction", a: "θ = λ / a" },
-      { q: "Largeur de la tache centrale", a: "L = 2 · λ · D / a" },
-      { q: "Interfrange (fentes d'Young)", a: "i = λ · D / b" },
+      { q: "Conductance électrique", a: "G = I / U = k<sub>cell</sub> · σ" },
+      { q: "Équation des gaz parfaits", a: "P · V = n · R · T" },
+      { q: "Volume molaire d'un gaz", a: "V<sub>m</sub> = V / n" },
+      { q: "Conversion °C → Kelvin", a: "T(K) = θ(°C) + 273,15" },
       { q: "Deuxième loi de Newton", a: "∑<span class='vec'>F</span><sub>ext</sub> = m · <span class='vec'>a</span>" },
       { q: "Accélération normale (Frenet)", a: "a<sub>n</sub> = v<sup>2</sup> / R" },
-      { q: "Position verticale en chute libre", a: "y(t) = −½gt<sup>2</sup> + v<sub>0y</sub>t + y<sub>0</sub>" }
+      { q: "Position verticale en chute libre", a: "y(t) = −½gt<sup>2</sup> + v<sub>0y</sub>t + y<sub>0</sub>" },
+      { q: "3e loi de Kepler", a: "T<sup>2</sup> / a<sup>3</sup> = 4π<sup>2</sup> / (G · M)" },
+      { q: "Vitesse orbitale circulaire", a: "v = √(G · M / r)" },
+      { q: "Période orbitale circulaire", a: "T = 2π · r / v" },
+      { q: "Rayon orbital d'un satellite", a: "r = R<sub>T</sub> + h" }
     ];
 
     // =========================================================================
-    // 3. DÉFI CHRONO « PIÈGES DU BAC » — 10 Vrai / Faux
+    // 3. DÉFI CHRONO « PIÈGES DU BAC » — 10 Vrai / Faux (4 modules actifs)
     // =========================================================================
     const TRAPS_QUESTIONS = [
       {
-        statement: "Doubler l'intensité sonore I d'une enceinte double son niveau d'intensité sonore L en décibels.",
-        isTrue: false,
-        explanation: "Faux ! L'échelle en dB est logarithmique : multiplier I par 2 ajoute +3 dB (car 10·log 2 ≈ 3,0)."
-      },
-      {
-        statement: "Un catalyseur accélère la réaction chimique et augmente la valeur de l'avancement final x<sub>f</sub>.",
-        isTrue: false,
-        explanation: "Faux ! Un catalyseur accélère la cinétique mais ne modifie jamais l'état final ni le rendement."
-      },
-      {
         statement: "Dans la loi de Kohlrausch σ = ∑ λ<sub>i</sub>[X<sub>i</sub>], les concentrations s'expriment en mol·m<sup>−3</sup> (unités SI).",
         isTrue: true,
-        explanation: "Vrai ! 1 mol·L<sup>−1</sup> = 1 000 mol·m<sup>−3</sup>. Oublier ce facteur 1000 est un grand classique d'erreur au bac."
+        explanation: "Vrai ! 1 mol·L<sup>−1</sup> = 1 000 mol·m<sup>−3</sup>. Oublier ce facteur 1 000 est un grand classique d'erreur au bac."
       },
       {
-        statement: "Au sommet d'un tir parabolique (frottements négligés), le vecteur vitesse et le vecteur accélération sont tous deux nuls.",
+        statement: "Une solution aqueuse bleue absorbe principalement la lumière bleue.",
         isTrue: false,
-        explanation: "Faux ! Au sommet, v<sub>y</sub> = 0 mais v<sub>x</sub> = v<sub>0</sub> cos α ≠ 0, et l'accélération vaut toujours <span class='vec'>g</span>."
+        explanation: "Faux ! Elle transmet le bleu et absorbe sa couleur complémentaire (l'orange) selon le cercle chromatique."
       },
       {
-        statement: "Pour une réaction d'ordre 1, le temps de demi-réaction t<sub>1/2</sub> est indépendant de la concentration initiale [R]<sub>0</sub>.",
+        statement: "Dans l'équation P·V = n·R·T, on peut laisser le volume en litres (L) et la température en °C.",
+        isTrue: false,
+        explanation: "Faux ! En unités SI : P en Pa, V en m<sup>3</sup> (1 L = 10<sup>−3</sup> m<sup>3</sup>) et T en kelvins (T = θ + 273,15)."
+      },
+      {
+        statement: "Sur un spectre IR, une bande large et forte entre 3 200 et 3 600 cm<sup>−1</sup> révèle une liaison O–H liée.",
         isTrue: true,
-        explanation: "Vrai ! Car t<sub>1/2</sub> = ln(2) / k ne dépend que de la constante de vitesse k."
+        explanation: "Vrai ! Alors qu'une bande fine et intense vers 1 700 cm<sup>−1</sup> correspond à une double liaison C=O."
       },
       {
         statement: "Lors du titrage d'un acide faible par une base forte, on a pH = pK<sub>a</sub> à l'équivalence (V = V<sub>E</sub>).",
@@ -1591,24 +1582,29 @@
         explanation: "Faux ! On a pH = pK<sub>a</sub> à la <b>demi-équivalence</b> (V = V<sub>E</sub> / 2), lorsque [A<sup>−</sup>] = [AH]."
       },
       {
-        statement: "En diffraction lumineuse, si on diminue la largeur <i>a</i> de la fente, la tache centrale sur l'écran s'élargit.",
+        statement: "Diluer par 10 une solution d'acide fort fait augmenter son pH d'une unité (+1).",
         isTrue: true,
-        explanation: "Vrai ! Car L = 2·λ·D / a : L est inversement proportionnelle à a."
+        explanation: "Vrai ! [H<sub>3</sub>O<sup>+</sup>] est divisée par 10, donc pH = −log([H<sub>3</sub>O<sup>+</sup>]/c°) augmente de +1."
       },
       {
-        statement: "Lorsque deux ondes cohérentes se rencontrent avec une différence de marche δ = 2,5 λ, l'interférence est constructive.",
+        statement: "Au sommet d'un tir parabolique (frottements négligés), le vecteur vitesse et le vecteur accélération sont tous deux nuls.",
         isTrue: false,
-        explanation: "Faux ! δ = (2 + ½)λ est un multiple demi-entier de λ : les ondes sont en opposition de phase (interférence destructive, frange sombre)."
+        explanation: "Faux ! Au sommet, v<sub>y</sub> = 0 mais v<sub>x</sub> = v<sub>0</sub> cos α ≠ 0, et l'accélération vaut toujours <span class='vec'>g</span>."
       },
       {
-        statement: "Un mobile en mouvement circulaire uniforme possède une accélération non nulle dirigée vers le centre du cercle.",
-        isTrue: true,
-        explanation: "Vrai ! Dans le repère de Frenet, a<sub>t</sub> = 0 mais a<sub>n</sub> = v<sup>2</sup>/R ≠ 0 : <span class='vec'>a</span> est centripète."
+        statement: "Pour calculer la période d'un satellite autour de la Terre, on utilise uniquement son altitude h dans r = h.",
+        isTrue: false,
+        explanation: "Faux ! Le centre de gravité de la Terre est au foyer : le rayon orbital vaut r = R<sub>T</sub> + h."
       },
       {
-        statement: "Si une source lumineuse s'éloigne de nous, la longueur d'onde reçue λ<sub>R</sub> est plus grande que la longueur d'onde émise λ<sub>E</sub>.",
+        statement: "Doubler la masse d'un satellite sur une orbite circulaire donnée modifie sa période de révolution T.",
+        isTrue: false,
+        explanation: "Faux ! Dans T<sup>2</sup>/r<sup>3</sup> = 4π<sup>2</sup>/(G·M<sub>T</sub>), seule la masse M<sub>T</sub> de l'astre attracteur intervient."
+      },
+      {
+        statement: "Selon la 2e loi de Kepler, une planète va plus vite au périhélie (au plus près du Soleil) qu'à l'aphélie.",
         isTrue: true,
-        explanation: "Vrai ! C'est le décalage vers le rouge (<i>redshift</i>) utilisé en astrophysique pour mesurer la fuite des galaxies."
+        explanation: "Vrai ! Pour balayer des aires égales en des durées égales, la vitesse augmente lorsque la distance au foyer diminue."
       }
     ];
 
@@ -1618,9 +1614,9 @@
     const BADGES = [
       { id: "first_step", icon: "🚀", title: "Premier Décollage", desc: "Valider une première étape de parcours", check: (s) => Object.keys(s.completedStages).length >= 1 },
       { id: "ph_master", icon: "🧪", title: "Maître du pH", desc: "Compléter les 3 étapes d'Acides & Titrages", check: (s) => isModuleDone(s, "acides-bases") },
-      { id: "kinetics_pro", icon: "⚗️", title: "Pro de la Cinétique", desc: "Compléter les 3 étapes de Cinétique", check: (s) => isModuleDone(s, "cinetique") },
-      { id: "wave_lord", icon: "🌊", title: "Seigneur des Ondes", desc: "Compléter les 3 étapes d'Ondes & Optique", check: (s) => isModuleDone(s, "ondes") },
+      { id: "analysis_pro", icon: "🔬", title: "Pro de l'Analyse", desc: "Compléter les 3 étapes de Méthodes d'analyse", check: (s) => isModuleDone(s, "analyse-physique") },
       { id: "newton_ace", icon: "🛸", title: "As de Newton", desc: "Compléter les 3 étapes de Mécanique", check: (s) => isModuleDone(s, "mecanique") },
+      { id: "kepler_master", icon: "🪐", title: "Maître de Kepler", desc: "Compléter les 3 étapes de Lois de Kepler", check: (s) => isModuleDone(s, "kepler") },
       { id: "combo_fire", icon: "🔥", title: "En Feu !", desc: "Enchaîner 5 bonnes réponses de suite", check: (s) => s.maxCombo >= 5 },
       { id: "sprinter_60", icon: "⚡", title: "Sprinter 60s", desc: "Réussir 8 formules en un Sprint 60s", check: (s) => s.bestSprint >= 8 },
       { id: "bac_ready", icon: "🎓", title: "Prête pour le Bac Blanc", desc: "Obtenir au moins 14/20 au Mini Bac Blanc", check: (s) => s.bestBacBlanc >= 14 }
@@ -1797,7 +1793,20 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
         const parsed = JSON.parse(raw);
-        return { ...defaultState(), ...parsed };
+        const merged = { ...defaultState(), ...parsed };
+        const validQuestionIds = new Set(ALL_QUESTIONS.map((q) => q.id));
+        const validStageIds = new Set(MODULES.flatMap((m) => m.stages.map((st) => st.id)));
+        const validBadgeIds = new Set(BADGES.map((b) => b.id));
+        merged.mistakes = Array.isArray(merged.mistakes) ? merged.mistakes.filter((id) => validQuestionIds.has(id)) : [];
+        const cleanStages = {};
+        if (merged.completedStages && typeof merged.completedStages === "object") {
+          Object.keys(merged.completedStages).forEach((k) => {
+            if (validStageIds.has(k)) cleanStages[k] = merged.completedStages[k];
+          });
+        }
+        merged.completedStages = cleanStages;
+        merged.badges = Array.isArray(merged.badges) ? merged.badges.filter((id) => validBadgeIds.has(id)) : [];
+        return merged;
       } catch (e) {
         return defaultState();
       }
@@ -2284,7 +2293,7 @@
                 <span class="text-xs font-black px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-600">8 Vrai / Faux</span>
               </div>
               <h3 class="text-lg font-black text-[var(--foreground)] mb-1">Pièges du Bac (Chrono)</h3>
-              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed mb-4">Repère les fausses bonnes idées sur les unités, les signes, les dB et la catalyse en un éclair.</p>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed mb-4">Repère les fausses bonnes idées sur les unités, le pH, l'analyse physique et les orbites en un éclair.</p>
             </div>
             <button onclick="startQuickChallenge('traps')" class="btn-duo w-full py-2.5 rounded-xl bg-rose-500 text-white font-black text-sm border-b-4 border-rose-700">Chasser les pièges</button>
           </div>
