@@ -163,12 +163,15 @@
     }
 
     /* Mode Confort Voiture (texte +15 %, zéro animation anti mal des transports) */
-    body.car-mode { font-size: 16.5px; }
-    body.car-mode .text-xs { font-size: 13.5px; }
-    body.car-mode .text-sm { font-size: 16px; }
-    body.car-mode .text-base { font-size: 18px; }
-    body.car-mode .text-lg { font-size: 20.5px; }
+    body.car-mode { font-size: 16.1px; }
+    body.car-mode .text-xs { font-size: 13.8px; }
+    body.car-mode .text-sm { font-size: 16.1px; }
+    body.car-mode .text-base { font-size: 18.4px; }
+    body.car-mode .text-lg { font-size: 20.7px; }
     body.car-mode .text-xl { font-size: 23px; }
+    body.car-mode .text-2xl { font-size: 27.6px; }
+    body.car-mode .text-4xl { font-size: 41.4px; }
+    body.car-mode #confetti-canvas { display: none !important; }
     body.car-mode *,
     body.car-mode *::before,
     body.car-mode *::after {
@@ -219,12 +222,6 @@
       0%, 100% { opacity: 0.45; transform: scale(1); }
       50% { opacity: 0.85; transform: scale(1.08); }
     }
-    @keyframes toastIn {
-      0% { opacity: 0; transform: translate(-50%, 18px) scale(0.95); }
-      15% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-      85% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -10px) scale(0.96); }
-    }
 
     .quarky-idle { animation: floatSlow 3.2s ease-in-out infinite; }
     .quarky-happy { animation: bouncePop 0.65s ease-out both; }
@@ -239,7 +236,6 @@
     .aura-pulse { transform-origin: 60px 60px; animation: pulseGlow 1.5s ease-in-out infinite; }
 
     .anim-in { animation: slideUpFade 0.28s ease-out both; }
-    .toast-anim { animation: toastIn 3.4s ease forwards; }
 
     /* Notation mathématique propre en HTML/CSS pur */
     .vec {
@@ -293,6 +289,19 @@
        ===================================================================== */
     .block { display: block; }
     .hidden { display: none !important; }
+    /* Éléments visibles uniquement sur grand écran (évite le conflit avec .hidden !important) */
+    .desk-only, .desk-only-inline { display: none; }
+    @media (min-width: 640px) {
+      .desk-only { display: block; }
+      .desk-only-inline { display: inline; }
+    }
+    .leading-none { line-height: 1; }
+    .h-1\.5 { height: 6px; }
+    .mt-1 { margin-top: 4px; }
+    .pt-3 { padding-top: 12px; }
+    .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground, var(--pq-fg)); }
+    .bg-\[var\(--card\)\]\/60 { background-color: color-mix(in srgb, var(--card, var(--pq-card)) 60%, transparent); }
+    .bg-amber-400\/20 { background-color: rgba(251, 191, 36, 0.2); }
     .flex { display: flex; }
     .inline-flex { display: inline-flex; }
     .grid { display: grid; }
@@ -804,7 +813,7 @@
         <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-white font-black text-base shadow-sm shrink-0">PQ</span>
         <div class="min-w-0">
           <div class="text-sm sm:text-base font-black tracking-tight leading-tight truncate">PhysiQuest</div>
-          <div class="text-xs text-[var(--muted-foreground)] leading-tight hidden sm:block">Spé Physique-Chimie · Hors-ligne</div>
+          <div class="text-xs text-[var(--muted-foreground)] leading-tight desk-only">Spé Physique-Chimie · Hors-ligne</div>
         </div>
       </button>
 
@@ -822,7 +831,7 @@
           <span aria-hidden="true">🔥</span><span id="stat-streak">0</span>
         </div>
         <div class="flex items-center gap-1 px-2 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-600 font-bold text-xs tabular-nums" title="Points d'expérience">
-          <span aria-hidden="true">⚡</span><span id="stat-xp">0</span><span class="hidden sm:inline">XP</span>
+          <span aria-hidden="true">⚡</span><span id="stat-xp">0</span><span class="desk-only-inline">XP</span>
         </div>
         <div id="stat-ready-pill" class="flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 font-bold text-xs tabular-nums" title="Préparation au Bac Blanc">
           <span aria-hidden="true">🎯</span><span id="stat-ready">0%</span>
@@ -1776,7 +1785,7 @@
       {
         statement: "Pour calculer la période d'un satellite autour de la Terre, on utilise uniquement son altitude h dans r = h.",
         isTrue: false,
-        explanation: "Faux ! Le centre de gravité de la Terre est au foyer : le rayon orbital vaut r = R<sub>T</sub> + h."
+        explanation: "Faux ! Le rayon de l'orbite se mesure depuis le centre de la Terre : r = R<sub>T</sub> + h."
       },
       {
         statement: "Doubler la masse d'un satellite sur une orbite circulaire donnée modifie sa période de révolution T.",
@@ -1823,6 +1832,7 @@
     // 5. ÉTAT & PERSISTANCE (localStorage sécurisé)
     // =========================================================================
     const STORAGE_KEY = "physiquest_v1";
+    const APP_VERSION = "v5";
 
     function todayISO() {
       const d = new Date();
@@ -2051,9 +2061,10 @@
         }
       });
       if (newlyUnlocked.length > 0) {
+        // Déblocage silencieux : aucune bannière ni notification flottante par-dessus l'écran
         saveState();
-        launchConfetti(45);
       }
+      return newlyUnlocked;
     }
 
     // =========================================================================
@@ -2551,12 +2562,17 @@
       navigate("sheets");
     }
 
+    function selectSheet(modId) {
+      selectedSheetId = modId;
+      renderSheetsView();
+    }
+
     function renderSheetsView() {
       const mod = MODULES.find((m) => m.id === selectedSheetId) || MODULES[0];
       const html = `
         <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-4">
           ${MODULES.map((m) => `
-            <button onclick="selectedSheetId='${m.id}'; renderSheetsView();" class="btn-duo px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap border-b-4 flex items-center gap-1.5 ${
+            <button onclick="selectSheet('${m.id}')" class="btn-duo px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap border-b-4 flex items-center gap-1.5 ${
               m.id === mod.id
                 ? m.accentBg + " text-white " + m.accentDark
                 : "bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]"
@@ -2709,18 +2725,23 @@
         </div>
 
         <div class="border-t border-[var(--border)] pt-4 flex flex-wrap items-center justify-between gap-3">
-          <div class="text-xs text-[var(--muted-foreground)]">Sauvegarde automatique dans ton navigateur · <b>Version v4 · Hors-ligne</b></div>
+          <div class="text-xs text-[var(--muted-foreground)]">Sauvegarde automatique dans ton navigateur · <b id="app-version">Version ${APP_VERSION} · Hors-ligne</b></div>
           ${!confirmResetOpen
-            ? `<button onclick="confirmResetOpen=true; renderBadgesView();" class="text-xs font-bold text-rose-500 hover:underline">Réinitialiser ma progression</button>`
+            ? `<button onclick="setResetConfirm(true)" class="text-xs font-bold text-rose-500 hover:underline">Réinitialiser ma progression</button>`
             : `<div class="flex items-center gap-2 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2">
                  <span class="text-xs font-bold text-[var(--foreground)]">Tout effacer ?</span>
                  <button onclick="resetProgress()" class="px-2.5 py-1 rounded-lg bg-rose-500 text-white text-xs font-black">Oui, effacer</button>
-                 <button onclick="confirmResetOpen=false; renderBadgesView();" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold">Annuler</button>
+                 <button onclick="setResetConfirm(false)" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold">Annuler</button>
                </div>`
           }
         </div>
       `;
       document.getElementById("app-view").innerHTML = html;
+    }
+
+    function setResetConfirm(open) {
+      confirmResetOpen = Boolean(open);
+      renderBadgesView();
     }
 
     function resetProgress() {
@@ -2739,6 +2760,7 @@
       const mod = MODULES.find((m) => m.id === modId);
       const st = mod.stages.find((s) => s.id === stageId);
       stopTimer();
+      sessionCombo = 0;
       session = {
         mode: "stage",
         title: `${mod.shortTitle} · ${st.title}`,
@@ -2761,6 +2783,7 @@
 
     function startQuickChallenge(mode) {
       stopTimer();
+      sessionCombo = 0;
       if (mode === "sprint") {
         startSprintSession();
         return;
@@ -2835,17 +2858,23 @@
     // États temporaires des mécaniques match et order
     let matchState = null;
     let orderState = null;
+    let qcmOrder = null;
 
     function initQuestionMechanics(q) {
       matchState = null;
       orderState = null;
-      if (q.type === "match") {
+      qcmOrder = null;
+      if (q.type === "qcm") {
+        // Mélange l'ordre d'affichage des 4 choix (la bonne réponse n'est jamais toujours en « A »)
+        qcmOrder = shuffle(q.choices.map((_, i) => i));
+      } else if (q.type === "match") {
         matchState = {
           leftOrder: q.pairs.map((p, i) => ({ idx: i, text: p.left })),
           rightOrder: shuffle(q.pairs.map((p, i) => ({ idx: i, text: p.right }))),
           selectedLeft: null,
           matched: [], // indices résolus
-          wrongFlash: null
+          wrongFlash: null,
+          errors: 0
         };
       } else if (q.type === "order") {
         orderState = {
@@ -2876,7 +2905,8 @@
       let bodyHtml = "";
       if (q.type === "qcm") {
         bodyHtml = `<div class="grid grid-cols-1 gap-2.5">
-          ${q.choices.map((ch, idx) => {
+          ${(qcmOrder || q.choices.map((_, i) => i)).map((idx, pos) => {
+            const ch = q.choices[idx];
             let cls = "bg-[var(--background)] border-[var(--border)] text-[var(--foreground)] hover:border-sky-400";
             if (session.answered && feedbackObj) {
               if (idx === q.answer) cls = "bg-emerald-500/15 border-emerald-500 text-emerald-600";
@@ -2884,7 +2914,7 @@
               else cls = "bg-[var(--background)] border-[var(--border)] opacity-60";
             }
             return `<button ${session.answered ? "disabled" : ""} onclick="submitQCM(${idx})" class="btn-duo text-left px-4 py-3 rounded-2xl border-2 border-b-4 text-sm font-semibold flex items-center gap-3 ${cls}">
-              <span class="w-7 h-7 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-black flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+              <span class="w-7 h-7 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-black flex items-center justify-center shrink-0">${String.fromCharCode(65 + pos)}</span>
               <span class="leading-snug">${ch}</span>
             </button>`;
           }).join("")}
@@ -2894,7 +2924,7 @@
           <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-4">
             <label for="calc-input" class="block text-xs font-bold text-[var(--muted-foreground)] mb-2">Saisis ta réponse numérique (virgule ou point accepté) :</label>
             <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
-              <input id="calc-input" type="text" inputmode="decimal" placeholder="Ex : 2,5" ${session.answered ? "disabled" : ""} onkeydown="if(event.key==='Enter') submitCalc()" class="w-full sm:flex-1 px-4 py-3 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] focus:border-sky-500 outline-none text-base font-bold tabular-nums text-[var(--foreground)]" />
+              <input id="calc-input" type="text" inputmode="decimal" placeholder="Ex : 2,5" style="font-size:16px" autocomplete="off" ${session.answered ? "disabled" : ""} onkeydown="if(event.key==='Enter') submitCalc()" class="w-full sm:flex-1 px-4 py-3 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] focus:border-sky-500 outline-none text-base font-bold tabular-nums text-[var(--foreground)]" />
               ${q.unit ? `<span class="px-3 py-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-black text-[var(--muted-foreground)] shrink-0">${q.unit}</span>` : ""}
               <button ${session.answered ? "disabled" : ""} onclick="submitCalc()" class="btn-duo w-full sm:w-auto px-5 py-3 rounded-xl bg-sky-500 text-white font-black text-sm border-b-4 border-sky-700 shrink-0 disabled:opacity-50">Valider</button>
             </div>
@@ -3126,7 +3156,11 @@
         matchState.selectedLeft = null;
         matchState.wrongFlash = null;
         if (matchState.matched.length === session.questions[session.index].pairs.length) {
-          recordAnswer(session.questions[session.index], true, {});
+          const mq = session.questions[session.index];
+          const perfect = matchState.errors === 0;
+          recordAnswer(mq, perfect, perfect ? {} : {
+            correctText: `${matchState.errors} erreur(s) d'association. Les bonnes paires : ` + mq.pairs.map((p) => `${p.left} ↔ ${p.right}`).join(" ; ")
+          });
         } else {
           session.quarkyMood = "happy";
           session.quarkyText = "Paire validée ! Continue.";
@@ -3134,6 +3168,7 @@
         }
       } else {
         matchState.wrongFlash = idx;
+        matchState.errors++;
         sessionCombo = 0;
         session.quarkyMood = "encourage";
         session.quarkyText = "Pas celle-ci ! Regarde bien les symboles et unités.";
@@ -3310,7 +3345,7 @@
     }
 
     function answerSprint(idx) {
-      if (!session || session.mode !== "sprint") return;
+      if (!session || session.mode !== "sprint" || session.locked || session.timeLeft <= 0) return;
       session.attempts++;
       const picked = session.choices[idx];
       if (picked.q === session.currentItem.q) {
@@ -3325,9 +3360,12 @@
         session.combo = 0;
         playSound("bad");
         session.lastMsg = `C'était : ${session.currentItem.a}`;
+        session.locked = true;
         renderSprintUI(false);
+        const lockedSession = session;
         setTimeout(() => {
-          if (session && session.mode === "sprint" && session.timeLeft > 0) nextSprintItem();
+          lockedSession.locked = false;
+          if (session === lockedSession && session.timeLeft > 0) nextSprintItem();
         }, 650);
       }
     }
@@ -3357,6 +3395,8 @@
     // =========================================================================
     // 12. DÉFI CHRONO « PIÈGES DU BAC » (8 Vrai / Faux)
     // =========================================================================
+    const TRAPS_TIME_LIMIT = 120; // chrono : 2 min pour 8 pièges
+
     function startTrapsSession() {
       session = {
         mode: "traps",
@@ -3365,11 +3405,25 @@
         index: 0,
         score: 0,
         answered: false,
-        lastOk: null
+        lastOk: null,
+        timeLeft: TRAPS_TIME_LIMIT
       };
       document.getElementById("quarky-banner").classList.add("hidden");
       updateNavStyles();
       renderTrapsUI();
+      activeTimer = setInterval(() => {
+        if (!session || session.mode !== "traps") { stopTimer(); return; }
+        session.timeLeft--;
+        const t = document.getElementById("traps-timer");
+        if (t) {
+          t.textContent = "⏱ " + formatTime(Math.max(0, session.timeLeft));
+          if (session.timeLeft <= 15) t.classList.add("text-rose-500");
+        }
+        if (session.timeLeft <= 0) {
+          stopTimer();
+          finishTraps(true);
+        }
+      }, 1000);
     }
 
     function renderTrapsUI() {
@@ -3384,6 +3438,7 @@
               <div class="h-full bg-rose-500 transition-all duration-300" style="width:${pct}%"></div>
             </div>
             <span class="text-xs font-black tabular-nums text-[var(--muted-foreground)]">${session.index + 1}/${session.items.length}</span>
+            <span id="traps-timer" class="text-xs font-black tabular-nums px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] shrink-0 ${session.timeLeft <= 15 ? "text-rose-500" : ""}">⏱ ${formatTime(Math.max(0, session.timeLeft))}</span>
           </div>
 
           <div class="bg-[var(--card)] border-2 border-rose-500/40 rounded-2xl p-5 sm:p-6 shadow-sm">
@@ -3419,7 +3474,7 @@
     }
 
     function answerTrap(val) {
-      if (session.answered) return;
+      if (!session || session.mode !== "traps" || session.answered || session.timeLeft <= 0) return;
       const it = session.items[session.index];
       session.answered = true;
       session.lastOk = val === it.isTrue;
@@ -3437,9 +3492,21 @@
     }
 
     function nextTrap() {
+      if (!session || session.mode !== "traps") return;
       session.index++;
       session.answered = false;
       if (session.index >= session.items.length) {
+        finishTraps(false);
+      } else {
+        renderTrapsUI();
+      }
+    }
+
+    function finishTraps(timeUp) {
+      if (!session || session.mode !== "traps" || session.finished) return;
+      session.finished = true;
+      stopTimer();
+      {
         state.trapsDone++;
         addXP(25);
         checkAndUnlockBadges();
@@ -3450,7 +3517,7 @@
             <div class="mb-2">${renderQuarky(session.score >= 6 ? "celebrate" : "happy", 104)}</div>
             <div class="text-xs font-black uppercase tracking-wider text-rose-500 mb-1">Chasse aux pièges terminée !</div>
             <div class="text-4xl font-black text-[var(--foreground)] mb-1 tabular-nums">${session.score} / ${session.items.length}</div>
-            <p class="text-sm text-[var(--muted-foreground)] mb-5">+25 XP de bonus ! Tu as maintenant l'œil affûté pour le jour J.</p>
+            <p class="text-sm text-[var(--muted-foreground)] mb-5">${timeUp ? "⏱ Temps écoulé ! " : "Terminé en " + formatTime(TRAPS_TIME_LIMIT - Math.max(0, session.timeLeft)) + " · "}+25 XP de bonus ! Tu as maintenant l'œil affûté pour le jour J.</p>
             <div class="flex flex-col sm:flex-row gap-2.5">
               <button onclick="startQuickChallenge('traps')" class="btn-duo flex-1 py-2.5 rounded-xl bg-rose-500 text-white font-black text-sm border-b-4 border-rose-700">Rejouer</button>
               <button onclick="navigate('path')" class="btn-duo flex-1 py-2.5 rounded-xl bg-[var(--background)] border-2 border-b-4 border-[var(--border)] font-black text-sm">Parcours</button>
@@ -3459,8 +3526,6 @@
             <div id="share-feedback" class="hidden mt-2 text-xs font-bold text-emerald-600"></div>
           </div>
         `;
-      } else {
-        renderTrapsUI();
       }
     }
 
@@ -3600,6 +3665,8 @@
       navigate,
       selectWorld,
       openModuleSheet,
+      selectSheet,
+      setResetConfirm,
       renderSheetsView,
       renderBadgesView,
       resetProgress,
