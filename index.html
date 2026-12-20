@@ -629,6 +629,169 @@
       border: 1px solid var(--border, var(--pq-border));
       background-color: var(--card, var(--pq-card));
     }
+
+    /* =====================================================================
+       Carte d'aventure à 4 Mondes (Chemin SVG en S + Nœuds 3D)
+       ===================================================================== */
+    @keyframes nodePulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+      50% { transform: translate(-50%, -50%) scale(1.24); opacity: 0.15; }
+    }
+    .world-selector {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 640px) {
+      .world-selector { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.625rem; }
+    }
+    .world-pill {
+      text-align: left;
+      padding: 0.625rem 0.7rem;
+      border-radius: 1rem;
+      border: 2px solid var(--border, var(--pq-border));
+      border-bottom-width: 4px;
+      background-color: var(--card, var(--pq-card));
+      transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .world-pill:active { transform: translateY(2px); border-bottom-width: 2px; }
+    .world-pill.is-selected {
+      box-shadow: 0 6px 18px -6px rgba(14, 165, 233, 0.35);
+      transform: translateY(-1px);
+    }
+    .world-stage-map {
+      position: relative;
+      border-radius: 1.75rem;
+      border: 2px solid var(--border, var(--pq-border));
+      padding: 1rem;
+      overflow: hidden;
+      box-shadow: 0 4px 20px -8px rgba(15, 23, 42, 0.14);
+    }
+    .world-decor-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.22;
+    }
+    .world-canvas {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      height: 478px;
+      margin: 0.25rem auto;
+    }
+    .world-path-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .map-node-wrap {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .map-node-btn {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 9999px;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      border-bottom-width: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 10px 20px -6px rgba(15, 23, 42, 0.3);
+      transition: transform 0.1s ease, border-bottom-width 0.1s ease;
+    }
+    .map-node-btn.is-boss {
+      width: 78px;
+      height: 78px;
+      font-size: 31px;
+    }
+    .map-node-btn:active {
+      transform: translateY(4px);
+      border-bottom-width: 2px;
+    }
+    .node-current-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 82px;
+      height: 82px;
+      border-radius: 9999px;
+      border: 4px solid currentColor;
+      pointer-events: none;
+      animation: nodePulse 1.8s ease-in-out infinite;
+    }
+    .node-current-ring.is-boss { width: 92px; height: 92px; }
+    .map-node-label {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 148px;
+      padding: 0.45rem 0.6rem;
+      border-radius: 0.85rem;
+      background-color: var(--card, var(--pq-card));
+      border: 1.5px solid var(--border, var(--pq-border));
+      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.16);
+      text-align: left;
+      pointer-events: auto;
+    }
+    .map-node-label.on-right { left: 78px; }
+    .map-node-label.on-left { right: 78px; text-align: right; }
+    @media (max-width: 380px) {
+      .map-node-label { width: 132px; padding: 0.4rem 0.5rem; }
+      .map-node-label.on-right { left: 74px; }
+      .map-node-label.on-left { right: 74px; }
+    }
+    .map-basecamp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 9999px;
+      background-color: var(--card, var(--pq-card));
+      border: 2px solid var(--border, var(--pq-border));
+      border-bottom-width: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.18);
+      white-space: nowrap;
+    }
+    .map-basecamp-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+    .map-stars {
+      margin-top: 3px;
+      font-size: 12px;
+      line-height: 1;
+      letter-spacing: 1px;
+      text-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+    }
+    .map-quarky-pos {
+      position: absolute;
+      z-index: 3;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.18));
+    }
+    .world-nav-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.7rem;
+      border-radius: 0.75rem;
+      background-color: var(--card, var(--pq-card));
+      border: 1.5px solid var(--border, var(--pq-border));
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .world-nav-btn:disabled { opacity: 0.4; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
@@ -743,6 +906,13 @@
         shortTitle: "Acides & Titrages",
         theme: "Constitution et transformations de la matière",
         icon: "🧪",
+        world: {
+          num: 1,
+          name: "Le Labo des Potions",
+          themeBg: "linear-gradient(160deg, rgba(16,185,129,0.18), rgba(6,182,212,0.10))",
+          pathColor: "#10b981",
+          decor: "potions"
+        },
         accent: "emerald",
         accentBg: "bg-emerald-500",
         accentSoft: "bg-emerald-500/15",
@@ -939,6 +1109,13 @@
         shortTitle: "Analyse physique",
         theme: "Constitution et transformations de la matière",
         icon: "🔬",
+        world: {
+          num: 2,
+          name: "La Cité des Spectres",
+          themeBg: "linear-gradient(160deg, rgba(139,92,246,0.18), rgba(236,72,153,0.10))",
+          pathColor: "#8b5cf6",
+          decor: "spectra"
+        },
         accent: "violet",
         accentBg: "bg-violet-500",
         accentSoft: "bg-violet-500/15",
@@ -1131,6 +1308,13 @@
         shortTitle: "Mécanique",
         theme: "Mouvement et interactions",
         icon: "🚀",
+        world: {
+          num: 3,
+          name: "Le Parc des Trajectoires",
+          themeBg: "linear-gradient(160deg, rgba(249,115,22,0.18), rgba(251,191,36,0.10))",
+          pathColor: "#f97316",
+          decor: "rockets"
+        },
         accent: "orange",
         accentBg: "bg-orange-500",
         accentSoft: "bg-orange-500/15",
@@ -1327,6 +1511,13 @@
         shortTitle: "Lois de Kepler",
         theme: "Mouvement et interactions",
         icon: "🪐",
+        world: {
+          num: 4,
+          name: "L'Archipel de Kepler",
+          themeBg: "linear-gradient(160deg, rgba(14,165,233,0.20), rgba(99,102,241,0.12))",
+          pathColor: "#0ea5e9",
+          decor: "space"
+        },
         accent: "sky",
         accentBg: "bg-sky-500",
         accentSoft: "bg-sky-500/15",
@@ -2107,81 +2298,249 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // ---------- VUE 1 : PARCOURS ----------
+    // ---------- VUE 1 : PARCOURS (CARTE D'AVENTURE À 4 MONDES) ----------
+    let activeWorldIndex = 0;
+
+    function selectWorld(idx) {
+      activeWorldIndex = (idx + MODULES.length) % MODULES.length;
+      renderPathView();
+    }
+
+    function renderStars(score) {
+      if (score === undefined) return "";
+      const filled = score >= 4 ? 3 : score >= 3 ? 2 : score >= 1 ? 1 : 0;
+      let out = "";
+      for (let i = 0; i < 3; i++) {
+        out += i < filled ? `<span style="color:#facc15;">★</span>` : `<span style="opacity:0.35;">★</span>`;
+      }
+      return `<div class="map-stars" aria-label="${filled} étoile(s) sur 3">${out}</div>`;
+    }
+
+    function worldDecorSvg(decor, color) {
+      if (decor === "potions") {
+        return `<svg class="world-decor-svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round">
+            <path d="M55 95 L55 120 L35 162 Q32 172 44 172 L86 172 Q98 172 95 162 L75 120 L75 95 Z"/>
+            <line x1="48" y1="95" x2="82" y2="95"/>
+            <path d="M330 220 L330 250 L312 292 Q308 302 320 302 L364 302 Q376 302 372 292 L354 250 L354 220 Z"/>
+            <line x1="322" y1="220" x2="362" y2="220"/>
+          </g>
+          <g fill="${color}">
+            <circle cx="64" cy="70" r="8"/><circle cx="82" cy="52" r="5"/>
+            <circle cx="342" cy="195" r="7"/><circle cx="322" cy="175" r="5"/>
+            <circle cx="62" cy="390" r="10"/><circle cx="88" cy="415" r="6"/><circle cx="330" cy="410" r="9"/>
+          </g>
+        </svg>`;
+      }
+      if (decor === "spectra") {
+        return `<svg class="world-decor-svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <polygon points="48,140 84,82 120,140" fill="none" stroke="${color}" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M12,120 L66,112" stroke="${color}" stroke-width="3.5"/>
+          <path d="M102,110 L165,92 M105,118 L168,118 M108,126 L165,144" stroke="${color}" stroke-width="2.5" stroke-dasharray="5 5"/>
+          <path d="M250,180 Q275,150 300,180 T350,180 T400,180" fill="none" stroke="${color}" stroke-width="3.5"/>
+          <path d="M20,380 Q50,350 80,380 T140,380" fill="none" stroke="${color}" stroke-width="3.5"/>
+          <g fill="${color}">
+            <rect x="315" y="340" width="6" height="48" rx="3"/>
+            <rect x="330" y="325" width="6" height="63" rx="3"/>
+            <rect x="345" y="352" width="6" height="36" rx="3"/>
+            <rect x="360" y="315" width="6" height="73" rx="3"/>
+          </g>
+        </svg>`;
+      }
+      if (decor === "rockets") {
+        return `<svg class="world-decor-svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M20,180 Q130,30 240,175" fill="none" stroke="${color}" stroke-width="3.5" stroke-dasharray="7 7"/>
+          <path d="M240,360 Q320,230 390,340" fill="none" stroke="${color}" stroke-width="3.5" stroke-dasharray="7 7"/>
+          <circle cx="330" cy="110" r="34" fill="none" stroke="${color}" stroke-width="3.5"/>
+          <circle cx="330" cy="110" r="18" fill="none" stroke="${color}" stroke-width="3"/>
+          <circle cx="330" cy="110" r="6" fill="${color}"/>
+          <path d="M40,420 L95,380" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="103,374 87,376 96,389" fill="${color}"/>
+        </svg>`;
+      }
+      return `<svg class="world-decor-svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g transform="translate(320,115)">
+          <circle cx="0" cy="0" r="28" fill="none" stroke="${color}" stroke-width="4"/>
+          <ellipse cx="0" cy="0" rx="52" ry="15" transform="rotate(-18)" fill="none" stroke="${color}" stroke-width="3"/>
+        </g>
+        <g transform="translate(65,375)">
+          <circle cx="0" cy="0" r="20" fill="none" stroke="${color}" stroke-width="3.5"/>
+          <ellipse cx="0" cy="0" rx="38" ry="11" transform="rotate(24)" fill="none" stroke="${color}" stroke-width="2.5"/>
+        </g>
+        <g fill="${color}">
+          <path d="M72 95 L75 84 L78 95 L89 98 L78 101 L75 112 L72 101 L61 98 Z"/>
+          <path d="M335 370 L337 362 L339 370 L347 372 L339 374 L337 382 L335 374 L327 372 Z"/>
+          <circle cx="120" cy="150" r="4"/><circle cx="350" cy="250" r="4"/><circle cx="48" cy="235" r="3.5"/><circle cx="290" cy="430" r="4.5"/>
+        </g>
+      </svg>`;
+    }
+
     function renderPathView() {
       const ready = computeReadiness();
       const totalStages = 12;
       const doneStages = Object.keys(state.completedStages).length;
+      const mod = MODULES[activeWorldIndex] || MODULES[0];
+      const w = mod.world;
+      const modDone = mod.stages.filter((st) => state.completedStages[st.id] !== undefined).length;
+      const nextIdx = mod.stages.findIndex((st) => state.completedStages[st.id] === undefined); // 0, 1, 2, ou -1 si tout fait
 
-      let html = `
-        <div class="mb-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm anim-in">
+      // Coordonnées du chemin sinueux en S (viewBox 0 0 360 478)
+      // Arrêt 0 (Camp de base / Fiche), 1 (Découverte), 2 (Entraînement), 3 (Boss)
+      const seg0Done = modDone >= 1;
+      const seg1Done = modDone >= 2;
+      const seg2Done = modDone >= 3;
+
+      const nodePos = [
+        { x: "50%", y: "11%" },     // Basecamp (180, 52)
+        { x: "25%", y: "37%" },     // Étape 1 (90, 177)
+        { x: "75%", y: "63%" },     // Étape 2 (270, 301)
+        { x: "50%", y: "88%" }      // Boss    (180, 420)
+      ];
+      // Quarky se place juste à côté du prochain nœud à jouer (ou du Boss une fois conquis)
+      const quarkyTarget = nextIdx === -1 ? 3 : nextIdx + 1;
+      const quarkyCoord = quarkyTarget === 1
+        ? { left: "6%", top: "24%" }
+        : quarkyTarget === 2
+          ? { left: "78%", top: "49%" }
+          : { left: "66%", top: "79%" };
+
+      const statusMsg = modDone === 3
+        ? `🏆 Monde conquis ! Toutes les étapes de ${mod.shortTitle} sont validées.`
+        : `${modDone}/3 étapes · Plus que ${3 - modDone} étape${3 - modDone > 1 ? "s" : ""} avant de conquérir ce monde !`;
+
+      const nextWorldIdx = (activeWorldIndex + 1) % MODULES.length;
+      const nextWorldMod = MODULES[nextWorldIdx];
+
+      const html = `
+        <div class="mb-4 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 sm:p-4 shadow-sm anim-in">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="text-xs sm:text-sm font-black uppercase tracking-wide text-[var(--foreground)]">Jauge « Prête pour le Bac Blanc »</span>
-            <span class="text-sm font-black text-emerald-600 tabular-nums">${ready} % · ${doneStages}/${totalStages} étapes</span>
+            <span class="text-sm font-black text-emerald-600 tabular-nums">${ready} % · ${doneStages}/${totalStages}</span>
           </div>
-          <div class="w-full h-3.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+          <div class="w-full h-3 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
             <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-cyan-500 to-sky-500 transition-all duration-500" style="width:${ready}%"></div>
           </div>
           <div class="mt-2.5 flex flex-wrap gap-2">
-            <button onclick="startQuickChallenge('bacblanc')" class="btn-duo text-xs font-extrabold px-3 py-1.5 rounded-xl bg-sky-500 text-white border-b-4 border-sky-700">🎯 Lancer un Mini Bac Blanc</button>
-            <button onclick="startQuickChallenge('sprint')" class="btn-duo text-xs font-extrabold px-3 py-1.5 rounded-xl bg-amber-400 text-slate-900 border-b-4 border-amber-600">⚡ Sprint Formules 60s</button>
+            <button onclick="startQuickChallenge('bacblanc')" class="btn-duo text-xs font-extrabold px-3 py-1.5 rounded-xl bg-sky-500 text-white border-b-4 border-sky-700">🎯 Mini Bac Blanc</button>
+            <button onclick="startQuickChallenge('sprint')" class="btn-duo text-xs font-extrabold px-3 py-1.5 rounded-xl bg-amber-400 text-slate-900 border-b-4 border-amber-600">⚡ Sprint 60s</button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 anim-in">
-      `;
-
-      MODULES.forEach((mod) => {
-        const modDone = mod.stages.filter((st) => state.completedStages[st.id] !== undefined).length;
-        const pct = Math.round((modDone / mod.stages.length) * 100);
-        html += `
-          <article class="bg-[var(--card)] border-2 ${mod.accentBorder} rounded-2xl p-4 flex flex-col justify-between shadow-sm">
-            <div>
-              <div class="flex items-start justify-between gap-3 mb-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="w-11 h-11 rounded-2xl ${mod.accentBg} text-white flex items-center justify-center text-xl shadow-sm shrink-0">${mod.icon}</div>
-                  <div class="min-w-0">
-                    <h2 class="text-base font-black leading-tight text-[var(--foreground)]">${mod.title}</h2>
-                    <div class="text-xs text-[var(--muted-foreground)] font-semibold">${mod.theme}</div>
-                  </div>
+        <!-- Sélecteur des 4 Mondes -->
+        <div class="world-selector anim-in" role="tablist" aria-label="Choisir un monde">
+          ${MODULES.map((m, idx) => {
+            const d = m.stages.filter((st) => state.completedStages[st.id] !== undefined).length;
+            const pct = Math.round((d / m.stages.length) * 100);
+            const selected = idx === activeWorldIndex;
+            return `
+              <button role="tab" aria-selected="${selected ? "true" : "false"}" onclick="selectWorld(${idx})" class="world-pill ${selected ? "is-selected" : ""}" style="border-color:${selected ? m.world.pathColor : "var(--border, var(--pq-border))"};border-bottom-color:${selected ? m.world.pathColor : "var(--border, var(--pq-border))"};">
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  <span class="text-lg leading-none">${m.icon}</span>
+                  <span class="text-xs font-black tabular-nums" style="color:${m.world.pathColor};">${d === 3 ? "✓ 3/3" : d + "/3"}</span>
                 </div>
-                <span class="text-xs font-black px-2 py-1 rounded-full ${mod.accentSoft} ${mod.accentText} shrink-0 tabular-nums">${modDone}/3</span>
-              </div>
-              <p class="text-xs text-[var(--muted-foreground)] mb-3 leading-relaxed">${mod.summary}</p>
-              <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden mb-3">
-                <div class="h-full ${mod.accentBg} rounded-full transition-all duration-500" style="width:${pct}%"></div>
-              </div>
+                <div class="text-xs font-extrabold text-[var(--muted-foreground)] uppercase tracking-wide">Monde ${m.world.num}</div>
+                <div class="text-xs font-black text-[var(--foreground)] truncate mb-1.5">${m.shortTitle}</div>
+                <div class="w-full h-1.5 rounded-full bg-[var(--background)] overflow-hidden">
+                  <div class="h-full rounded-full" style="width:${pct}%;background-color:${m.world.pathColor};"></div>
+                </div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        <!-- Plateau illustré du Monde actif -->
+        <section class="world-stage-map anim-in" style="background:${w.themeBg};border-color:${w.pathColor};">
+          ${worldDecorSvg(w.decor, w.pathColor)}
+
+          <div class="flex items-center justify-between gap-2 mb-2" style="position:relative;z-index:2;">
+            <button onclick="selectWorld(${activeWorldIndex - 1})" class="world-nav-btn" aria-label="Monde précédent">← Préc.</button>
+            <div class="text-center min-w-0 flex-1">
+              <div class="text-xs font-black uppercase tracking-wider" style="color:${w.pathColor};">Monde ${w.num} / ${MODULES.length}</div>
+              <h2 class="text-base sm:text-lg font-black text-[var(--foreground)] leading-tight truncate">${mod.icon} ${w.name}</h2>
+              <div class="text-xs font-semibold text-[var(--muted-foreground)] truncate">${mod.title}</div>
+            </div>
+            <button onclick="selectWorld(${activeWorldIndex + 1})" class="world-nav-btn" aria-label="Monde suivant">Suiv. →</button>
+          </div>
+
+          <div class="world-canvas">
+            <!-- Chemin sinueux SVG -->
+            <svg class="world-path-svg" viewBox="0 0 360 478" preserveAspectRatio="none" aria-hidden="true">
+              <!-- Piste de base pointillée -->
+              <path d="M 180 52 C 180 112, 90 115, 90 177" fill="none" stroke="rgba(148,163,184,0.55)" stroke-width="7" stroke-dasharray="8 10" stroke-linecap="round"/>
+              <path d="M 90 177 C 90 242, 270 236, 270 301" fill="none" stroke="rgba(148,163,184,0.55)" stroke-width="7" stroke-dasharray="8 10" stroke-linecap="round"/>
+              <path d="M 270 301 C 270 366, 180 360, 180 420" fill="none" stroke="rgba(148,163,184,0.55)" stroke-width="7" stroke-dasharray="8 10" stroke-linecap="round"/>
+              <!-- Piste de progression lumineuse -->
+              <path d="M 180 52 C 180 112, 90 115, 90 177" fill="none" stroke="${w.pathColor}" stroke-width="${seg0Done ? "8" : "5"}" stroke-linecap="round" opacity="${seg0Done ? "1" : "0.45"}"/>
+              ${seg1Done ? `<path d="M 90 177 C 90 242, 270 236, 270 301" fill="none" stroke="${w.pathColor}" stroke-width="8" stroke-linecap="round"/>` : (nextIdx === 1 ? `<path d="M 90 177 C 90 242, 270 236, 270 301" fill="none" stroke="${w.pathColor}" stroke-width="5" stroke-dasharray="8 10" stroke-linecap="round" opacity="0.55"/>` : "")}
+              ${seg2Done ? `<path d="M 270 301 C 270 366, 180 360, 180 420" fill="none" stroke="${w.pathColor}" stroke-width="8" stroke-linecap="round"/>` : (nextIdx === 2 ? `<path d="M 270 301 C 270 366, 180 360, 180 420" fill="none" stroke="${w.pathColor}" stroke-width="5" stroke-dasharray="8 10" stroke-linecap="round" opacity="0.55"/>` : "")}
+            </svg>
+
+            <!-- Quarky positionné sur l'étape active -->
+            <div class="map-quarky-pos" style="left:${quarkyCoord.left};top:${quarkyCoord.top};" aria-hidden="true">
+              ${renderQuarky(modDone === 3 ? "celebrate" : "idle", 50)}
             </div>
 
-            <div class="space-y-2">
-              ${mod.stages.map((st, idx) => {
-                const score = state.completedStages[st.id];
-                const isDone = score !== undefined;
-                const icon = idx === 2 ? "👑" : idx === 1 ? "📘" : "🌱";
+            <!-- Nœud 0 : Camp de base (Fiche 30 s) -->
+            <div class="map-node-wrap" style="left:${nodePos[0].x};top:${nodePos[0].y};">
+              <button onclick="openModuleSheet('${mod.id}')" class="map-basecamp-btn" style="border-color:${w.pathColor};color:${w.pathColor};">
+                <span>📘</span><span>Camp de base · Fiche 30 s</span>
+              </button>
+            </div>
+
+            <!-- Nœuds 1, 2, 3 : Étapes du chapitre -->
+            ${mod.stages.map((st, idx) => {
+              const score = state.completedStages[st.id];
+              const isDone = score !== undefined;
+              const isCurrent = idx === nextIdx;
+              const isBoss = idx === 2;
+              const nodeBg = isDone ? "#10b981" : isCurrent ? w.pathColor : "var(--card, var(--pq-card))";
+              const nodeBorderBottom = isDone ? "#047857" : isCurrent ? "rgba(15,23,42,0.28)" : "var(--border, var(--pq-border))";
+              const icon = isDone ? (isBoss ? "🏆" : "✅") : isBoss ? "👑" : idx === 1 ? "📘" : "🌱";
+              const pos = nodePos[idx + 1];
+
+              if (isBoss) {
                 return `
-                  <button onclick="startStage('${mod.id}', '${st.id}')" class="btn-duo w-full text-left px-3.5 py-2.5 rounded-xl border ${isDone ? "bg-emerald-500/10 border-emerald-500/40" : "bg-[var(--background)] border-[var(--border)]"} border-b-4 hover:brightness-95 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                      <span class="text-lg shrink-0">${isDone ? "✅" : icon}</span>
-                      <div class="min-w-0">
-                        <div class="text-sm font-extrabold text-[var(--foreground)] truncate">${idx + 1}. ${st.title}</div>
-                        <div class="text-xs text-[var(--muted-foreground)] truncate">${st.subtitle}</div>
-                      </div>
-                    </div>
-                    <span class="text-xs font-black px-2 py-1 rounded-lg ${isDone ? "bg-emerald-500 text-white" : mod.accentSoft + " " + mod.accentText} shrink-0 tabular-nums">
-                      ${isDone ? score + "/4" : "+" + st.xpReward + " XP"}
-                    </span>
-                  </button>
+                  <div class="map-node-wrap" style="left:${pos.x};top:${pos.y};">
+                    <button onclick="startStage('${mod.id}', '${st.id}')" class="map-node-btn is-boss" style="background:${nodeBg};border-bottom-color:${nodeBorderBottom};color:${w.pathColor};" aria-label="Étape 3 : ${st.title}">
+                      ${isCurrent ? `<span class="node-current-ring is-boss"></span>` : ""}
+                      <span>${icon}</span>
+                    </button>
+                    ${renderStars(score)}
+                    <button onclick="startStage('${mod.id}', '${st.id}')" class="mt-1 px-3 py-1 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-sm text-center">
+                      <div class="text-xs font-black text-[var(--foreground)] whitespace-nowrap">3. ${st.title}</div>
+                      <div class="text-xs font-extrabold tabular-nums" style="color:${isDone ? "#059669" : w.pathColor};">${isDone ? score + "/4 réussi" : "+" + st.xpReward + " XP"}</div>
+                    </button>
+                  </div>
                 `;
-              }).join("")}
-            </div>
-            <div class="mt-3 pt-2.5 border-t border-[var(--border)] flex justify-end">
-              <button onclick="openModuleSheet('${mod.id}')" class="text-xs font-bold ${mod.accentText} hover:underline">Voir la fiche de cours →</button>
-            </div>
-          </article>
-        `;
-      });
+              }
 
-      html += `</div>`;
+              const labelSide = idx === 0 ? "on-right" : "on-left";
+              return `
+                <div class="map-node-wrap" style="left:${pos.x};top:${pos.y};">
+                  <button onclick="startStage('${mod.id}', '${st.id}')" class="map-node-btn" style="background:${nodeBg};border-bottom-color:${nodeBorderBottom};color:${w.pathColor};" aria-label="Étape ${idx + 1} : ${st.title}">
+                    ${isCurrent ? `<span class="node-current-ring"></span>` : ""}
+                    <span>${icon}</span>
+                  </button>
+                  ${renderStars(score)}
+                  <button onclick="startStage('${mod.id}', '${st.id}')" class="map-node-label ${labelSide}">
+                    <div class="text-xs font-black text-[var(--foreground)] leading-tight">${idx + 1}. ${st.title}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] leading-tight mt-0.5 truncate">${st.subtitle}</div>
+                    <div class="text-xs font-black mt-0.5 tabular-nums" style="color:${isDone ? "#059669" : w.pathColor};">${isDone ? score + "/4" : "+" + st.xpReward + " XP"}</div>
+                  </button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="mt-2 pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2" style="position:relative;z-index:2;">
+            <span class="text-xs font-bold text-[var(--foreground)]">${statusMsg}</span>
+            ${activeWorldIndex < MODULES.length - 1
+              ? `<button onclick="selectWorld(${nextWorldIdx})" class="btn-duo text-xs font-black px-3.5 py-2 rounded-xl text-white border-b-4" style="background:${nextWorldMod.world.pathColor};border-bottom-color:rgba(15,23,42,0.28);">Monde ${nextWorldMod.world.num} : ${nextWorldMod.shortTitle} →</button>`
+              : `<button onclick="startQuickChallenge('bacblanc')" class="btn-duo text-xs font-black px-3.5 py-2 rounded-xl bg-sky-500 text-white border-b-4 border-sky-700">🎯 Mini Bac Blanc →</button>`
+            }
+          </div>
+        </section>
+      `;
       document.getElementById("app-view").innerHTML = html;
     }
 
@@ -2350,7 +2709,7 @@
         </div>
 
         <div class="border-t border-[var(--border)] pt-4 flex flex-wrap items-center justify-between gap-3">
-          <div class="text-xs text-[var(--muted-foreground)]">Sauvegarde automatique dans ton navigateur.</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Sauvegarde automatique dans ton navigateur · <b>Version v4 · Hors-ligne</b></div>
           ${!confirmResetOpen
             ? `<button onclick="confirmResetOpen=true; renderBadgesView();" class="text-xs font-bold text-rose-500 hover:underline">Réinitialiser ma progression</button>`
             : `<div class="flex items-center gap-2 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2">
@@ -3221,8 +3580,17 @@
         document.addEventListener("fullscreenchange", updateFullscreenBtn);
       }
       if ("serviceWorker" in navigator) {
+        const hadController = Boolean(navigator.serviceWorker.controller);
+        let swReloaded = false;
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (!hadController || swReloaded) return;
+          swReloaded = true;
+          window.location.reload();
+        });
         window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js").catch(() => {});
+          navigator.serviceWorker.register("./sw.js").then((reg) => {
+            if (reg && reg.update) reg.update().catch(() => {});
+          }).catch(() => {});
         });
       }
     }
@@ -3230,6 +3598,7 @@
     // Exposition des fonctions pour les gestionnaires inline
     Object.assign(window, {
       navigate,
+      selectWorld,
       openModuleSheet,
       renderSheetsView,
       renderBadgesView,
