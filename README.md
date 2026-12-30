@@ -13,7 +13,7 @@ Le numéro de version est affiché en bas de l'onglet **Badges** : c'est là qu'
 
 ## Contenu
 - **4 mondes = 4 chapitres du T1** : 🧪 Le Labo des Potions (Acides, bases & titrages), 🔬 La Cité des Spectres (Méthodes physiques d'analyse), 🚀 Le Parc des Trajectoires (Cinématique & lois de Newton), 🪐 L'Archipel de Kepler (Lois de Kepler & satellites).
-- **12 étapes, 48 questions** (QCM, associations, calculs, remises en ordre) + **4 fiches « L'essentiel en 30 secondes »**.
+- **12 étapes, 120 questions** (10 par étape, 6/10 min pour passer à la suivante ; QCM, associations, calculs, remises en ordre) + **4 fiches « L'essentiel en 30 secondes »**.
 - **4 défis** : Sprint Formules 60 s, Pièges du Bac (Vrai/Faux chronométré), Mini Bac Blanc (12 questions, 10 min, note /20) et Atelier « Zéro Erreur ».
 - **Gamification** : XP, combos (×1,5 dès 3, ×2 dès 5), série quotidienne, jauge « Prête pour le Bac Blanc », 8 badges.
 - **Mode Confort Voiture (`🚗`)** : texte +15 % et zéro animation (anti mal des transports). **Sons** doux synthétiques (`🔇`/`🔊`, muets par défaut).

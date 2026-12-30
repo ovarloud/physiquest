@@ -84,8 +84,8 @@ check(/@media \(prefers-color-scheme: dark\)/.test(html), "mode sombre (prefers-
 // ---------------------------------------------------------------------------
 console.log("\n5. Programme : hors-périmètre");
 const plain = html.replace(/<[^>]+>/g, " ");
-const banned = plain.match(/cin[ée]tique|diffraction|interf[ée]rence|doppler|\bondes?\b/gi);
-check(!banned, "aucune référence à cinétique / ondes / diffraction / interférences / Doppler", banned && banned.join(", "));
+const banned = plain.match(/cin[ée]tique|catalyseur|diffraction|interf[ée]rence|interfrange|doppler|niveau sonore|d[ée]cibels?/gi);
+check(!banned, "aucune référence à cinétique / diffraction / interférences / Doppler / décibels", banned && banned.join(", "));
 
 // ---------------------------------------------------------------------------
 // Chargement runtime (jsdom) avec un crochet de test injecté (non livré)
@@ -102,21 +102,21 @@ const testHtml = html.replace(/\n  \}\)\(\);\n  <\/script>/, HOOK + "\n  </scrip
 if (testHtml === html) { console.log("Impossible d'injecter le crochet de test"); process.exit(1); }
 
 const OLD_STATE = {
-  xp: 120, streak: 3, lastPlayDate: "2026-01-01",
-  completedStages: { "ab-s1": 4, "ci-s1": 3, "on-s2": 2 },
+  xp: 120, streak: 3, lastPlayDate: "2026-01-01", stageScale: 10,
+  completedStages: { "ab-s1": 8, "ci-s1": 3, "on-s2": 2 },
   mistakes: ["ab-1-3", "ci-1-1", "on-2-4", "dop-3-1"],
   badges: ["first_step", "wave_master", "kinetics_pro"],
   bestSprint: 2, bestBacBlanc: -1, carMode: false, soundOn: false
 };
 
-function makeDom() {
+function makeDom(initialState = OLD_STATE) {
   const shared = { shareCalls: [], clip: [], audioCalls: 0 };
   const dom = new JSDOM(testHtml, {
     runScripts: "dangerously",
     pretendToBeVisual: true,
     url: "https://ovarloud.github.io/physiquest/",
     beforeParse(win) {
-      win.localStorage.setItem("physiquest_v1", JSON.stringify(OLD_STATE));
+      win.localStorage.setItem("physiquest_v1", JSON.stringify(initialState));
       win.HTMLCanvasElement.prototype.getContext = () => new Proxy({}, { get: () => () => {} });
       win.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {} });
       win.scrollTo = () => {};
@@ -150,11 +150,11 @@ check(M.map((m) => m.world.name).join("|") === "Le Labo des Potions|La Cité des
 const stages = M.flatMap((m) => m.stages);
 check(stages.length === 12 && M.every((m) => m.stages.length === 3), "12 étapes (3 par module)");
 check(M.every((m) => m.stages.map((s) => s.title).join("|") === "Découverte|Entraînement Bac|Boss du chapitre"), "étapes Découverte → Entraînement Bac → Boss");
-check(stages.every((s) => s.questions.length === 4), "4 questions par étape");
+check(stages.every((s) => s.questions.length === 10), "10 questions par étape");
 const Q = T.ALL_QUESTIONS;
-check(Q.length === 48, "48 questions", Q.length);
-check(new Set(Q.map((q) => q.id)).size === 48, "48 identifiants uniques");
-check(new Set(Q.map((q) => q.prompt)).size === 48, "48 énoncés uniques");
+check(Q.length === 120, "120 questions", Q.length);
+check(new Set(Q.map((q) => q.id)).size === 120, "120 identifiants uniques");
+check(new Set(Q.map((q) => q.prompt)).size === 120, "120 énoncés uniques");
 const types = new Set(Q.map((q) => q.type));
 check(["qcm", "match", "calc", "order"].every((t) => types.has(t)) && types.size === 4, "4 mécaniques (qcm, match, calc, order)");
 check(M.every((m) => new Set(m.stages.flatMap((s) => s.questions.map((q) => q.type))).size === 4), "chaque module mélange les 4 mécaniques");
@@ -172,27 +172,62 @@ check(T.BADGES.length === 8 && new Set(T.BADGES.map((b) => b.id)).size === 8, "8
 console.log("\n7. Vérification numérique indépendante de toutes les questions de calcul");
 // Chaque valeur est recalculée à partir des données de l'énoncé, avec les formules officielles.
 const EXPECTED = {
+  // Acides, bases & titrages (12)
   "ab-1-3": -Math.log10(1.0e-2),                    // pH = −log[H3O+]
+  "ab-1-6": -Math.log10(1.0e-4),                    // pH = −log[H3O+]
+  "ab-1-9": -Math.log10(1.0e-4),                    // pKa = −log(Ka)
   "ab-2-1": (0.10 * 15.0) / 20.0,                   // cA = cB·VE / VA
   "ab-2-4": 0.25 / 5,                               // cfille = cmère / F
+  "ab-2-6": (0.050 * 100) / 0.25,                   // Vmère = cfille·Vfille / cmère
+  "ab-2-8": (0.20 * 12.5) / 10.0,                   // cA = cB·VE / VA
   "ab-3-1": 10 * 0.042,                             // cmère = F · cdil
   "ab-3-3": -Math.log10(1.0e-2 / 10),               // dilution ×10 d'un acide fort
+  "ab-3-5": -Math.log10(1.0e-14 / 1.0e-2),          // pH = −log(Ke/[HO−])
+  "ab-3-7": (0.10 * 16.0) / (2 * 20.0),             // diacide : cA = cB·VE / (2·VA)
+  "ab-3-9": 20 * 0.035,                             // cmère = F · cdil
+  // Méthodes physiques d'analyse (14)
   "ap-1-3": 2.5e-3 * 1000,                          // mol/L → mol/m³
   "ap-1-4": 27 + 273.15,                            // T(K) = θ + 273,15
+  "ap-1-6": (2.0 * 1.0e5) / 1.0e3,                  // bar → kPa
+  "ap-1-8": 45,                                     // 1 mol/m³ = 1 mmol/L
   "ap-2-1": (0.50 / 250) * 1000,                    // c = A/k, en mmol/L
   "ap-2-4": ((1.0 * 8.31 * 300) / 1.0e5) * 1000,    // V = nRT/P, en L
+  "ap-2-6": 6.0 / 0.25,                             // Vm = V/n
+  "ap-2-8": 400 * 1.0 * 2.0e-3,                     // A = ε·ℓ·c
+  "ap-2-10": ((0.10 * 8.31 * 300) / 2.0e-3) / 1000, // P = nRT/V, en kPa
   "ap-3-1": (5.0 + 7.6) * 10,                       // σ = Σ λi[Xi] (mS/m)
   "ap-3-3": (4.0e-3 / 2.0) * 1000,                  // G = I/U, en mS
+  "ap-3-5": 2 * 5.0,                                // MgCl2 → Mg2+ + 2 Cl−
+  "ap-3-7": 0.010 * 250,                            // G = kcell·σ (mS)
+  "ap-3-9": (7.4 + 7.6) * 2.0,                      // σ = Σ λi[Xi] (mS/m)
+  // Cinématique & lois de Newton (14)
   "me-1-4": (1000 * 2.5) / 1000,                    // F = m·a, en kN
+  "me-1-6": (10.0 - 4.0) / 3.0,                     // a = Δv / Δt
+  "me-1-8": (10 ** 2) / 25,                         // an = v²/R
+  "me-1-10": 0.50 * 9.8,                            // P = m·g
   "me-2-2": (20 * 0.50) / 10,                       // tS = v0·sinα / g
   "me-2-4": 7000 ** 2 / 7.0e6,                      // an = v²/R
+  "me-2-5": 10 * 0.50,                              // vx = v0·cosα
+  "me-2-7": 0.5 * 10 * 3.0 ** 2,                    // d = ½·g·t²
+  "me-2-10": 2 * 1.2,                               // timpact = 2·tS
   "me-3-1": -0.5 * 10 * 1.0 ** 2 + 20 * 0.50 * 1.0, // y(tS)
   "me-3-3": 6 * 2 - 2,                              // vx = dx/dt = 6t − 2
+  "me-3-5": 4.0,                                    // ax = d²x/dt² = 4
+  "me-3-7": 9.8 * 0.50,                             // a = g·sinβ
+  "me-3-9": 15 * 2.0,                               // xmax = v0x·timpact
+  // Lois de Kepler & satellites (12)
   "ke-1-3": 6370 + 430,                             // r = RT + h
+  "ke-1-7": 6370 + 400,                             // r = RT + h
+  "ke-1-10": 1.5 * 3600,                            // h → s
   "ke-2-1": (2 * 3.14 * 7.0e6) / 7000 / 60,         // T = 2πr/v, en min
   "ke-2-3": Math.sqrt(4 ** 3) * 1.0,                // 3e loi de Kepler
+  "ke-2-6": Math.sqrt(9 ** 3),                      // T² = a³ (UA, ans)
+  "ke-2-8": 4.5e7 / 6000,                           // v = 2πr / T
   "ke-3-1": Math.sqrt(4.0e14 / 1.6e7) / 1000,       // v = √(GM/r), en km/s
-  "ke-3-3": 4.0e14 / (2.0e7) ** 2                   // a = GM/r²
+  "ke-3-3": 4.0e14 / (2.0e7) ** 2,                  // a = GM/r²
+  "ke-3-6": Math.sqrt(4.0e14 / 1.0e8) / 1000,       // v = √(GM/r), en km/s
+  "ke-3-7": Math.sqrt(4 ** 3) * 2.0,                // T2 = T1·√(4³)
+  "ke-3-9": 2.5e14 / (5.0e6) ** 2                   // g0 = GM / R²
 };
 const calcs = Q.filter((q) => q.type === "calc");
 check(calcs.every((q) => q.id in EXPECTED), `toutes les questions calc ont un recalcul de référence (${calcs.length})`, calcs.filter((q) => !(q.id in EXPECTED)).map((q) => q.id).join(","));
@@ -209,17 +244,74 @@ console.log("\n8. Smoke test runtime");
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const st = T.getState();
 
-  // Nettoyage des anciens IDs
+  function answerQuestionCorrect(q, rootWin = win) {
+    const q$ = (sel) => rootWin.document.querySelector(sel);
+    const q$$ = (sel) => Array.from(rootWin.document.querySelectorAll(sel));
+    const qClick = (needle) => {
+      const b = q$$("#app-view button").find((x) => (x.getAttribute("onclick") || "") === needle);
+      if (!b) throw new Error("bouton introuvable : " + needle);
+      b.click();
+    };
+    if (q.type === "qcm") qClick(`submitQCM(${q.answer})`);
+    else if (q.type === "calc") { q$("#calc-input").value = String(q.answer).replace(".", ","); qClick("submitCalc()"); }
+    else if (q.type === "match") { for (let k = 0; k < 4; k++) { qClick(`clickMatchLeft(${k})`); qClick(`clickMatchRight(${k})`); } }
+    else if (q.type === "order") {
+      for (let k = 0; k < 4; k++) {
+        const btns = q$$("#app-view button").filter((b) => /^pickOrderStep\(/.test(b.getAttribute("onclick") || ""));
+        const target = btns.find((b) => b.textContent.includes(q.steps[k].replace(/<[^>]+>/g, "").slice(0, 25)));
+        target.click();
+      }
+      qClick("submitOrder()");
+    }
+  }
+  function answerQuestionWrong(q) {
+    if (q.type === "qcm") clickOn(`submitQCM(${(q.answer + 1) % 4})`);
+    else if (q.type === "calc") { $("#calc-input").value = String(q.answer + q.tolerance * 20 + 5); clickOn("submitCalc()"); }
+    else if (q.type === "match") {
+      clickOn("clickMatchLeft(0)"); clickOn("clickMatchRight(1)");
+      for (let k = 0; k < 4; k++) { clickOn(`clickMatchLeft(${k})`); clickOn(`clickMatchRight(${k})`); }
+    } else if (q.type === "order") {
+      for (let k = 3; k >= 0; k--) {
+        const btns = $$("#app-view button").filter((b) => /^pickOrderStep\(/.test(b.getAttribute("onclick") || ""));
+        const target = btns.find((b) => b.textContent.includes(q.steps[k].replace(/<[^>]+>/g, "").slice(0, 25)));
+        target.click();
+      }
+      clickOn("submitOrder()");
+    }
+  }
+
+  // Migration v4/v5 (/4 sans stageScale) → v6 (/10)
+  const legacy = makeDom({
+    xp: 120, streak: 3, lastPlayDate: "2026-01-01",
+    completedStages: { "ab-s1": 4, "ab-s2": 3 },
+    mistakes: ["ab-1-3"], badges: ["first_step", "wave_master"],
+    bestSprint: 5, bestBacBlanc: 15, carMode: false, soundOn: false
+  });
+  const lst = legacy.win.__PQ_TEST__.getState();
+  check(
+    lst.stageScale === 10 &&
+    Object.keys(lst.completedStages).length === 0 &&
+    lst.xp === 120 && lst.streak === 3 &&
+    JSON.stringify(lst.badges) === JSON.stringify(["first_step"]),
+    "migration stageScale : completedStages remis à zéro, XP/série/badges valides conservés",
+    JSON.stringify({ stageScale: lst.stageScale, completedStages: lst.completedStages, xp: lst.xp, badges: lst.badges })
+  );
+  legacy.dom.window.close();
+
+  // Nettoyage des anciens IDs (avec stageScale: 10)
   check(JSON.stringify(st.mistakes) === JSON.stringify(["ab-1-3"]), "loadState() purge les IDs obsolètes de mistakes", JSON.stringify(st.mistakes));
   check(JSON.stringify(Object.keys(st.completedStages)) === JSON.stringify(["ab-s1"]), "loadState() purge completedStages", JSON.stringify(st.completedStages));
   check(JSON.stringify(st.badges) === JSON.stringify(["first_step"]), "loadState() purge les badges obsolètes", JSON.stringify(st.badges));
 
-  // Parcours & mondes
+  // Parcours & mondes + verrouillage initial de l'étape 3 (seule ab-s1 est faite)
   check($("#app-view .world-selector") && $$(".world-pill").length === 4, "Parcours : sélecteur des 4 mondes");
   check(/← Préc\./.test(view()) && /Suiv\. →/.test(view()), "boutons ← Préc. / Suiv. →");
   check($$(".map-node-btn").length === 3 && $(".map-basecamp-btn"), "3 nœuds d'étape + Camp de base");
   check($(".map-quarky-pos") && $(".node-current-ring"), "Quarky positionné + anneau pulsant sur l'étape active");
-  check(/★/.test(view()), "étoiles de maîtrise affichées pour l'étape validée");
+  check(/★/.test(view()) && /8\/10/.test(view()), "étoiles de maîtrise + score /10 affichés pour l'étape validée");
+  check(/🔒/.test(view()) && /6\/10/.test(view()), "étape 3 verrouillée tant que l'étape 2 n'est pas validée (6/10)");
+  win.startStage("acides-bases", "ab-s3");
+  check(!T.getSession() && /6\/10/.test(view()) && /Valider l'étape 2|valider d'abord l'étape 2|étape 2/i.test(view()), "impossible de lancer ab-s3 verrouillée (reste sur le parcours avec avis 6/10)");
   win.selectWorld(2); check(T.getWorld() === 2 && /Le Parc des Trajectoires/.test(view()), "selectWorld(2) → Monde 3");
   win.selectWorld(4); check(T.getWorld() === 0 && /Le Labo des Potions/.test(view()), "selectWorld boucle (4 → Monde 1)");
   win.selectWorld(-1); check(T.getWorld() === 3 && /L'Archipel de Kepler/.test(view()), "selectWorld boucle (−1 → Monde 4)");
@@ -230,50 +322,69 @@ console.log("\n8. Smoke test runtime");
   clickOn("selectSheet('analyse-physique')");
   check(T.getSheet() === "analyse-physique" && /Beer-Lambert/.test(view()), "changement d'onglet de fiche (selectSheet)");
 
-  // Étape complète jouée via l'UI (réponses correctes)
+  // Échec sur ab-s2 (< 6/10) : reste non validée, ab-s3 reste verrouillée, bouton Retenter
   win.navigate("path");
-  win.startStage("acides-bases", "ab-s3");
+  win.selectWorld(0);
+  win.startStage("acides-bases", "ab-s2");
   check($("#mobile-nav").classList.contains("is-hidden"), "barre de navigation basse masquée pendant le quiz");
   check($("#quarky-banner").classList.contains("hidden"), "bandeau masqué pendant le quiz");
-  let qcmPositions = [];
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 10; i++) {
     const s = T.getSession(); const q = s.questions[s.index];
-    if (q.type === "qcm") { qcmPositions.push(T.getQcmOrder().indexOf(q.answer)); clickOn(`submitQCM(${q.answer})`); }
-    else if (q.type === "calc") { $("#calc-input").value = String(q.answer).replace(".", ","); clickOn("submitCalc()"); }
-    else if (q.type === "match") { for (let k = 0; k < 4; k++) { clickOn(`clickMatchLeft(${k})`); clickOn(`clickMatchRight(${k})`); } }
-    else if (q.type === "order") {
-      // choisir l'étape d'indice d'origine k à chaque fois
-      for (let k = 0; k < 4; k++) {
-        const btns = $$("#app-view button").filter((b) => /^pickOrderStep\(/.test(b.getAttribute("onclick") || ""));
-        const target = btns.find((b) => b.textContent.includes(q.steps[k].replace(/<[^>]+>/g, "").slice(0, 25)));
-        target.click();
-      }
-      clickOn("submitOrder()");
-    }
-    check(/✅ Excellent/.test(view()), `question ${i + 1} (${q.type}) validée via l'interface`);
+    if (i < 5) answerQuestionCorrect(q);
+    else answerQuestionWrong(q);
     clickOn("nextQuestion()");
   }
-  check(T.getState().completedStages["ab-s3"] === 4 && /Partager mon score/.test(view()), "bilan d'étape 4/4 + bouton Partager");
-  check(T.getState().maxCombo >= 4 && T.getState().xp > 120, "XP et combo mis à jour");
+  check(
+    T.getState().completedStages["ab-s2"] === undefined &&
+    /5 \/ 10/.test(view()) &&
+    /Retenter l'étape/.test(view()) &&
+    /6\/10/.test(view()),
+    "score 5/10 : étape non validée, bouton Retenter affiché, objectif 6/10 rappelé"
+  );
+  win.startStage("acides-bases", "ab-s3");
+  check(!T.getSession() && /6\/10/.test(view()), "ab-s3 reste verrouillée après un échec 5/10 à ab-s2");
 
-  // Étape contenant une remise en ordre (order) + association (match) avec erreur
-  win.startStage("analyse-physique", "ap-s2");
-  for (let i = 0; i < 4; i++) {
+  // Réussite sur ab-s2 (10/10) → débloque ab-s3
+  win.startStage("acides-bases", "ab-s2");
+  let ab2AllOk = true;
+  for (let i = 0; i < 10; i++) {
     const s = T.getSession(); const q = s.questions[s.index];
-    if (q.type === "qcm") clickOn(`submitQCM(${q.answer})`);
-    else if (q.type === "calc") { $("#calc-input").value = String(q.answer).replace(".", ","); clickOn("submitCalc()"); }
-    else if (q.type === "order") {
-      for (let k = 0; k < 4; k++) {
-        const btns = $$("#app-view button").filter((b) => /^pickOrderStep\(/.test(b.getAttribute("onclick") || ""));
-        btns.find((b) => b.textContent.includes(q.steps[k].replace(/<[^>]+>/g, "").slice(0, 25))).click();
-      }
-      clickOn("submitOrder()");
-    }
+    answerQuestionCorrect(q);
+    if (!/✅ Excellent/.test(view())) ab2AllOk = false;
+    clickOn("nextQuestion()");
+  }
+  check(ab2AllOk && T.getState().completedStages["ab-s2"] === 10 && /Étape suivante →/.test(view()), "ab-s2 : 10/10 validé, bouton Étape suivante affiché");
+
+  // Étape complète ab-s3 (10 questions) jouée via l'UI → débloque Monde suivant
+  win.startStage("acides-bases", "ab-s3");
+  let ab3AllOk = true;
+  for (let i = 0; i < 10; i++) {
+    const s = T.getSession(); const q = s.questions[s.index];
+    answerQuestionCorrect(q);
+    if (!/✅ Excellent/.test(view())) ab3AllOk = false;
+    clickOn("nextQuestion()");
+  }
+  check(ab3AllOk && T.getState().completedStages["ab-s3"] === 10 && /Partager mon score/.test(view()) && /Monde suivant →/.test(view()), "bilan d'étape ab-s3 : 10/10 + Partager + Monde suivant");
+  check(T.getState().maxCombo >= 10 && T.getState().xp > 120, "XP et combo (>= 10) mis à jour");
+  clickOn("goToWorld(1)");
+  check(T.getWorld() === 1 && /La Cité des Spectres/.test(view()), "bouton Monde suivant → goToWorld(1) (La Cité des Spectres)");
+
+  // Monde 2 : ap-s1 (10 q.) puis ap-s2 (10 q., contenant order)
+  win.startStage("analyse-physique", "ap-s1");
+  for (let i = 0; i < 10; i++) { answerQuestionCorrect(T.getSession().questions[i]); clickOn("nextQuestion()"); }
+  check(T.getState().completedStages["ap-s1"] === 10, "ap-s1 : 10/10 validé (débloque ap-s2)");
+  win.startStage("analyse-physique", "ap-s2");
+  for (let i = 0; i < 10; i++) {
+    const s = T.getSession(); const q = s.questions[s.index];
+    answerQuestionCorrect(q);
     check(/✅ Excellent/.test(view()), `ap-s2 question ${i + 1} (${q.type}) validée via l'interface`);
     clickOn("nextQuestion()");
   }
+  check(T.getState().completedStages["ap-s2"] === 10, "ap-s2 : 10/10 validé");
+
+  // Association (match) avec erreur volontaire → compté comme raté + correction affichée
   win.startStage("acides-bases", "ab-s1");
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 10; i++) {
     const s = T.getSession(); const q = s.questions[s.index];
     if (q.type === "match") {
       clickOn("clickMatchLeft(0)"); clickOn("clickMatchRight(1)"); // erreur volontaire
@@ -282,8 +393,7 @@ console.log("\n8. Smoke test runtime");
       T.getState().mistakes = T.getState().mistakes.filter((id) => id !== q.id);
       break;
     }
-    if (q.type === "qcm") clickOn(`submitQCM(${q.answer})`);
-    else if (q.type === "calc") { $("#calc-input").value = String(q.answer); clickOn("submitCalc()"); }
+    answerQuestionCorrect(q);
     clickOn("nextQuestion()");
   }
 

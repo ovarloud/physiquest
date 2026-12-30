@@ -999,6 +999,80 @@
                 answer: 0,
                 hint: "Compare pH et pK<sub>a</sub> : côté acide (&lt; pK<sub>a</sub>) ou côté base (&gt; pK<sub>a</sub>) ?",
                 explanation: "Ici pH = 6,0 &gt; pK<sub>a</sub> = 4,8 : on est dans le domaine de prédominance de la forme basique CH<sub>3</sub>COO<sup>−</sup>."
+              },
+              {
+                id: "ab-1-5",
+                type: "qcm",
+                prompt: "Quelle est la base conjuguée de l'ion ammonium NH<sub>4</sub><sup>+</sup> ?",
+                choices: [
+                  "L'ammoniac NH<sub>3</sub>",
+                  "L'ion amidure NH<sub>2</sub><sup>−</sup>",
+                  "L'ion nitrate NO<sub>3</sub><sup>−</sup>",
+                  "L'ion hydronium H<sub>3</sub>O<sup>+</sup>"
+                ],
+                answer: 0,
+                hint: "La base conjuguée s'obtient en retirant un proton H<sup>+</sup> à l'acide.",
+                explanation: "En cédant un proton H<sup>+</sup>, NH<sub>4</sub><sup>+</sup> donne NH<sub>3</sub> : NH<sub>4</sub><sup>+</sup> = NH<sub>3</sub> + H<sup>+</sup>."
+              },
+              {
+                id: "ab-1-6",
+                type: "calc",
+                prompt: "Une solution d'acide fort contient [H<sub>3</sub>O<sup>+</sup>] = 1,0 × 10<sup>−4</sup> mol·L<sup>−1</sup>. Calcule son pH.",
+                answer: 4.0,
+                tolerance: 0.05,
+                unit: "",
+                hint: "pH = −log([H<sub>3</sub>O<sup>+</sup>] / c°) avec c° = 1,0 mol·L<sup>−1</sup>.",
+                explanation: "pH = −log(1,0 × 10<sup>−4</sup>) = 4,0."
+              },
+              {
+                id: "ab-1-7",
+                type: "qcm",
+                prompt: "L'eau intervient dans les couples H<sub>3</sub>O<sup>+</sup> / H<sub>2</sub>O et H<sub>2</sub>O / HO<sup>−</sup>. Comment appelle-t-on une telle espèce ?",
+                choices: [
+                  "Une espèce amphotère (ou un ampholyte)",
+                  "Un indicateur coloré",
+                  "Un solvant apolaire",
+                  "Une base forte"
+                ],
+                answer: 0,
+                hint: "Elle peut à la fois capter et céder un proton H<sup>+</sup>.",
+                explanation: "Une espèce qui joue le rôle de base dans un couple et d'acide dans un autre est dite amphotère (ou ampholyte)."
+              },
+              {
+                id: "ab-1-8",
+                type: "qcm",
+                prompt: "À 25 °C, une solution aqueuse a un pH = 9,2. Que peut-on en conclure ?",
+                choices: [
+                  "Elle est basique : pH &gt; 7,0 et [HO<sup>−</sup>] &gt; [H<sub>3</sub>O<sup>+</sup>]",
+                  "Elle est acide : [H<sub>3</sub>O<sup>+</sup>] &gt; [HO<sup>−</sup>]",
+                  "Elle est neutre",
+                  "Elle ne contient aucun ion H<sub>3</sub>O<sup>+</sup>"
+                ],
+                answer: 0,
+                hint: "À 25 °C, la neutralité correspond à pH = 7,0.",
+                explanation: "Puisque pH = 9,2 &gt; 7,0, la solution est basique : les ions HO<sup>−</sup> y sont plus concentrés que les ions H<sub>3</sub>O<sup>+</sup>."
+              },
+              {
+                id: "ab-1-9",
+                type: "calc",
+                prompt: "Un couple acide-base possède une constante d'acidité K<sub>a</sub> = 1,0 × 10<sup>−4</sup>. Calcule son pK<sub>a</sub>.",
+                answer: 4.0,
+                tolerance: 0.05,
+                unit: "",
+                hint: "Par définition, pK<sub>a</sub> = −log(K<sub>a</sub>).",
+                explanation: "pK<sub>a</sub> = −log(1,0 × 10<sup>−4</sup>) = 4,0."
+              },
+              {
+                id: "ab-1-10",
+                type: "order",
+                prompt: "Ordonne les 4 étapes pour écrire l'équation d'une réaction acide-base :",
+                steps: [
+                  "Identifier l'acide 1 et la base 2 mis en présence",
+                  "Écrire les deux demi-équations protoniques associées",
+                  "Vérifier que les protons H<sup>+</sup> échangés se compensent",
+                  "Additionner les demi-équations pour obtenir l'équation bilan"
+                ],
+                explanation: "Un proton H<sup>+</sup> n'existe pas librement en solution : il est toujours transféré directement de l'acide 1 vers la base 2."
               }
             ]
           },
@@ -1006,7 +1080,7 @@
             id: "ab-s2",
             title: "Entraînement Bac",
             subtitle: "Titrages directs & dilution",
-            xpReward: 55,
+            xpReward: 80,
             questions: [
               {
                 id: "ab-2-1",
@@ -1053,6 +1127,80 @@
                 unit: "mol/L",
                 hint: "c<sub>fille</sub> = c<sub>mère</sub> / F avec F = 5.",
                 explanation: "Par conservation de la quantité de matière, c<sub>fille</sub> = 0,25 / 5 = 0,050 mol·L<sup>−1</sup>."
+              },
+              {
+                id: "ab-2-5",
+                type: "qcm",
+                prompt: "Quelles sont les 3 qualités indispensables d'une réaction support de titrage ?",
+                choices: [
+                  "Rapide, totale et unique (sélective)",
+                  "Lente, équilibrée et colorée",
+                  "Exothermique, gazeuse et réversible",
+                  "Totale, lente et multiple"
+                ],
+                answer: 0,
+                hint: "Il faut pouvoir repérer l'équivalence instantanément et sans réaction parasite.",
+                explanation: "Une réaction de titrage doit être rapide, totale (K très grand) et unique (sélective) afin que les réactifs soient dans les proportions stœchiométriques à l'équivalence."
+              },
+              {
+                id: "ab-2-6",
+                type: "calc",
+                prompt: "On veut préparer V<sub>fille</sub> = 100 mL de solution à c<sub>fille</sub> = 0,050 mol·L<sup>−1</sup> à partir d'une solution mère à c<sub>mère</sub> = 0,25 mol·L<sup>−1</sup>. Calcule le volume V<sub>mère</sub> à prélever (en <b>mL</b>).",
+                answer: 20,
+                tolerance: 0.5,
+                unit: "mL",
+                hint: "Conservation de n : V<sub>mère</sub> = (c<sub>fille</sub> × V<sub>fille</sub>) / c<sub>mère</sub>.",
+                explanation: "V<sub>mère</sub> = (0,050 × 100) / 0,25 = 5,0 / 0,25 = 20 mL."
+              },
+              {
+                id: "ab-2-7",
+                type: "qcm",
+                prompt: "Quelle verrerie de précision doit-on utiliser pour prélever exactement V<sub>A</sub> = 20,0 mL de la solution à titrer ?",
+                choices: [
+                  "Une pipette jaugée de 20,0 mL",
+                  "Un bécher gradué de 50 mL",
+                  "Un erlenmeyer gradué de 100 mL",
+                  "Une éprouvette graduée de 100 mL"
+                ],
+                answer: 0,
+                hint: "Choisis la verrerie la plus précise pour un volume fixe de 20,0 mL.",
+                explanation: "La pipette jaugée (avec propipette) est l'instrument de référence pour prélever avec précision un volume donné."
+              },
+              {
+                id: "ab-2-8",
+                type: "calc",
+                prompt: "On titre V<sub>A</sub> = 10,0 mL d'un monoacide par de la soude à c<sub>B</sub> = 0,20 mol·L<sup>−1</sup>. L'équivalence (1:1) a lieu à V<sub>E</sub> = 12,5 mL. Calcule c<sub>A</sub> (en <b>mol·L<sup>−1</sup></b>).",
+                answer: 0.25,
+                tolerance: 0.005,
+                unit: "mol/L",
+                hint: "c<sub>A</sub> = (c<sub>B</sub> × V<sub>E</sub>) / V<sub>A</sub>.",
+                explanation: "c<sub>A</sub> = (0,20 × 12,5) / 10,0 = 2,5 / 10,0 = 0,25 mol·L<sup>−1</sup>."
+              },
+              {
+                id: "ab-2-9",
+                type: "match",
+                prompt: "Associe chaque matériel de laboratoire de titrage à son rôle précis :",
+                pairs: [
+                  { left: "Burette graduée", right: "Verser la solution titrante et lire V<sub>E</sub>" },
+                  { left: "Pipette jaugée", right: "Prélever précisément le volume V<sub>A</sub>" },
+                  { left: "Fiole jaugée", right: "Préparer un volume précis lors d'une dilution" },
+                  { left: "pH-mètre étalonné", right: "Suivre l'évolution du pH au cours du titrage" }
+                ],
+                explanation: "Ce vocabulaire est systématiquement évalué en question de protocole et en ECE !"
+              },
+              {
+                id: "ab-2-10",
+                type: "qcm",
+                prompt: "Comment choisit-on un indicateur coloré adapté pour repérer l'équivalence d'un titrage acide-base ?",
+                choices: [
+                  "Sa zone de virage doit contenir le pH à l'équivalence pH<sub>E</sub>",
+                  "Sa zone de virage doit être centrée sur pH = 7,0 dans tous les cas",
+                  "Il doit réagir totalement avec la solution titrée",
+                  "Il doit être ajouté en large excès (plusieurs mL)"
+                ],
+                answer: 0,
+                hint: "L'indicateur doit changer de couleur au moment précis du saut de pH.",
+                explanation: "On choisit un indicateur coloré dont la zone de virage encadre pH<sub>E</sub> (et on n'en ajoute que quelques gouttes pour ne pas perturber le titrage)."
               }
             ]
           },
@@ -1060,7 +1208,7 @@
             id: "ab-s3",
             title: "Boss du chapitre",
             subtitle: "Facteur de dilution, demi-équivalence & acide fort",
-            xpReward: 70,
+            xpReward: 100,
             questions: [
               {
                 id: "ab-3-1",
@@ -1107,6 +1255,76 @@
                   { left: "Solution neutre à 25 °C", right: "[H<sub>3</sub>O<sup>+</sup>] = [HO<sup>−</sup>] ⇒ pH = 7,0" }
                 ],
                 explanation: "Maîtriser ces repères te permet de vérifier instantanément si un résultat de calcul de pH est cohérent le jour du bac."
+              },
+              {
+                id: "ab-3-5",
+                type: "calc",
+                prompt: "Une solution de soude (base forte) contient [HO<sup>−</sup>] = 1,0 × 10<sup>−2</sup> mol·L<sup>−1</sup> à 25 °C (K<sub>e</sub> = 10<sup>−14</sup>). Calcule son pH.",
+                answer: 12.0,
+                tolerance: 0.05,
+                unit: "",
+                hint: "Trouve d'abord [H<sub>3</sub>O<sup>+</sup>] = K<sub>e</sub>·(c°)<sup>2</sup> / [HO<sup>−</sup>] = 10<sup>−12</sup> mol·L<sup>−1</sup>.",
+                explanation: "[H<sub>3</sub>O<sup>+</sup>] = 10<sup>−14</sup> / 10<sup>−2</sup> = 10<sup>−12</sup> mol·L<sup>−1</sup>, donc pH = −log(10<sup>−12</sup>) = 12,0."
+              },
+              {
+                id: "ab-3-6",
+                type: "qcm",
+                prompt: "Une solution d'acide HA de concentration apportée c = 1,0 × 10<sup>−2</sup> mol·L<sup>−1</sup> a un pH = 3,4. Que peut-on affirmer ?",
+                choices: [
+                  "HA est un acide faible (dissociation partielle, car 3,4 &gt; 2,0)",
+                  "HA est un acide fort totalement dissocié",
+                  "HA est en réalité une base faible",
+                  "La mesure de pH est forcément fausse"
+                ],
+                answer: 0,
+                hint: "Un acide fort de concentration 10<sup>−2</sup> mol·L<sup>−1</sup> aurait un pH égal à −log(10<sup>−2</sup>) = 2,0.",
+                explanation: "Puisque pH = 3,4 &gt; −log(c/c°) = 2,0, on a [H<sub>3</sub>O<sup>+</sup>]<sub>éq</sub> &lt; c : l'acide HA est partiellement dissocié, c'est un acide faible."
+              },
+              {
+                id: "ab-3-7",
+                type: "calc",
+                prompt: "On titre V<sub>A</sub> = 20,0 mL d'un diacide H<sub>2</sub>A par de la soude à c<sub>B</sub> = 0,10 mol·L<sup>−1</sup> (réaction : H<sub>2</sub>A + 2 HO<sup>−</sup> → A<sup>2−</sup> + 2 H<sub>2</sub>O). L'équivalence a lieu à V<sub>E</sub> = 16,0 mL. Calcule c<sub>A</sub> (en <b>mol·L<sup>−1</sup></b>).",
+                answer: 0.04,
+                tolerance: 0.0015,
+                unit: "mol/L",
+                hint: "Attention à la stœchiométrie 1:2 ! À l'équivalence : c<sub>A</sub>·V<sub>A</sub> = (c<sub>B</sub>·V<sub>E</sub>) / 2.",
+                explanation: "n(H<sub>2</sub>A) = n(HO<sup>−</sup>)<sub>E</sub> / 2 ⇒ c<sub>A</sub> = (0,10 × 16,0) / (2 × 20,0) = 1,6 / 40 = 0,040 mol·L<sup>−1</sup>."
+              },
+              {
+                id: "ab-3-8",
+                type: "qcm",
+                prompt: "Pour un couple AH / A<sup>−</sup>, si le pH de la solution vaut <b>pK<sub>a</sub> + 1</b>, que vaut le rapport [A<sup>−</sup>] / [AH] ?",
+                choices: [
+                  "10",
+                  "1",
+                  "0,1",
+                  "2"
+                ],
+                answer: 0,
+                hint: "Utilise pH = pK<sub>a</sub> + log([A<sup>−</sup>] / [AH]) ⇒ log([A<sup>−</sup>] / [AH]) = 1.",
+                explanation: "Si log([A<sup>−</sup>]/[AH]) = 1, alors [A<sup>−</sup>]/[AH] = 10<sup>1</sup> = 10 (la base est 10 fois plus concentrée que l'acide)."
+              },
+              {
+                id: "ab-3-9",
+                type: "calc",
+                prompt: "Un détartrant commercial est dilué <b>20 fois</b> avant titrage. On mesure c<sub>dil</sub> = 0,035 mol·L<sup>−1</sup>. Calcule c<sub>mère</sub> (en <b>mol·L<sup>−1</sup></b>).",
+                answer: 0.7,
+                tolerance: 0.01,
+                unit: "mol/L",
+                hint: "c<sub>mère</sub> = F × c<sub>dil</sub> avec F = 20.",
+                explanation: "c<sub>mère</sub> = 20 × 0,035 = 0,70 mol·L<sup>−1</sup>."
+              },
+              {
+                id: "ab-3-10",
+                type: "order",
+                prompt: "Ordonne les 4 étapes du protocole pour préparer 100 mL de solution diluée 10 fois :",
+                steps: [
+                  "Verser un peu de solution mère dans un bécher de prélèvement",
+                  "Prélever 10,0 mL à la pipette jaugée et verser dans une fiole jaugée de 100 mL",
+                  "Ajouter de l'eau distillée aux 3/4 de la fiole et agiter pour homogénéiser",
+                  "Compléter au trait de jauge à la pipette simple, boucher et retourner"
+                ],
+                explanation: "Ne jamais pipeter directement dans le flacon commercial et toujours homogénéiser avant l'ajustement final au trait de jauge !"
               }
             ]
           }
@@ -1151,7 +1369,7 @@
             id: "ap-s1",
             title: "Découverte",
             subtitle: "Couleur, conversions & unités SI",
-            xpReward: 40,
+            xpReward: 60,
             questions: [
               {
                 id: "ap-1-1",
@@ -1198,6 +1416,82 @@
                 unit: "K",
                 hint: "T(K) = θ(°C) + 273,15.",
                 explanation: "T = 27 + 273,15 = 300,15 K (souvent arrondi à 300 K selon les chiffres significatifs)."
+              },
+              {
+                id: "ap-1-5",
+                type: "qcm",
+                prompt: "Avant de mesurer l'absorbance d'une solution colorée, à quoi sert le réglage du « blanc » avec une cuve remplie de solvant ?",
+                choices: [
+                  "Mettre A = 0 pour éliminer l'absorption propre de la cuve et du solvant",
+                  "Augmenter l'intensité lumineuse de la lampe",
+                  "Déterminer directement la couleur complémentaire",
+                  "Diluer la solution à mesurer"
+                ],
+                answer: 0,
+                hint: "On veut mesurer uniquement l'absorbance due au soluté étudié.",
+                explanation: "Le « blanc » fixe la référence d'absorbance nulle (A = 0) pour soustraire l'effet de la cuve et du solvant."
+              },
+              {
+                id: "ap-1-6",
+                type: "calc",
+                prompt: "Convertis une pression P = 2,0 bar en <b>kilopascals (kPa)</b> (sachant que 1 bar = 10<sup>5</sup> Pa).",
+                answer: 200,
+                tolerance: 1,
+                unit: "kPa",
+                hint: "1 bar = 100 000 Pa = 100 kPa.",
+                explanation: "P = 2,0 × 10<sup>5</sup> Pa = 200 kPa."
+              },
+              {
+                id: "ap-1-7",
+                type: "qcm",
+                prompt: "Sur quelle longueur d'onde règle-t-on le spectrophotomètre pour réaliser un dosage par étalonnage précis ?",
+                choices: [
+                  "À λ<sub>max</sub>, le maximum d'absorbance de l'espèce colorée",
+                  "À la longueur d'onde où l'absorbance est nulle",
+                  "Toujours à 400 nm quelle que soit la solution",
+                  "À la couleur perçue par l'œil nu"
+                ],
+                answer: 0,
+                hint: "On cherche la sensibilité maximale de la mesure.",
+                explanation: "Se placer à λ<sub>max</sub> donne la pente k la plus élevée sur la droite A = k·c, ce qui minimise l'incertitude relative."
+              },
+              {
+                id: "ap-1-8",
+                type: "calc",
+                prompt: "Convertis une concentration c = 45 mol·m<sup>−3</sup> en <b>mmol·L<sup>−1</sup></b>.",
+                answer: 45,
+                tolerance: 0.5,
+                unit: "mmol/L",
+                hint: "1 mol·m<sup>−3</sup> = 10<sup>−3</sup> mol·L<sup>−1</sup> = 1 mmol·L<sup>−1</sup> !",
+                explanation: "Diviser par 1 000 (m<sup>3</sup> → L) puis multiplier par 1 000 (mol → mmol) laisse la valeur inchangée : 45 mol·m<sup>−3</sup> = 45 mmol·L<sup>−1</sup>."
+              },
+              {
+                id: "ap-1-9",
+                type: "qcm",
+                prompt: "Quelle est l'unité SI de la conductivité σ d'une solution ionique ?",
+                choices: [
+                  "Le siemens par mètre (S·m<sup>−1</sup>)",
+                  "L'ohm (Ω)",
+                  "Le siemens (S)",
+                  "Le mol par mètre cube (mol·m<sup>−3</sup>)"
+                ],
+                answer: 0,
+                hint: "Ne pas confondre conductance G (en S) et conductivité σ.",
+                explanation: "La conductance G est en S, tandis que la conductivité σ (grandeur intensive) s'exprime en S·m<sup>−1</sup>."
+              },
+              {
+                id: "ap-1-10",
+                type: "qcm",
+                prompt: "Une solution de permanganate de potassium absorbe fortement dans le <b>vert</b> (≈ 530 nm). Quelle couleur perçoit-on ?",
+                choices: [
+                  "Violet / magenta (complémentaire du vert)",
+                  "Vert intense",
+                  "Bleu clair",
+                  "Jaune pâle"
+                ],
+                answer: 0,
+                hint: "Cherche la couleur opposée au vert sur le cercle chromatique.",
+                explanation: "Le permanganate de potassium absorbe le vert et transmet le rouge et le bleu : il apparaît violet/magenta."
               }
             ]
           },
@@ -1205,7 +1499,7 @@
             id: "ap-s2",
             title: "Entraînement Bac",
             subtitle: "Beer-Lambert, IR & gaz parfaits",
-            xpReward: 55,
+            xpReward: 80,
             questions: [
               {
                 id: "ap-2-1",
@@ -1252,6 +1546,76 @@
                 unit: "L",
                 hint: "Calcule V = (n · R · T) / P en m<sup>3</sup>, puis multiplie par 1 000 pour obtenir des litres.",
                 explanation: "V = (1,0 × 8,31 × 300) / 10<sup>5</sup> = 0,02493 m<sup>3</sup> ≈ 24,9 L (c'est le volume molaire à 27 °C et 1 bar !)."
+              },
+              {
+                id: "ap-2-5",
+                type: "qcm",
+                prompt: "Quelle condition de validité limite l'application de la loi de Beer-Lambert A = ε · ℓ · c ?",
+                choices: [
+                  "La solution doit être diluée (en pratique c ≲ 10<sup>−2</sup> mol·L<sup>−1</sup>)",
+                  "La température doit obligatoirement être de 0 °C",
+                  "La solution doit contenir exclusivement des ions Na<sup>+</sup>",
+                  "L'absorbance doit être supérieure à 3"
+                ],
+                answer: 0,
+                hint: "À forte concentration, les interactions entre molécules brisent la proportionnalité.",
+                explanation: "La loi de Beer-Lambert n'est linéaire que pour des solutions suffisamment diluées (généralement A &lt; 1,5 à 2)."
+              },
+              {
+                id: "ap-2-6",
+                type: "calc",
+                prompt: "Un échantillon de n = 0,25 mol de gaz occupe un volume V = 6,0 L. Calcule le volume molaire V<sub>m</sub> (en <b>L·mol<sup>−1</sup></b>).",
+                answer: 24.0,
+                tolerance: 0.2,
+                unit: "L/mol",
+                hint: "Utilise V<sub>m</sub> = V / n.",
+                explanation: "V<sub>m</sub> = 6,0 / 0,25 = 24,0 L·mol<sup>−1</sup> (condition habituelle à 20 °C et 1 atm)."
+              },
+              {
+                id: "ap-2-7",
+                type: "qcm",
+                prompt: "Quelles grandeurs figurent sur les axes d'un spectre infrarouge (IR) classique ?",
+                choices: [
+                  "Nombre d'onde σ̃ (cm<sup>−1</sup>) en abscisse et transmittance T (%) en ordonnée",
+                  "Temps (s) en abscisse et pH en ordonnée",
+                  "Concentration (mol·L<sup>−1</sup>) en abscisse et conductivité en ordonnée",
+                  "Masse molaire en abscisse et absorbance en ordonnée"
+                ],
+                answer: 0,
+                hint: "Les bandes d'absorption pointent vers le bas car la transmittance chute.",
+                explanation: "Un spectre IR trace la transmittance T (%) en fonction du nombre d'onde σ̃ = 1/λ (en cm<sup>−1</sup>), souvent gradué de 4 000 à 500 cm<sup>−1</sup>."
+              },
+              {
+                id: "ap-2-8",
+                type: "calc",
+                prompt: "D'après Beer-Lambert, une espèce a ε = 400 L·mol<sup>−1</sup>·cm<sup>−1</sup> dans une cuve de ℓ = 1,0 cm à c = 2,0 × 10<sup>−3</sup> mol·L<sup>−1</sup>. Calcule l'absorbance A.",
+                answer: 0.8,
+                tolerance: 0.02,
+                unit: "",
+                hint: "A = ε × ℓ × c (les unités L·mol<sup>−1</sup>·cm<sup>−1</sup>, cm et mol·L<sup>−1</sup> s'annulent).",
+                explanation: "A = 400 × 1,0 × 0,0020 = 0,80 (sans unité)."
+              },
+              {
+                id: "ap-2-9",
+                type: "match",
+                prompt: "Associe chaque grandeur de la loi des gaz parfaits P·V = n·R·T à son unité SI :",
+                pairs: [
+                  { left: "Pression P", right: "pascal (Pa)" },
+                  { left: "Volume V", right: "mètre cube (m<sup>3</sup>)" },
+                  { left: "Température absolue T", right: "kelvin (K)" },
+                  { left: "Quantité de matière n", right: "mole (mol)" }
+                ],
+                explanation: "Avec ces 4 unités SI, la constante R vaut 8,314 J·mol<sup>−1</sup>·K<sup>−1</sup>."
+              },
+              {
+                id: "ap-2-10",
+                type: "calc",
+                prompt: "Un gaz parfait (n = 0,10 mol) est à T = 300 K dans un récipient de V = 2,0 L (R = 8,31 J·mol<sup>−1</sup>·K<sup>−1</sup>). Calcule sa pression P en <b>kPa</b>.",
+                answer: 124.7,
+                tolerance: 1.0,
+                unit: "kPa",
+                hint: "Convertis d'abord V = 2,0 × 10<sup>−3</sup> m<sup>3</sup>, calcule P = (n·R·T) / V en Pa, puis divise par 1 000.",
+                explanation: "P = (0,10 × 8,31 × 300) / (2,0 × 10<sup>−3</sup>) = 124 650 Pa ≈ 124,7 kPa."
               }
             ]
           },
@@ -1259,7 +1623,7 @@
             id: "ap-s3",
             title: "Boss du chapitre",
             subtitle: "Kohlrausch, conductance & diagnostic IR",
-            xpReward: 70,
+            xpReward: 100,
             questions: [
               {
                 id: "ap-3-1",
@@ -1306,6 +1670,76 @@
                   { left: "V<sub>m</sub> = V / n", right: "Volume molaire d'un gaz (L·mol<sup>−1</sup>)" }
                 ],
                 explanation: "Toutes les méthodes physiques d'analyse sont désormais verrouillées pour le bac blanc !"
+              },
+              {
+                id: "ap-3-5",
+                type: "calc",
+                prompt: "Une solution de chlorure de magnésium MgCl<sub>2</sub> (solide dissous : Mg<sup>2+</sup> + 2 Cl<sup>−</sup>) a une concentration apportée c = 5,0 mol·m<sup>−3</sup>. Quelle est la concentration [Cl<sup>−</sup>] (en <b>mol·m<sup>−3</sup></b>) ?",
+                answer: 10,
+                tolerance: 0.1,
+                unit: "mol/m³",
+                hint: "Chaque mole de MgCl<sub>2</sub> libère 2 moles d'ions Cl<sup>−</sup> !",
+                explanation: "[Cl<sup>−</sup>] = 2 × c = 2 × 5,0 = 10 mol·m<sup>−3</sup>."
+              },
+              {
+                id: "ap-3-6",
+                type: "qcm",
+                prompt: "Quels ions possèdent de loin les conductivités molaires ioniques λ les plus élevées en solution aqueuse ?",
+                choices: [
+                  "Les ions oxonium H<sub>3</sub>O<sup>+</sup> et hydroxyde HO<sup>−</sup>",
+                  "Les ions sodium Na<sup>+</sup> et chlorure Cl<sup>−</sup>",
+                  "Les ions potassium K<sup>+</sup> et sulfate SO<sub>4</sub><sup>2−</sup>",
+                  "Tous les ions ont exactement la même valeur de λ"
+                ],
+                answer: 0,
+                hint: "Ce sont les deux ions propres à l'eau, responsables des fortes pentes en titrage conductimétrique.",
+                explanation: "H<sub>3</sub>O<sup>+</sup> (35 mS·m<sup>2</sup>·mol<sup>−1</sup>) et HO<sup>−</sup> (20 mS·m<sup>2</sup>·mol<sup>−1</sup>) conduisent beaucoup mieux le courant que les autres ions."
+              },
+              {
+                id: "ap-3-7",
+                type: "calc",
+                prompt: "Une cellule de conductimétrie a une constante de cellule k<sub>cell</sub> = 0,010 m. Plongée dans une solution de conductivité σ = 250 mS·m<sup>−1</sup>, calcule la conductance G en <b>mS</b>.",
+                answer: 2.5,
+                tolerance: 0.05,
+                unit: "mS",
+                hint: "Utilise G = k<sub>cell</sub> × σ.",
+                explanation: "G = 0,010 m × 250 mS·m<sup>−1</sup> = 2,5 mS."
+              },
+              {
+                id: "ap-3-8",
+                type: "qcm",
+                prompt: "Un spectre IR montre à la fois une bande <b>très large</b> entre 2 500 et 3 300 cm<sup>−1</sup> et une bande forte vers 1 710 cm<sup>−1</sup>. De quelle famille chimique s'agit-il ?",
+                choices: [
+                  "Un acide carboxylique (groupe –COOH)",
+                  "Un alcane pur",
+                  "Une cétone (C=O seul)",
+                  "Un alcool simple (O–H seul)"
+                ],
+                answer: 0,
+                hint: "Le groupe –COOH combine à la fois une liaison O–H acide et une double liaison C=O.",
+                explanation: "L'association C=O (~1 710 cm<sup>−1</sup>) + très large bande O–H (2 500–3 300 cm<sup>−1</sup>) est la signature d'un acide carboxylique."
+              },
+              {
+                id: "ap-3-9",
+                type: "calc",
+                prompt: "Une solution de KCl a c = 2,0 mmol·L<sup>−1</sup>. On donne λ<sub>K⁺</sub> = 7,4 et λ<sub>Cl⁻</sub> = 7,6 mS·m<sup>2</sup>·mol<sup>−1</sup>. Calcule sa conductivité σ en <b>mS·m<sup>−1</sup></b>.",
+                answer: 30,
+                tolerance: 0.5,
+                unit: "mS/m",
+                hint: "2,0 mmol·L<sup>−1</sup> = 2,0 mol·m<sup>−3</sup>, puis σ = (λ<sub>K⁺</sub> + λ<sub>Cl⁻</sub>) × c.",
+                explanation: "σ = (7,4 + 7,6) × 2,0 = 15,0 × 2,0 = 30 mS·m<sup>−1</sup>."
+              },
+              {
+                id: "ap-3-10",
+                type: "order",
+                prompt: "Ordonne les 4 étapes pour calculer la conductivité σ d'une solution de CaCl<sub>2</sub> de concentration c (en mol·L<sup>−1</sup>) :",
+                steps: [
+                  "Écrire l'équation de dissolution : CaCl<sub>2</sub>(s) → Ca<sup>2+</sup> + 2 Cl<sup>−</sup>",
+                  "Exprimer [Ca<sup>2+</sup>] = c et [Cl<sup>−</sup>] = 2c",
+                  "Convertir les concentrations en mol·m<sup>−3</sup> (× 1 000)",
+                  "Appliquer la loi de Kohlrausch : σ = λ<sub>Ca²⁺</sub>·[Ca<sup>2+</sup>] + λ<sub>Cl⁻</sub>·[Cl<sup>−</sup>]"
+                ],
+                explanation: "La double vérification « coefficient stœchiométrique + conversion mol·m<sup>−3</sup> » évite 95 % des erreurs en conductimétrie !"
               }
             ]
           }
@@ -1350,7 +1784,7 @@
             id: "me-s1",
             title: "Découverte",
             subtitle: "Vecteurs, Frenet & 2e loi",
-            xpReward: 40,
+            xpReward: 60,
             questions: [
               {
                 id: "me-1-1",
@@ -1401,6 +1835,78 @@
                 unit: "kN",
                 hint: "F = m × a en newtons, puis divise par 1000 pour convertir en kN.",
                 explanation: "F = 1000 × 2,5 = 2500 N = 2,5 kN."
+              },
+              {
+                id: "me-1-5",
+                type: "qcm",
+                prompt: "D'après la <b>première loi de Newton</b> (principe d'inertie), dans un référentiel galiléen, si ∑<span class='vec'>F</span><sub>ext</sub> = <span class='vec'>0</span>, quel est le mouvement du centre de masse ?",
+                choices: [
+                  "Il est au repos ou en mouvement rectiligne uniforme",
+                  "Il est nécessairement immobile",
+                  "Il décrit un cercle à vitesse constante",
+                  "Il accélère uniformément"
+                ],
+                answer: 0,
+                hint: "Forces qui se compensent ⇒ accélération nulle ⇒ vecteur vitesse constant.",
+                explanation: "∑<span class='vec'>F</span><sub>ext</sub> = <span class='vec'>0</span> ⇔ <span class='vec'>v</span> = constante (repos si v = 0, ou rectiligne uniforme si v ≠ 0)."
+              },
+              {
+                id: "me-1-6",
+                type: "calc",
+                prompt: "Un cycliste en ligne droite passe de v<sub>1</sub> = 4,0 m·s<sup>−1</sup> à v<sub>2</sub> = 10,0 m·s<sup>−1</sup> en Δt = 3,0 s. Calcule son accélération moyenne <i>a</i> (en <b>m·s<sup>−2</sup></b>).",
+                answer: 2.0,
+                tolerance: 0.05,
+                unit: "m/s²",
+                hint: "a = Δv / Δt = (v<sub>2</sub> − v<sub>1</sub>) / Δt.",
+                explanation: "a = (10,0 − 4,0) / 3,0 = 6,0 / 3,0 = 2,0 m·s<sup>−2</sup>."
+              },
+              {
+                id: "me-1-7",
+                type: "qcm",
+                prompt: "Lors d'un mouvement rectiligne <b>ralenti</b> (freinage), comment sont orientés les vecteurs vitesse <span class='vec'>v</span> et accélération <span class='vec'>a</span> ?",
+                choices: [
+                  "Colinéaires et de sens opposés",
+                  "Colinéaires et de même sens",
+                  "Perpendiculaires",
+                  "Le vecteur accélération est nul"
+                ],
+                answer: 0,
+                hint: "Si le frein s'oppose au déplacement, <span class='vec'>v</span> · <span class='vec'>a</span> &lt; 0.",
+                explanation: "En mouvement rectiligne, <span class='vec'>a</span> est de sens opposé à <span class='vec'>v</span> lorsque la valeur de la vitesse diminue."
+              },
+              {
+                id: "me-1-8",
+                type: "calc",
+                prompt: "Une voiture prend un virage circulaire de rayon R = 25 m à la vitesse constante v = 10 m·s<sup>−1</sup>. Calcule son accélération normale a<sub>n</sub> (en <b>m·s<sup>−2</sup></b>).",
+                answer: 4.0,
+                tolerance: 0.1,
+                unit: "m/s²",
+                hint: "Dans le repère de Frenet : a<sub>n</sub> = v<sup>2</sup> / R.",
+                explanation: "a<sub>n</sub> = 10<sup>2</sup> / 25 = 100 / 25 = 4,0 m·s<sup>−2</sup>."
+              },
+              {
+                id: "me-1-9",
+                type: "qcm",
+                prompt: "D'après la <b>troisième loi de Newton</b> (actions réciproques), si la Terre exerce une force <span class='vec'>F</span><sub>T/S</sub> sur un satellite, quelle force <span class='vec'>F</span><sub>S/T</sub> le satellite exerce-t-il sur la Terre ?",
+                choices: [
+                  "<span class='vec'>F</span><sub>S/T</sub> = −<span class='vec'>F</span><sub>T/S</sub> (même direction, même norme, sens opposé)",
+                  "Une force nulle car le satellite est trop petit",
+                  "La même force dans le même sens",
+                  "Une force proportionnelle à l'inverse de sa masse"
+                ],
+                answer: 0,
+                hint: "Les deux forces forment une paire d'interaction mutuelle.",
+                explanation: "Action et réaction sont toujours simultanées, de même direction, de même intensité et de sens opposés : <span class='vec'>F</span><sub>S/T</sub> = −<span class='vec'>F</span><sub>T/S</sub>."
+              },
+              {
+                id: "me-1-10",
+                type: "calc",
+                prompt: "Une balle de tennis a une masse m = 0,50 kg (on prend g = 9,8 m·s<sup>−2</sup>). Calcule la norme de son poids P (en <b>N</b>).",
+                answer: 4.9,
+                tolerance: 0.05,
+                unit: "N",
+                hint: "P = m × g.",
+                explanation: "P = 0,50 × 9,8 = 4,9 N."
               }
             ]
           },
@@ -1408,7 +1914,7 @@
             id: "me-s2",
             title: "Entraînement Bac",
             subtitle: "Chute libre & projectiles",
-            xpReward: 55,
+            xpReward: 80,
             questions: [
               {
                 id: "me-2-1",
@@ -1455,6 +1961,76 @@
                 unit: "m/s²",
                 hint: "Utilise a<sub>n</sub> = v<sup>2</sup> / R.",
                 explanation: "a<sub>n</sub> = (7000)<sup>2</sup> / (7,0×10<sup>6</sup>) = (49×10<sup>6</sup>) / (7,0×10<sup>6</sup>) = 7,0 m·s<sup>−2</sup>."
+              },
+              {
+                id: "me-2-5",
+                type: "calc",
+                prompt: "Un projectile est lancé avec v<sub>0</sub> = 10 m·s<sup>−1</sup> et un angle α = 60° (cos 60° = 0,50). Calcule sa vitesse horizontale constante v<sub>x</sub> (en <b>m·s<sup>−1</sup></b>).",
+                answer: 5.0,
+                tolerance: 0.1,
+                unit: "m/s",
+                hint: "v<sub>x</sub> = v<sub>0</sub> × cos α.",
+                explanation: "v<sub>x</sub> = 10 × 0,50 = 5,0 m·s<sup>−1</sup> (constante pendant tout le vol sans frottement)."
+              },
+              {
+                id: "me-2-6",
+                type: "qcm",
+                prompt: "Dans le vide (chute libre parfaite), on lâche en même temps une boule de pétanque (700 g) et une plume (2 g) d'une même hauteur. Que se passe-t-il ?",
+                choices: [
+                  "Elles touchent le sol exactement en même temps",
+                  "La boule arrive 350 fois plus vite",
+                  "La plume ne tombe pas",
+                  "La boule arrive toujours 2 fois plus tôt"
+                ],
+                answer: 0,
+                hint: "Dans m·<span class='vec'>a</span> = m·<span class='vec'>g</span>, la masse m se simplifie !",
+                explanation: "En chute libre, <span class='vec'>a</span> = <span class='vec'>g</span> est totalement indépendant de la masse : sans frottement de l'air, tous les objets tombent au même rythme."
+              },
+              {
+                id: "me-2-7",
+                type: "calc",
+                prompt: "On lâche une bille sans vitesse initiale en chute libre (g = 10 m·s<sup>−2</sup>). Quelle distance <i>d</i> (en <b>m</b>) parcourt-elle au bout de t = 3,0 s ?",
+                answer: 45,
+                tolerance: 0.5,
+                unit: "m",
+                hint: "d = ½ · g · t<sup>2</sup>.",
+                explanation: "d = 0,5 × 10 × 3,0<sup>2</sup> = 5 × 9 = 45 m."
+              },
+              {
+                id: "me-2-8",
+                type: "qcm",
+                prompt: "Comment obtient-on l'équation de la trajectoire y(x) à partir des équations horaires x(t) et y(t) d'un projectile ?",
+                choices: [
+                  "On isole t dans x(t) puis on remplace t dans y(t)",
+                  "On dérive y(t) par rapport à x(t)",
+                  "On additionne x(t) et y(t)",
+                  "On pose g = 0 dans y(t)"
+                ],
+                answer: 0,
+                hint: "La trajectoire relie y à x sans le paramètre temps t.",
+                explanation: "On élimine le temps : t = x / (v<sub>0</sub> cos α), puis on substitue dans y(t) pour obtenir une parabole."
+              },
+              {
+                id: "me-2-9",
+                type: "match",
+                prompt: "Associe chaque vecteur d'un tir parabolique (axe Oy vers le haut, départ à l'origine) à ses coordonnées :",
+                pairs: [
+                  { left: "Accélération <span class='vec'>a</span>(t)", right: "(0 ; −g)" },
+                  { left: "Vitesse initiale <span class='vec'>v</span><sub>0</sub>", right: "(v<sub>0</sub> cos α ; v<sub>0</sub> sin α)" },
+                  { left: "Vitesse <span class='vec'>v</span>(t)", right: "(v<sub>0</sub> cos α ; −gt + v<sub>0</sub> sin α)" },
+                  { left: "Position <span class='vec'>OM</span>(t)", right: "((v<sub>0</sub> cos α)t ; −½gt<sup>2</sup> + (v<sub>0</sub> sin α)t)" }
+                ],
+                explanation: "Vérifie toujours en dérivant <span class='vec'>OM</span>(t) pour retrouver <span class='vec'>v</span>(t), puis en dérivant <span class='vec'>v</span>(t) pour retrouver <span class='vec'>a</span>(t) !"
+              },
+              {
+                id: "me-2-10",
+                type: "calc",
+                prompt: "Un ballon tiré depuis le sol (y<sub>0</sub> = 0) atteint son sommet à t<sub>S</sub> = 1,2 s. Par symétrie de la parabole, à quel instant t<sub>impact</sub> (en <b>s</b>) retombe-t-il au sol ?",
+                answer: 2.4,
+                tolerance: 0.05,
+                unit: "s",
+                hint: "Depuis y<sub>0</sub> = 0, la durée de descente égale la durée de montée.",
+                explanation: "t<sub>impact</sub> = 2 × t<sub>S</sub> = 2 × 1,2 = 2,4 s."
               }
             ]
           },
@@ -1462,7 +2038,7 @@
             id: "me-s3",
             title: "Boss du chapitre",
             subtitle: "Hauteur maximale, dérivation & synthèse",
-            xpReward: 70,
+            xpReward: 100,
             questions: [
               {
                 id: "me-3-1",
@@ -1509,6 +2085,78 @@
                   { left: "Conditions initiales (t = 0)", right: "Fixent les constantes d'intégration" }
                 ],
                 explanation: "Tu as maintenant tous les réflexes de mécanique du 1er trimestre. Quarky est fier de toi !"
+              },
+              {
+                id: "me-3-5",
+                type: "calc",
+                prompt: "La position d'un chariot suit x(t) = 2t<sup>2</sup> + 5t − 3 (en m). Calcule son accélération constante a<sub>x</sub> (en <b>m·s<sup>−2</sup></b>).",
+                answer: 4.0,
+                tolerance: 0.05,
+                unit: "m/s²",
+                hint: "Dérive deux fois : v<sub>x</sub> = dx/dt puis a<sub>x</sub> = dv<sub>x</sub>/dt.",
+                explanation: "v<sub>x</sub>(t) = 4t + 5, donc a<sub>x</sub>(t) = 4,0 m·s<sup>−2</sup>."
+              },
+              {
+                id: "me-3-6",
+                type: "qcm",
+                prompt: "Un skieur glisse <b>sans frottement</b> sur une pente inclinée d'un angle β (axe Ox vers le bas de la pente). Que vaut son accélération a<sub>x</sub> ?",
+                choices: [
+                  "a<sub>x</sub> = g · sin β",
+                  "a<sub>x</sub> = g · cos β",
+                  "a<sub>x</sub> = g",
+                  "a<sub>x</sub> = m · g · sin β"
+                ],
+                answer: 0,
+                hint: "La composante du poids parallèle à la pente utilise le sinus (car elle s'annule si β = 0°).",
+                explanation: "La réaction normale R est perpendiculaire à la pente (R<sub>x</sub> = 0) et P<sub>x</sub> = m·g·sin β ⇒ a<sub>x</sub> = g·sin β."
+              },
+              {
+                id: "me-3-7",
+                type: "calc",
+                prompt: "Un palet glisse sans frottement sur un plan incliné d'angle β = 30° (sin 30° = 0,50 ; g = 9,8 m·s<sup>−2</sup>). Calcule son accélération <i>a</i> (en <b>m·s<sup>−2</sup></b>).",
+                answer: 4.9,
+                tolerance: 0.1,
+                unit: "m/s²",
+                hint: "a = g × sin(30°).",
+                explanation: "a = 9,8 × 0,50 = 4,9 m·s<sup>−2</sup>."
+              },
+              {
+                id: "me-3-8",
+                type: "qcm",
+                prompt: "Pour un lancer depuis le sol (y<sub>0</sub> = 0, sans frottement) à vitesse v<sub>0</sub> donnée, quel angle α maximise la portée horizontale ?",
+                choices: [
+                  "α = 45°",
+                  "α = 30°",
+                  "α = 60°",
+                  "α = 90°"
+                ],
+                answer: 0,
+                hint: "La portée vaut x<sub>max</sub> = (v<sub>0</sub><sup>2</sup> · sin(2α)) / g.",
+                explanation: "sin(2α) est maximal (= 1) quand 2α = 90°, soit α = 45° !"
+              },
+              {
+                id: "me-3-9",
+                type: "calc",
+                prompt: "Un projectile a une vitesse horizontale constante v<sub>0x</sub> = 15 m·s<sup>−1</sup> et retombe au sol après t<sub>impact</sub> = 2,0 s. Calcule sa portée horizontale x<sub>max</sub> (en <b>m</b>).",
+                answer: 30,
+                tolerance: 0.5,
+                unit: "m",
+                hint: "x<sub>max</sub> = v<sub>0x</sub> × t<sub>impact</sub>.",
+                explanation: "x<sub>max</sub> = 15 × 2,0 = 30 m."
+              },
+              {
+                id: "me-3-10",
+                type: "qcm",
+                prompt: "Une particule de charge q &gt; 0 et de masse m se déplace dans un champ électrostatique uniforme <span class='vec'>E</span> (son poids est négligé). Quel est son vecteur accélération ?",
+                choices: [
+                  "<span class='vec'>a</span> = (q / m) · <span class='vec'>E</span>",
+                  "<span class='vec'>a</span> = (m / q) · <span class='vec'>E</span>",
+                  "<span class='vec'>a</span> = q · m · <span class='vec'>E</span>",
+                  "<span class='vec'>a</span> = <span class='vec'>0</span>"
+                ],
+                answer: 0,
+                hint: "Force électrique : <span class='vec'>F</span> = q · <span class='vec'>E</span>, puis applique m·<span class='vec'>a</span> = <span class='vec'>F</span>.",
+                explanation: "Par la 2e loi de Newton : m·<span class='vec'>a</span> = q·<span class='vec'>E</span> ⇒ <span class='vec'>a</span> = (q/m)·<span class='vec'>E</span> (accélération constante !)."
               }
             ]
           }
@@ -1553,7 +2201,7 @@
             id: "ke-s1",
             title: "Découverte",
             subtitle: "Les 3 lois de Kepler",
-            xpReward: 40,
+            xpReward: 60,
             questions: [
               {
                 id: "ke-1-1",
@@ -1604,6 +2252,82 @@
                 answer: 0,
                 hint: "Pour balayer la même aire en une même durée quand le rayon est plus court, il faut parcourir un plus grand arc !",
                 explanation: "Plus la planète est proche du Soleil (périhélie), plus sa vitesse orbitale est élevée."
+              },
+              {
+                id: "ke-1-5",
+                type: "qcm",
+                prompt: "Dans quel référentiel énonce-t-on les lois de Kepler pour étudier le mouvement des planètes du Système solaire ?",
+                choices: [
+                  "Le référentiel héliocentrique",
+                  "Le référentiel terrestre",
+                  "Le référentiel géocentrique",
+                  "Un référentiel lié à la Lune"
+                ],
+                answer: 0,
+                hint: "Son origine est le centre du Soleil et ses axes pointent vers trois étoiles lointaines.",
+                explanation: "Le référentiel héliocentrique est supposé galiléen pour étudier le mouvement des planètes autour du Soleil."
+              },
+              {
+                id: "ke-1-6",
+                type: "qcm",
+                prompt: "Dans la troisième loi de Kepler T<sup>2</sup> / a<sup>3</sup> = constante, que représente la grandeur <i>a</i> ?",
+                choices: [
+                  "Le demi-grand axe de l'ellipse",
+                  "L'accélération tangentielle de la planète",
+                  "L'altitude minimale de l'orbite",
+                  "La circonférence totale de la trajectoire"
+                ],
+                answer: 0,
+                hint: "Pour une orbite circulaire, a est tout simplement égal au rayon r.",
+                explanation: "a désigne le demi-grand axe de l'ellipse orbitale (exprimé en mètres dans le Système International)."
+              },
+              {
+                id: "ke-1-7",
+                type: "calc",
+                prompt: "La station spatiale ISS évolue à h = 400 km d'altitude autour de la Terre (R<sub>T</sub> = 6 370 km). Calcule son rayon orbital r (en <b>km</b>).",
+                answer: 6770,
+                tolerance: 5,
+                unit: "km",
+                hint: "r = R<sub>T</sub> + h.",
+                explanation: "r = 6 370 + 400 = 6 770 km."
+              },
+              {
+                id: "ke-1-8",
+                type: "qcm",
+                prompt: "Lorsqu'un satellite décrit une orbite parfaitement <b>circulaire</b> autour de la Terre, que peut-on dire de la norme de sa vitesse ?",
+                choices: [
+                  "Elle est constante : le mouvement est circulaire uniforme",
+                  "Elle augmente à chaque demi-tour",
+                  "Elle est nulle à l'équateur",
+                  "Elle varie selon la masse du satellite"
+                ],
+                answer: 0,
+                hint: "La distance r au centre de la Terre reste constante tout au long de l'orbite.",
+                explanation: "D'après la 2e loi de Kepler (ou v = √(GM/r)), un rayon constant implique une valeur de vitesse constante."
+              },
+              {
+                id: "ke-1-9",
+                type: "qcm",
+                prompt: "Quelle est l'orientation du vecteur force gravitationnelle <span class='vec'>F</span><sub>T/S</sub> exercée par la Terre sur un satellite ?",
+                choices: [
+                  "Radiale et dirigée vers le centre de la Terre (centripète)",
+                  "Tangente à la trajectoire dans le sens du mouvement",
+                  "Dirigée vers l'extérieur de l'orbite (centrifuge)",
+                  "Perpendiculaire au plan orbital"
+                ],
+                answer: 0,
+                hint: "La gravitation est toujours une force d'attraction vers le centre de l'astre.",
+                explanation: "La force gravitationnelle est centripète : elle est portée par le rayon et dirigée vers le centre de la Terre."
+              },
+              {
+                id: "ke-1-10",
+                type: "calc",
+                prompt: "Un satellite basse orbite a une période de révolution T = 1,5 h. Convertis cette période en <b>secondes (s)</b>.",
+                answer: 5400,
+                tolerance: 5,
+                unit: "s",
+                hint: "1 h = 3 600 s.",
+                explanation: "T = 1,5 × 3 600 = 5 400 s."
               }
             ]
           },
@@ -1611,7 +2335,7 @@
             id: "ke-s2",
             title: "Entraînement Bac",
             subtitle: "Période, 3e loi & géostationnaire",
-            xpReward: 55,
+            xpReward: 80,
             questions: [
               {
                 id: "ke-2-1",
@@ -1658,6 +2382,80 @@
                 answer: 0,
                 hint: "La vitesse et la période d'un satellite dépendent-elles de sa propre masse m ?",
                 explanation: "La masse m du satellite se simplifie dans la 2e loi de Newton ! Seules l'orbite équatoriale circulaire, le sens de rotation et T = T<sub>sid</sub> comptent."
+              },
+              {
+                id: "ke-2-5",
+                type: "qcm",
+                prompt: "Lorsque le rayon orbital <i>r</i> d'un satellite circulaire autour de la Terre augmente, comment évoluent sa vitesse v et sa période T ?",
+                choices: [
+                  "v diminue et T augmente",
+                  "v augmente et T diminue",
+                  "v et T augmentent toutes les deux",
+                  "v et T restent constantes"
+                ],
+                answer: 0,
+                hint: "Regarde v = √(GM/r) et T = 2π√(r<sup>3</sup>/(GM)).",
+                explanation: "Plus un satellite est éloigné de la Terre, plus il tourne lentement (v ∝ 1/√r) et plus son tour complet est long (T ∝ r<sup>3/2</sup>)."
+              },
+              {
+                id: "ke-2-6",
+                type: "calc",
+                prompt: "Une planète tourne autour d'une étoile de même masse que le Soleil à a = 9,0 UA (pour la Terre : a<sub>T</sub> = 1,0 UA et T<sub>T</sub> = 1,0 an). Calcule sa période T (en <b>ans</b>).",
+                answer: 27,
+                tolerance: 0.2,
+                unit: "ans",
+                hint: "T<sup>2</sup> = a<sup>3</sup> = 9<sup>3</sup> = 729 (ou T = (√9)<sup>3</sup> = 3<sup>3</sup>).",
+                explanation: "Par la 3e loi de Kepler : T = √(9<sup>3</sup>) = 3<sup>3</sup> = 27 ans !"
+              },
+              {
+                id: "ke-2-7",
+                type: "qcm",
+                prompt: "Quel est l'ordre de grandeur de l'altitude <i>h</i> d'un satellite géostationnaire au-dessus de la Terre ?",
+                choices: [
+                  "Environ 36 000 km",
+                  "Environ 400 km",
+                  "Environ 6 400 km",
+                  "Environ 384 000 km"
+                ],
+                answer: 0,
+                hint: "400 km c'est l'ISS, 384 000 km c'est la Lune.",
+                explanation: "Le rayon orbital géostationnaire vaut ≈ 42 200 km, donc l'altitude vaut h = r − R<sub>T</sub> ≈ 35 800 km (≈ 36 000 km)."
+              },
+              {
+                id: "ke-2-8",
+                type: "calc",
+                prompt: "Un satellite parcourt une orbite circulaire de périmètre 2πr = 4,5 × 10<sup>7</sup> m en T = 6 000 s. Calcule sa vitesse orbitale v (en <b>m·s<sup>−1</sup></b>).",
+                answer: 7500,
+                tolerance: 20,
+                unit: "m/s",
+                hint: "v = périmètre / T.",
+                explanation: "v = (4,5 × 10<sup>7</sup>) / 6 000 = 7 500 m·s<sup>−1</sup> (soit 7,5 km·s<sup>−1</sup>)."
+              },
+              {
+                id: "ke-2-9",
+                type: "match",
+                prompt: "Relie chaque terme d'astronomie à sa définition exacte :",
+                pairs: [
+                  { left: "Périhélie", right: "Point de l'orbite le plus proche du Soleil" },
+                  { left: "Aphélie", right: "Point de l'orbite le plus éloigné du Soleil" },
+                  { left: "Périgée", right: "Point de l'orbite le plus proche de la Terre" },
+                  { left: "Jour sidéral (≈ 23 h 56 min)", right: "Période de rotation de la Terre sur elle-même" }
+                ],
+                explanation: "« Hélie » renvoie au Soleil (Hélios) et « gée » renvoie à la Terre (Gê)."
+              },
+              {
+                id: "ke-2-10",
+                type: "qcm",
+                prompt: "Quel référentiel est le mieux adapté pour étudier le mouvement d'un satellite artificiel autour de la Terre (ou de la Lune) ?",
+                choices: [
+                  "Le référentiel géocentrique",
+                  "Le référentiel héliocentrique",
+                  "Le référentiel lié à la voiture sur l'autoroute",
+                  "Le référentiel centré sur Mars"
+                ],
+                answer: 0,
+                hint: "Son origine est le centre de la Terre.",
+                explanation: "Pour les satellites de la Terre, on utilise le référentiel géocentrique, centré sur la Terre et muni d'axes vers trois étoiles fixes."
               }
             ]
           },
@@ -1665,7 +2463,7 @@
             id: "ke-s3",
             title: "Boss du chapitre",
             subtitle: "Vitesse orbitale, champ & synthèse",
-            xpReward: 70,
+            xpReward: 100,
             questions: [
               {
                 id: "ke-3-1",
@@ -1712,6 +2510,76 @@
                   { left: "Satellite géostationnaire", right: "Fixe au-dessus d'un point de l'équateur" }
                 ],
                 explanation: "Tu maîtrises désormais les lois de Kepler sur le bout des doigts pour le bac blanc !"
+              },
+              {
+                id: "ke-3-5",
+                type: "qcm",
+                prompt: "À partir de la 3e loi de Kepler T<sup>2</sup> / a<sup>3</sup> = 4π<sup>2</sup> / (G·M), comment isole-t-on la masse <i>M</i> de l'astre attracteur ?",
+                choices: [
+                  "M = (4π<sup>2</sup> · a<sup>3</sup>) / (G · T<sup>2</sup>)",
+                  "M = (4π<sup>2</sup> · T<sup>2</sup>) / (G · a<sup>3</sup>)",
+                  "M = (G · T<sup>2</sup>) / (4π<sup>2</sup> · a<sup>3</sup>)",
+                  "M = (4π<sup>2</sup> · a<sup>2</sup>) / (G · T<sup>3</sup>)"
+                ],
+                answer: 0,
+                hint: "Multiplie les deux côtés par M·a<sup>3</sup> puis divise par T<sup>2</sup>.",
+                explanation: "C'est cette formule qui permet de « peser » le Soleil, Jupiter ou même le trou noir central de notre galaxie !"
+              },
+              {
+                id: "ke-3-6",
+                type: "calc",
+                prompt: "On prend G·M<sub>T</sub> = 4,0 × 10<sup>14</sup> m<sup>3</sup>·s<sup>−2</sup>. Calcule la vitesse orbitale v (en <b>km·s<sup>−1</sup></b>) d'un satellite à r = 1,0 × 10<sup>8</sup> m du centre de la Terre.",
+                answer: 2.0,
+                tolerance: 0.05,
+                unit: "km/s",
+                hint: "v = √(G·M<sub>T</sub> / r) en m·s<sup>−1</sup>, puis divise par 1 000.",
+                explanation: "v = √((4,0×10<sup>14</sup>) / 10<sup>8</sup>) = √(4,0×10<sup>6</sup>) = 2 000 m·s<sup>−1</sup> = 2,0 km·s<sup>−1</sup>."
+              },
+              {
+                id: "ke-3-7",
+                type: "calc",
+                prompt: "Deux satellites tournent autour de Mars : le rayon de S<sub>2</sub> vaut r<sub>2</sub> = 4 · r<sub>1</sub>. Sachant que T<sub>1</sub> = 2,0 h, calcule T<sub>2</sub> (en <b>heures</b>).",
+                answer: 16,
+                tolerance: 0.2,
+                unit: "h",
+                hint: "(T<sub>2</sub> / T<sub>1</sub>)<sup>2</sup> = (r<sub>2</sub> / r<sub>1</sub>)<sup>3</sup> = 4<sup>3</sup> = 64 ⇒ T<sub>2</sub> = 8 · T<sub>1</sub>.",
+                explanation: "T<sub>2</sub> = √64 × T<sub>1</sub> = 8 × 2,0 = 16 h."
+              },
+              {
+                id: "ke-3-8",
+                type: "qcm",
+                prompt: "Si on multiplie par <b>4</b> le rayon orbital <i>r</i> d'un satellite en orbite circulaire, comment change sa vitesse v = √(GM/r) ?",
+                choices: [
+                  "Elle est divisée par 2",
+                  "Elle est divisée par 4",
+                  "Elle est multipliée par 2",
+                  "Elle est inchangée"
+                ],
+                answer: 0,
+                hint: "Que vaut √(1/4) ?",
+                explanation: "v' = √(GM / (4r)) = (1/2) √(GM/r) = v / 2."
+              },
+              {
+                id: "ke-3-9",
+                type: "calc",
+                prompt: "Une planète a un rayon R = 5,0 × 10<sup>6</sup> m et G·M = 2,5 × 10<sup>14</sup> m<sup>3</sup>·s<sup>−2</sup>. Calcule l'intensité de pesanteur g<sub>0</sub> = G·M / R<sup>2</sup> à sa surface (en <b>m·s<sup>−2</sup></b>).",
+                answer: 10,
+                tolerance: 0.1,
+                unit: "m/s²",
+                hint: "R<sup>2</sup> = (5,0 × 10<sup>6</sup>)<sup>2</sup> = 25 × 10<sup>12</sup> = 2,5 × 10<sup>13</sup> m<sup>2</sup>.",
+                explanation: "g<sub>0</sub> = (2,5 × 10<sup>14</sup>) / (2,5 × 10<sup>13</sup>) = 10 m·s<sup>−2</sup>."
+              },
+              {
+                id: "ke-3-10",
+                type: "order",
+                prompt: "Ordonne les 4 étapes pour déterminer la masse M<sub>J</sub> de Jupiter à partir des orbites (T, a) de ses lunes :",
+                steps: [
+                  "Convertir les périodes T en secondes et les demi-grands axes a en mètres",
+                  "Tracer T<sup>2</sup> en fonction de a<sup>3</sup> pour vérifier la proportionnalité",
+                  "Déterminer le coefficient directeur k = T<sup>2</sup> / a<sup>3</sup> de la droite",
+                  "Calculer M<sub>J</sub> = 4π<sup>2</sup> / (G · k)"
+                ],
+                explanation: "Cette méthode graphique exploitant la 3e loi de Kepler est un grand classique des sujets de bac !"
               }
             ]
           }
@@ -1832,7 +2700,8 @@
     // 5. ÉTAT & PERSISTANCE (localStorage sécurisé)
     // =========================================================================
     const STORAGE_KEY = "physiquest_v1";
-    const APP_VERSION = "v5";
+    const APP_VERSION = "v6";
+    const STAGE_PASS_RATIO = 0.6; // 6/10 minimum pour valider une étape et débloquer la suivante
 
     function todayISO() {
       const d = new Date();
@@ -1845,6 +2714,7 @@
         streak: 0,
         lastPlayDate: null,
         completedStages: {},
+        stageScale: 10,
         mistakes: [],
         badges: [],
         bestSprint: 0,
@@ -1991,7 +2861,10 @@
         const validBadgeIds = new Set(BADGES.map((b) => b.id));
         merged.mistakes = Array.isArray(merged.mistakes) ? merged.mistakes.filter((id) => validQuestionIds.has(id)) : [];
         const cleanStages = {};
-        if (merged.completedStages && typeof merged.completedStages === "object") {
+        if (parsed.stageScale !== 10) {
+          // Passage des étapes de 4 à 10 questions : on repart sur une progression propre (XP, série et badges conservés)
+          merged.stageScale = 10;
+        } else if (merged.completedStages && typeof merged.completedStages === "object") {
           Object.keys(merged.completedStages).forEach((k) => {
             if (validStageIds.has(k)) cleanStages[k] = merged.completedStages[k];
           });
@@ -2317,14 +3190,37 @@
       renderPathView();
     }
 
-    function renderStars(score) {
+    function goToWorld(idx) {
+      activeWorldIndex = (idx + MODULES.length) % MODULES.length;
+      navigate("path");
+    }
+
+    function renderStars(score, total) {
       if (score === undefined) return "";
-      const filled = score >= 4 ? 3 : score >= 3 ? 2 : score >= 1 ? 1 : 0;
+      const denom = total || 10;
+      const ratio = denom > 0 ? score / denom : 0;
+      const filled = ratio >= 0.9 ? 3 : ratio >= 0.7 ? 2 : ratio >= STAGE_PASS_RATIO ? 1 : 0;
       let out = "";
       for (let i = 0; i < 3; i++) {
         out += i < filled ? `<span style="color:#facc15;">★</span>` : `<span style="opacity:0.35;">★</span>`;
       }
       return `<div class="map-stars" aria-label="${filled} étoile(s) sur 3">${out}</div>`;
+    }
+
+    function isStageUnlocked(mod, idx) {
+      if (idx <= 0) return true;
+      return state.completedStages[mod.stages[idx - 1].id] !== undefined;
+    }
+
+    function lockedStageNotice(stageIdx) {
+      const mod = MODULES[activeWorldIndex] || MODULES[0];
+      const prevStage = mod.stages[Math.max(0, stageIdx - 1)];
+      const minPass = Math.ceil((prevStage ? prevStage.questions.length : 10) * STAGE_PASS_RATIO);
+      setBanner(
+        "encourage",
+        `🔒 Termine d'abord l'étape <b>${stageIdx}. ${prevStage ? prevStage.title : ""}</b> (<b>${minPass}/10</b> minimum) pour débloquer l'étape suivante !`
+      );
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function worldDecorSvg(decor, color) {
@@ -2502,24 +3398,29 @@
             ${mod.stages.map((st, idx) => {
               const score = state.completedStages[st.id];
               const isDone = score !== undefined;
-              const isCurrent = idx === nextIdx;
+              const unlocked = isStageUnlocked(mod, idx);
+              const isCurrent = unlocked && idx === nextIdx;
               const isBoss = idx === 2;
-              const nodeBg = isDone ? "#10b981" : isCurrent ? w.pathColor : "var(--card, var(--pq-card))";
+              const totalQ = st.questions.length;
+              const nodeBg = isDone ? "#10b981" : isCurrent ? w.pathColor : unlocked ? "var(--card, var(--pq-card))" : "rgba(148,163,184,0.28)";
               const nodeBorderBottom = isDone ? "#047857" : isCurrent ? "rgba(15,23,42,0.28)" : "var(--border, var(--pq-border))";
-              const icon = isDone ? (isBoss ? "🏆" : "✅") : isBoss ? "👑" : idx === 1 ? "📘" : "🌱";
+              const icon = isDone ? (isBoss ? "🏆" : "✅") : !unlocked ? "🔒" : isBoss ? "👑" : idx === 1 ? "📘" : "🌱";
               const pos = nodePos[idx + 1];
+              const clickAttr = unlocked ? `startStage('${mod.id}', '${st.id}')` : `lockedStageNotice(${idx})`;
+              const lockOpacity = unlocked ? "" : "opacity:0.62;";
+              const badgeLabel = isDone ? `${score}/${totalQ}` : unlocked ? `${totalQ} q. · +${st.xpReward} XP` : `Valider l'étape ${idx} (6/10)`;
 
               if (isBoss) {
                 return `
-                  <div class="map-node-wrap" style="left:${pos.x};top:${pos.y};">
-                    <button onclick="startStage('${mod.id}', '${st.id}')" class="map-node-btn is-boss" style="background:${nodeBg};border-bottom-color:${nodeBorderBottom};color:${w.pathColor};" aria-label="Étape 3 : ${st.title}">
+                  <div class="map-node-wrap" style="left:${pos.x};top:${pos.y};${lockOpacity}">
+                    <button onclick="${clickAttr}" class="map-node-btn is-boss" style="background:${nodeBg};border-bottom-color:${nodeBorderBottom};color:${w.pathColor};" aria-label="Étape 3 : ${st.title}${unlocked ? "" : " (verrouillée)"}">
                       ${isCurrent ? `<span class="node-current-ring is-boss"></span>` : ""}
                       <span>${icon}</span>
                     </button>
-                    ${renderStars(score)}
-                    <button onclick="startStage('${mod.id}', '${st.id}')" class="mt-1 px-3 py-1 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-sm text-center">
+                    ${renderStars(score, totalQ)}
+                    <button onclick="${clickAttr}" class="mt-1 px-3 py-1 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-sm text-center">
                       <div class="text-xs font-black text-[var(--foreground)] whitespace-nowrap">3. ${st.title}</div>
-                      <div class="text-xs font-extrabold tabular-nums" style="color:${isDone ? "#059669" : w.pathColor};">${isDone ? score + "/4 réussi" : "+" + st.xpReward + " XP"}</div>
+                      <div class="text-xs font-extrabold tabular-nums" style="color:${isDone ? "#059669" : unlocked ? w.pathColor : "var(--muted-foreground, var(--pq-muted))"};">${isDone ? score + "/" + totalQ + " réussi" : badgeLabel}</div>
                     </button>
                   </div>
                 `;
@@ -2527,16 +3428,16 @@
 
               const labelSide = idx === 0 ? "on-right" : "on-left";
               return `
-                <div class="map-node-wrap" style="left:${pos.x};top:${pos.y};">
-                  <button onclick="startStage('${mod.id}', '${st.id}')" class="map-node-btn" style="background:${nodeBg};border-bottom-color:${nodeBorderBottom};color:${w.pathColor};" aria-label="Étape ${idx + 1} : ${st.title}">
+                <div class="map-node-wrap" style="left:${pos.x};top:${pos.y};${lockOpacity}">
+                  <button onclick="${clickAttr}" class="map-node-btn" style="background:${nodeBg};border-bottom-color:${nodeBorderBottom};color:${w.pathColor};" aria-label="Étape ${idx + 1} : ${st.title}${unlocked ? "" : " (verrouillée)"}">
                     ${isCurrent ? `<span class="node-current-ring"></span>` : ""}
                     <span>${icon}</span>
                   </button>
-                  ${renderStars(score)}
-                  <button onclick="startStage('${mod.id}', '${st.id}')" class="map-node-label ${labelSide}">
+                  ${renderStars(score, totalQ)}
+                  <button onclick="${clickAttr}" class="map-node-label ${labelSide}">
                     <div class="text-xs font-black text-[var(--foreground)] leading-tight">${idx + 1}. ${st.title}</div>
                     <div class="text-xs text-[var(--muted-foreground)] leading-tight mt-0.5 truncate">${st.subtitle}</div>
-                    <div class="text-xs font-black mt-0.5 tabular-nums" style="color:${isDone ? "#059669" : w.pathColor};">${isDone ? score + "/4" : "+" + st.xpReward + " XP"}</div>
+                    <div class="text-xs font-black mt-0.5 tabular-nums" style="color:${isDone ? "#059669" : unlocked ? w.pathColor : "var(--muted-foreground, var(--pq-muted))"};">${badgeLabel}</div>
                   </button>
                 </div>
               `;
@@ -2758,7 +3659,15 @@
     // =========================================================================
     function startStage(modId, stageId) {
       const mod = MODULES.find((m) => m.id === modId);
-      const st = mod.stages.find((s) => s.id === stageId);
+      const stageIdx = mod ? mod.stages.findIndex((s) => s.id === stageId) : -1;
+      if (!mod || stageIdx === -1) return;
+      if (!isStageUnlocked(mod, stageIdx)) {
+        activeWorldIndex = MODULES.findIndex((m) => m.id === modId);
+        navigate("path");
+        lockedStageNotice(stageIdx);
+        return;
+      }
+      const st = mod.stages[stageIdx];
       stopTimer();
       sessionCombo = 0;
       session = {
@@ -2766,6 +3675,7 @@
         title: `${mod.shortTitle} · ${st.title}`,
         moduleId: mod.id,
         stageId: st.id,
+        stageIdx,
         xpReward: st.xpReward,
         questions: st.questions.map((q) => ({ ...q, moduleId: mod.id, moduleTitle: mod.shortTitle })),
         index: 0,
@@ -2774,7 +3684,7 @@
         hintShown: false,
         byModule: {},
         quarkyMood: "idle",
-        quarkyText: `Étape « ${st.title} » lancée ! Prends le temps de bien lire les unités.`
+        quarkyText: `Étape « ${st.title} » (10 questions) lancée ! Objectif : 6/10 minimum pour débloquer la suite.`
       };
       document.getElementById("quarky-banner").classList.add("hidden");
       updateNavStyles();
@@ -3207,33 +4117,62 @@
       const total = session.questions.length;
       const score = session.correct;
       const ratio = total > 0 ? score / total : 0;
-
-      if (session.mode === "stage") {
-        const prev = state.completedStages[session.stageId];
-        if (prev === undefined || score > prev) state.completedStages[session.stageId] = score;
-        addXP(session.xpReward);
-        checkAndUnlockBadges();
-        if (ratio >= 0.75) { launchConfetti(80); playSound("win"); }
-      } else if (session.mode === "bacblanc") {
-        const grade = Math.round((score / total) * 20 * 2) / 2;
-        if (grade > state.bestBacBlanc) state.bestBacBlanc = grade;
-        addXP(60 + score * 5);
-        checkAndUnlockBadges();
-        if (grade >= 12) { launchConfetti(90); playSound("win"); }
-      } else {
-        checkAndUnlockBadges();
-        if (ratio >= 0.75) { launchConfetti(60); playSound("win"); }
-      }
-      saveState();
-      updateHeaderStats();
+      const passMin = Math.ceil(total * STAGE_PASS_RATIO);
+      let stagePassed = true;
+      let actionButtons = `
+        <button onclick="navigate('path')" class="btn-duo flex-1 py-2.5 rounded-xl bg-sky-500 text-white font-black text-sm border-b-4 border-sky-700">Retour au parcours</button>
+        <button onclick="startQuickChallenge('sprint')" class="btn-duo flex-1 py-2.5 rounded-xl bg-amber-400 text-slate-900 font-black text-sm border-b-4 border-amber-600">⚡ Sprint Formules</button>
+      `;
 
       let extraBlock = "";
       let headline = `${score} / ${total}`;
       let sub = ratio >= 0.75 ? "Superbe session ! Tu maîtrises le sujet." : "Belle tentative ! Chaque erreur est une future réussite.";
       lastShareText = `PhysiQuest (${session.title}) : ${score}/${total} ! Total : ${state.xp} XP · ${computeReadiness()} % prête pour le Bac Blanc 🚀`;
 
-      if (session.mode === "bacblanc") {
+      if (session.mode === "stage") {
+        stagePassed = score >= passMin;
+        const modIdx = MODULES.findIndex((m) => m.id === session.moduleId);
+        const mod = MODULES[modIdx];
+        const curStageIdx = session.stageIdx !== undefined ? session.stageIdx : (mod ? mod.stages.findIndex((s) => s.id === session.stageId) : 0);
+
+        if (stagePassed) {
+          const prev = state.completedStages[session.stageId];
+          if (prev === undefined || score > prev) state.completedStages[session.stageId] = score;
+          addXP(session.xpReward);
+          checkAndUnlockBadges();
+          if (ratio >= 0.6) { launchConfetti(80); playSound("win"); }
+
+          if (mod && curStageIdx < mod.stages.length - 1) {
+            const nextSt = mod.stages[curStageIdx + 1];
+            sub = `Bravo ! Étape validée (${score}/${total}). L'étape « ${nextSt.title} » est débloquée ! (+${session.xpReward} XP)`;
+            actionButtons = `
+              <button onclick="startStage('${mod.id}', '${nextSt.id}')" class="btn-duo flex-1 py-2.5 rounded-xl bg-emerald-500 text-white font-black text-sm border-b-4 border-emerald-700">Étape suivante →</button>
+              <button onclick="navigate('path')" class="btn-duo flex-1 py-2.5 rounded-xl bg-[var(--background)] border-2 border-b-4 border-[var(--border)] font-black text-sm">Retour au parcours</button>
+            `;
+          } else if (modIdx >= 0 && modIdx < MODULES.length - 1) {
+            const nextMod = MODULES[modIdx + 1];
+            sub = `🏆 Monde « ${mod.world.name} » conquis (${score}/${total}) ! Place au monde suivant ! (+${session.xpReward} XP)`;
+            actionButtons = `
+              <button onclick="goToWorld(${modIdx + 1})" class="btn-duo flex-1 py-2.5 rounded-xl text-white font-black text-sm border-b-4" style="background:${nextMod.world.pathColor};border-bottom-color:rgba(15,23,42,0.28);">Monde suivant →</button>
+              <button onclick="navigate('path')" class="btn-duo flex-1 py-2.5 rounded-xl bg-[var(--background)] border-2 border-b-4 border-[var(--border)] font-black text-sm">Retour au parcours</button>
+            `;
+          } else {
+            sub = `🏆 Incroyable ! Tous les mondes sont conquis (${score}/${total}) ! (+${session.xpReward} XP)`;
+          }
+        } else {
+          checkAndUnlockBadges();
+          sub = `Il faut au moins <b>${passMin}/${total}</b> pour passer à l'étape suivante. Revois tes erreurs dans l'Atelier « Zéro Erreur » puis retente ta chance !`;
+          actionButtons = `
+            <button onclick="startStage('${session.moduleId}', '${session.stageId}')" class="btn-duo flex-1 py-2.5 rounded-xl bg-amber-500 text-white font-black text-sm border-b-4 border-amber-700">↻ Retenter l'étape</button>
+            <button onclick="navigate('path')" class="btn-duo flex-1 py-2.5 rounded-xl bg-[var(--background)] border-2 border-b-4 border-[var(--border)] font-black text-sm">Retour au parcours</button>
+          `;
+        }
+      } else if (session.mode === "bacblanc") {
         const grade = Math.round((score / total) * 20 * 2) / 2;
+        if (grade > state.bestBacBlanc) state.bestBacBlanc = grade;
+        addXP(60 + score * 5);
+        checkAndUnlockBadges();
+        if (grade >= 12) { launchConfetti(90); playSound("win"); }
         headline = `${String(grade).replace(".", ",")} / 20`;
         const mention = grade >= 16 ? "Mention Très Bien ! 🌟" : grade >= 14 ? "Mention Bien ! 👏" : grade >= 12 ? "Mention Assez Bien 👍" : "Bon entraînement, on cible les chapitres fragiles !";
         sub = mention;
@@ -3253,18 +4192,24 @@
             }).join("")}
           </div>
         `;
+      } else {
+        checkAndUnlockBadges();
+        if (ratio >= 0.75) { launchConfetti(60); playSound("win"); }
       }
+      saveState();
+      updateHeaderStats();
+
+      const quarkyEndMood = !stagePassed ? "encourage" : ratio >= 0.75 ? "celebrate" : "happy";
 
       document.getElementById("app-view").innerHTML = `
         <div class="max-w-lg mx-auto bg-[var(--card)] border-2 border-[var(--border)] rounded-3xl p-6 text-center shadow-sm anim-in">
-          <div class="mb-2">${renderQuarky(ratio >= 0.75 ? "celebrate" : "happy", 104)}</div>
+          <div class="mb-2">${renderQuarky(quarkyEndMood, 104)}</div>
           <div class="text-xs font-black uppercase tracking-wider text-cyan-600 mb-1">${session.title}</div>
           <div class="text-4xl font-black text-[var(--foreground)] mb-1 tabular-nums">${headline}</div>
           <p class="text-sm font-medium text-[var(--muted-foreground)] mb-4">${sub}</p>
           ${extraBlock}
           <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
-            <button onclick="navigate('path')" class="btn-duo flex-1 py-2.5 rounded-xl bg-sky-500 text-white font-black text-sm border-b-4 border-sky-700">Retour au parcours</button>
-            <button onclick="startQuickChallenge('sprint')" class="btn-duo flex-1 py-2.5 rounded-xl bg-amber-400 text-slate-900 font-black text-sm border-b-4 border-amber-600">⚡ Sprint Formules</button>
+            ${actionButtons}
           </div>
           <button onclick="shareScore()" class="btn-duo mt-3 w-full py-2.5 rounded-xl bg-emerald-500/15 text-emerald-600 border-2 border-emerald-500/40 font-extrabold text-sm">📤 Partager mon score</button>
           <div id="share-feedback" class="hidden mt-2 text-xs font-bold text-emerald-600"></div>
@@ -3664,6 +4609,8 @@
     Object.assign(window, {
       navigate,
       selectWorld,
+      goToWorld,
+      lockedStageNotice,
       openModuleSheet,
       selectSheet,
       setResetConfirm,
