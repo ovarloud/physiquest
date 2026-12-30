@@ -34,6 +34,7 @@
       background-color: var(--background, var(--pq-bg));
       color: var(--foreground, var(--pq-fg));
       min-height: 100vh;
+      min-height: 100dvh;
       -webkit-font-smoothing: antialiased;
     }
     @media (prefers-color-scheme: dark) {
@@ -69,11 +70,15 @@
       padding-left: env(safe-area-inset-left);
       padding-right: env(safe-area-inset-right);
     }
-    .pq-main {
-      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    main.pq-main {
+      padding-top: 1rem;
+      padding-bottom: calc(136px + env(safe-area-inset-bottom));
     }
     @media (min-width: 640px) {
-      .pq-main { padding-bottom: 56px; }
+      main.pq-main {
+        padding-top: 1.5rem;
+        padding-bottom: 72px;
+      }
     }
 
     /* Barre de navigation basse fixe sur smartphone (< 640px) */
@@ -87,7 +92,7 @@
       align-items: stretch;
       justify-content: space-around;
       gap: 4px;
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      padding: 6px 8px calc(12px + env(safe-area-inset-bottom));
       background-color: var(--card, var(--pq-card));
       border-top: 1px solid var(--border, var(--pq-border));
       box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
@@ -342,7 +347,7 @@
     .h-12 { height: 3rem; }
     .h-full { height: 100%; }
     .min-w-0 { min-width: 0; }
-    .min-h-screen { min-height: 100vh; }
+    .min-h-screen { min-height: 100vh; min-height: 100dvh; }
     .min-h-\[72px\] { min-height: 72px; }
     .max-w-lg { max-width: 32rem; }
     .max-w-xl { max-width: 36rem; }
@@ -858,7 +863,7 @@
   </header>
 
   <!-- Zone principale -->
-  <main class="pq-main max-w-4xl mx-auto px-3 sm:px-5 py-4 sm:py-6">
+  <main class="pq-main max-w-4xl mx-auto px-3 sm:px-5">
     <!-- Bannière discrète d'installation PWA plein écran -->
     <aside id="install-banner" class="install-banner hidden" aria-label="Installer PhysiQuest en plein écran">
       <div id="install-banner-text" class="install-banner-text"></div>
@@ -2700,7 +2705,7 @@
     // 5. ÉTAT & PERSISTANCE (localStorage sécurisé)
     // =========================================================================
     const STORAGE_KEY = "physiquest_v1";
-    const APP_VERSION = "v6";
+    const APP_VERSION = "v7";
     const STAGE_PASS_RATIO = 0.6; // 6/10 minimum pour valider une étape et débloquer la suivante
 
     function todayISO() {
@@ -3180,6 +3185,10 @@
         renderBadgesView();
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function quitSession() {
+      navigate(currentTab || "path");
     }
 
     // ---------- VUE 1 : PARCOURS (CARTE D'AVENTURE À 4 MONDES) ----------
@@ -3931,7 +3940,7 @@
       document.getElementById("app-view").innerHTML = `
         <div class="max-w-2xl mx-auto anim-in">
           <div class="flex items-center gap-3 mb-3">
-            <button onclick="navigate(currentTab)" class="w-9 h-9 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-sm font-black hover:bg-[var(--background)] shrink-0" title="Quitter">✕</button>
+            <button onclick="quitSession()" class="w-11 h-11 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-base font-black hover:bg-[var(--background)] shrink-0" title="Quitter le quiz" aria-label="Quitter et revenir en arrière">✕</button>
             <div class="flex-1 h-3 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
               <div class="h-full bg-gradient-to-r from-emerald-400 to-cyan-500 transition-all duration-300" style="width:${pct}%"></div>
             </div>
@@ -4263,7 +4272,7 @@
       document.getElementById("app-view").innerHTML = `
         <div class="max-w-xl mx-auto">
           <div class="flex items-center justify-between gap-3 mb-4">
-            <button onclick="navigate('challenges')" class="w-9 h-9 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-sm font-black">✕</button>
+            <button onclick="quitSession()" class="w-11 h-11 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-base font-black hover:bg-[var(--background)] shrink-0" title="Quitter le défi" aria-label="Quitter et revenir en arrière">✕</button>
             <div class="flex items-center gap-3">
               <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-600 font-black text-sm tabular-nums">Score : ${session.score}</span>
               <span id="sprint-timer" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-black text-sm tabular-nums">${session.timeLeft}s</span>
@@ -4378,7 +4387,7 @@
       document.getElementById("app-view").innerHTML = `
         <div class="max-w-xl mx-auto anim-in">
           <div class="flex items-center gap-3 mb-4">
-            <button onclick="navigate('challenges')" class="w-9 h-9 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-sm font-black">✕</button>
+            <button onclick="quitSession()" class="w-11 h-11 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-base font-black hover:bg-[var(--background)] shrink-0" title="Quitter le défi" aria-label="Quitter et revenir en arrière">✕</button>
             <div class="flex-1 h-3 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
               <div class="h-full bg-rose-500 transition-all duration-300" style="width:${pct}%"></div>
             </div>
@@ -4481,7 +4490,10 @@
 
     function isStandaloneMode() {
       try {
-        const mq = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+        const mq = window.matchMedia && (
+          window.matchMedia("(display-mode: standalone)").matches ||
+          window.matchMedia("(display-mode: fullscreen)").matches
+        );
         return Boolean(mq || window.navigator.standalone === true);
       } catch (e) {
         return false;
@@ -4608,6 +4620,7 @@
     // Exposition des fonctions pour les gestionnaires inline
     Object.assign(window, {
       navigate,
+      quitSession,
       selectWorld,
       goToWorld,
       lockedStageNotice,

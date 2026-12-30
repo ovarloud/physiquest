@@ -79,6 +79,11 @@ check(!/window\.confirm|confirm\(/.test(inlineScript), "aucun window.confirm");
 check(/touch-action: manipulation/.test(html) && /-webkit-tap-highlight-color: transparent/.test(html), "touch-action + tap-highlight");
 check(/#calc-input \{ font-size: 16px !important; \}/.test(html), "input de calcul en 16 px (anti-zoom iOS)");
 check(/env\(safe-area-inset-bottom\)/.test(html), "safe-area-inset-bottom sur la barre basse");
+check(/main\.pq-main\s*\{[^}]*padding-bottom:\s*calc\(136px \+ env\(safe-area-inset-bottom\)\)/.test(html), "main.pq-main définit padding-bottom: calc(136px + env(safe-area-inset-bottom))");
+const mainTag = (html.match(/<main[^>]*>/) || [""])[0];
+check(mainTag && !/\bpy-4\b|\bsm:py-6\b/.test(mainTag), "<main> sans utilitaires py-4 / sm:py-6 qui écrasaient padding-bottom", mainTag);
+const onclickCurrentTab = (html.match(/onclick="[^"]*currentTab[^"]*"/g) || []);
+check(onclickCurrentTab.length === 0, "aucun onclick inline ne référence la variable locale currentTab", onclickCurrentTab.join(", "));
 check(/@media \(prefers-color-scheme: dark\)/.test(html), "mode sombre (prefers-color-scheme)");
 
 // ---------------------------------------------------------------------------
@@ -495,6 +500,42 @@ console.log("\n8. Smoke test runtime");
     win.navigate(tab);
     const active = $(`.mob-nav-btn[data-tab="${tab}"]`).classList.contains("is-active");
     check(active && !$("#mobile-nav").classList.contains("is-hidden"), `navigation : onglet ${tab}`);
+  }
+
+  // Bouton ✕ (quitSession) dans tous les modes de quiz/défis
+  win.navigate("path");
+  win.startStage("acides-bases", "ab-s1");
+  clickOn("quitSession()");
+  check(
+    T.getSession() === null &&
+    !$("#mobile-nav").classList.contains("is-hidden") &&
+    !$("#quarky-banner").classList.contains("hidden") &&
+    $(".world-stage-map") !== null,
+    "croix ✕ depuis un quiz lancé via Parcours → ferme la session et réaffiche la carte"
+  );
+
+  win.openModuleSheet("kepler");
+  clickOn("startStage('kepler', 'ke-s1')");
+  clickOn("quitSession()");
+  check(
+    T.getSession() === null &&
+    $(`.mob-nav-btn[data-tab="sheets"]`).classList.contains("is-active") &&
+    /L'essentiel en 30 secondes/.test(view()),
+    "croix ✕ depuis un quiz lancé via Fiches → revient sur l'onglet Fiches"
+  );
+
+  for (const [mode, label] of [["bacblanc", "Mini Bac Blanc"], ["sprint", "Sprint 60s"], ["traps", "Pièges du Bac"]]) {
+    win.navigate("challenges");
+    win.startQuickChallenge(mode);
+    clickOn("quitSession()");
+    check(
+      T.getSession() === null &&
+      $(`.mob-nav-btn[data-tab="challenges"]`).classList.contains("is-active") &&
+      !$("#mobile-nav").classList.contains("is-hidden") &&
+      !$("#quarky-banner").classList.contains("hidden") &&
+      /Atelier « Zéro Erreur »/.test(view()),
+      `croix ✕ depuis ${label} → ferme la session, coupe le chrono et revient sur Défis`
+    );
   }
 
   console.log(`\nRésultat : ${passes} vérifications OK, ${failures} échec(s).`);
